@@ -81,6 +81,9 @@
     "packages/cspell-config": {
       "name": "@chewygumxx/cspell-config",
       "version": "1.0.3",
+      "bin": {
+        "cgxx-cspell-words": "bin/cgxx-cspell-words.js",
+      },
       "peerDependencies": {
         "cspell": "^10.3.6",
       },
@@ -154,6 +157,8 @@
       "version": "0.3.2",
       "bin": {
         "cgxx-hk": "bin/cgxx-hk",
+        "cgxx-release": "bin/cgxx-release",
+        "cgxx-skills": "bin/cgxx-skills",
       },
     },
     "packages/monorepo-config": {
@@ -225,6 +230,9 @@
     "packages/vendir-config": {
       "name": "@chewygumxx/vendir-config",
       "version": "0.0.0",
+      "bin": {
+        "cgxx-vendir": "bin/cgxx-vendir.js",
+      },
     },
     "packages/worktrunk-config": {
       "name": "@chewygumxx/worktrunk-config",

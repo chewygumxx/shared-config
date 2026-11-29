@@ -17,7 +17,8 @@
     "license": "GPL-3.0-only",
     "exports": {
         ".": "./steps.pkl",
-        "./steps.pkl": "./steps.pkl"
+        "./steps.pkl": "./steps.pkl",
+        "./tools.toml": "./tools.toml"
     },
     "bin": {
         "cgxx-lint-emdash": "bin/cgxx-lint-emdash",
@@ -25,7 +26,8 @@
     },
     "files": [
         "bin",
-        "steps.pkl"
+        "steps.pkl",
+        "tools.toml"
     ],
     "peerDependencies": {
         "@arethetypeswrong/cli": "^0.18.5",
@@ -82,5 +84,13 @@
     "publishConfig": {
         "access": "public",
         "provenance": true
-    }
+    },
+    "vendir": [
+        {
+            "path": "hk",
+            "git": "https://github.com/jdx/hk",
+            "ref": "v{version}",
+            "from": "mise:hk"
+        }
+    ]
 }

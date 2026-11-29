@@ -242,6 +242,16 @@ headers: Config.Step = new {
     cache_inputs = inputs(List("**/*"))
 }
 
+/// vendir.yml as the packages' vendir sources and the pinned versions
+/// imply. A repository without .config/vendir.yml passes.
+vendir: Config.Step = new {
+    check = "test ! -f .config/vendir.yml || bun run cgxx-vendir check"
+    fix = "test ! -f .config/vendir.yml || bun run cgxx-vendir generate"
+    exclusive = true
+    cache = true
+    cache_inputs = inputs(List(".config/vendir.yml", "**/package.json", ".config/mise/**"))
+}
+
 // ------------
 // Collections
 // ------------
@@ -265,6 +275,7 @@ lint: Mapping<String, Config.Step> = new {
     ["sort_package_json"] = sort_package_json
     ["tombi"] = tombi
     ["tsc"] = tsc
+    ["vendir"] = vendir
     ["yamllint"] = yamllint
 }
 
@@ -278,4 +289,47 @@ format: Mapping<String, Config.Step> = new {
     ["shfmt"] = shfmt
     ["sort_package_json"] = sort_package_json
     ["tombi"] = tombi
+    ["vendir"] = vendir
+}
+
+// -------
+// Hooks
+// -------
+
+/// The steps the pre-commit hook skips: those that check the whole project
+/// rather than the staged files. CI runs them, with the tests.
+hidden preCommitSkip: List<String> = List("headers", "knip", "packages", "sort_package_json", "tsc", "vendir")
+
+/// Further steps for the pre-commit hook to skip, such as a repository's
+/// own slow ones.
+hidden extraPreCommitSkip: List<String> = List()
+
+/// The hooks for a repository's hk.pkl: `check` and `fix`, which
+/// `mise run lint` and `mise run format` run, the pre-commit hook, which
+/// lints the staged files, and the commit-msg hook, which runs commitlint.
+hooks: Mapping<String, Config.Hook> = new {
+    ["check"] {
+        steps = lint
+    }
+    ["fix"] {
+        stage = false
+        steps = format
+    }
+    ["pre-commit"] {
+        stash = "git"
+        fix = false
+        stage = false
+        steps {
+            ["lint"] {
+                check = #"HK_SKIP_STEPS="${HK_SKIP_STEPS:+$HK_SKIP_STEPS,}\#((preCommitSkip + extraPreCommitSkip).join(","))" mise run lint --staged"#
+            }
+        }
+    }
+    ["commit-msg"] {
+        steps {
+            ["commitlint"] {
+                check = "mise run commit:lint \"{{ commit_msg_file }}\""
+            }
+        }
+    }
 }

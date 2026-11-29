@@ -27,6 +27,7 @@
         "provenance": true
     },
     "skills": [
-        "npm:@chewygumxx/commitlint-config"
+        "npm:@chewygumxx/commitlint-config",
+        "npm:@chewygumxx/mise-tasks-config"
     ]
 }

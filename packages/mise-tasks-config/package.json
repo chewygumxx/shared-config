@@ -27,6 +27,7 @@
     },
     "files": [
         "bin",
+        "skills",
         "std.task.toml",
         "validate.task.toml"
     ],

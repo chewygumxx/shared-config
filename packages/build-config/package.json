@@ -25,5 +25,8 @@
     "publishConfig": {
         "access": "public",
         "provenance": true
-    }
+    },
+    "skills": [
+        "npm:@chewygumxx/commitlint-config"
+    ]
 }

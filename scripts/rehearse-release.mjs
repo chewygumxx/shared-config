@@ -23,40 +23,83 @@ import {
     withDetachedCheckout,
 } from "./release-proposal.mjs";
 
-const paths = ["packages/commitlint-config", "packages/create-repo"];
+const fixtures = ["packages/commitlint-config", "packages/create-repo"];
 
-function updateJson(path, key, value) {
+function updateJson(path, update) {
     return {
         path,
         createIfMissing: false,
         updater: {
             updateContent(content) {
                 const json = JSON.parse(content);
-                json[key] = value;
+                update(json);
                 return `${JSON.stringify(json, null, 4)}\n`;
             },
         },
     };
 }
 
-async function prepare(output) {
-    const { GitHub } = await import("release-please");
+/**
+ * The fixtures' release versions, and those of the workspace packages that
+ * depend on them, as Release Please's node-workspace plugin releases a
+ * collection with its members.
+ */
+async function releaseVersions() {
     const manifest = await Bun.file(releaseManifest).json();
-    const candidates = paths.map((path) => {
+    const packages = new Map();
+    for (const path of Object.keys(manifest)) {
+        const pkg = await Bun.file(`${path}/package.json`).json();
+        packages.set(path, pkg);
+    }
+    const versions = new Map();
+    const bump = (path) => {
         const [major, minor, patch] = manifest[path]
             .split(/[+-]/)[0]
             .split(".")
             .map(Number);
-        const version = `${major}.${minor}.${patch + 1}-rehearsal.0`;
-        return {
-            pullRequest: {
-                updates: [
-                    updateJson(`${path}/package.json`, "version", version),
-                    updateJson(releaseManifest, path, version),
-                ],
-            },
-        };
-    });
+        versions.set(path, `${major}.${minor}.${patch + 1}-rehearsal.0`);
+    };
+    for (const path of fixtures) bump(path);
+    for (let grew = true; grew; ) {
+        grew = false;
+        const released = new Set(
+            [...versions.keys()].map((path) => packages.get(path).name),
+        );
+        for (const [path, pkg] of packages) {
+            if (versions.has(path)) continue;
+            const names = Object.keys(pkg.dependencies ?? {});
+            if (!names.some((name) => released.has(name))) continue;
+            bump(path);
+            grew = true;
+        }
+    }
+    return { versions, packages };
+}
+
+async function prepare(output) {
+    const { GitHub } = await import("release-please");
+    const { versions, packages } = await releaseVersions();
+    const byName = new Map(
+        [...versions].map(([path, version]) => [
+            packages.get(path).name,
+            version,
+        ]),
+    );
+    const candidates = [...versions].map(([path, version]) => ({
+        pullRequest: {
+            updates: [
+                updateJson(`${path}/package.json`, (json) => {
+                    json.version = version;
+                    for (const name of Object.keys(json.dependencies ?? {}))
+                        if (byName.has(name))
+                            json.dependencies[name] = byName.get(name);
+                }),
+                updateJson(releaseManifest, (json) => {
+                    json[path] = version;
+                }),
+            ],
+        },
+    }));
     // Release Please renders its normal combined changes against local files.
     const github = {
         buildChangeSet: GitHub.prototype.buildChangeSet,
@@ -89,9 +132,10 @@ async function prepare(output) {
 
 async function verify(output) {
     const { packages } = await Bun.file(join(output, "packages.json")).json();
+    const { versions } = await releaseVersions();
     assert.deepEqual(
-        packages.map(({ path }) => path),
-        paths,
+        packages.map(({ path }) => path).sort(),
+        [...versions.keys()].sort(),
     );
     const preload = join(output, "registry.mjs");
     await Bun.write(

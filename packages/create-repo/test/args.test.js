@@ -62,6 +62,9 @@ test("reads the name and every flag", () => {
         envFile: "e.env",
         metadataKeyFile: undefined,
         metadataKeyCommand: "pass show k",
+        releaseKeyFile: undefined,
+        releaseKeyCommand: undefined,
+        release: true,
         metadata: true,
         dryRun: true,
         yes: true,
@@ -97,6 +100,28 @@ test("defaults leave prompted values undefined", () => {
     assert.equal(options.yes, false);
     assert.equal(options.template, undefined);
     assert.equal(options.features, undefined);
+});
+
+test("--no-release switches the releases off", () => {
+    assert.equal(parseOptions(["--no-release"]).release, false);
+    assert.equal(parseOptions([]).release, true);
+});
+
+test("only one key can come from standard input", () => {
+    assert.throws(
+        () =>
+            parseOptions([
+                "x",
+                "--description",
+                "D",
+                "--yes",
+                "--metadata-key-file",
+                "-",
+                "--release-key-file",
+                "-",
+            ]),
+        /Only one key/,
+    );
 });
 
 test("--no-metadata switches the metadata off", () => {

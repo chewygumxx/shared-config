@@ -30,6 +30,9 @@ import { parseArgs } from "node:util";
  * @property {string} [metadataKeyFile]
  * @property {string} [metadataKeyCommand]
  * @property {boolean} metadata
+ * @property {string} [releaseKeyFile]
+ * @property {string} [releaseKeyCommand]
+ * @property {boolean} release
  * @property {boolean} dryRun
  * @property {boolean} yes
  * @property {boolean} help
@@ -228,6 +231,9 @@ export function parseOptions(argv) {
                 "metadata-key-file": { type: "string" },
                 "metadata-key-command": { type: "string" },
                 "no-metadata": { type: "boolean", default: false },
+                "release-key-file": { type: "string" },
+                "release-key-command": { type: "string" },
+                "no-release": { type: "boolean", default: false },
                 "dry-run": { type: "boolean", default: false },
                 yes: { type: "boolean", short: "y", default: false },
                 help: { type: "boolean", short: "h", default: false },
@@ -274,19 +280,34 @@ export function parseOptions(argv) {
         metadataKeyFile: values["metadata-key-file"],
         metadataKeyCommand: values["metadata-key-command"],
         metadata: !values["no-metadata"],
+        releaseKeyFile: values["release-key-file"],
+        releaseKeyCommand: values["release-key-command"],
+        release: !values["no-release"],
         dryRun: values["dry-run"],
         yes: values.yes,
         help: values.help,
     };
-    if (options.metadataKeyFile === "-") {
+    const stdin = ["metadata", "release"].filter(
+        (app) =>
+            options[
+                app === "metadata" ? "metadataKeyFile" : "releaseKeyFile"
+            ] === "-",
+    );
+    if (stdin.length > 1) {
+        throw new UsageError(
+            "Only one key can come from standard input: give the other --metadata-key-file or --release-key-file a path.",
+        );
+    }
+    if (stdin.length) {
+        const flag = `--${stdin[0]}-key-file -`;
         if (!options.name || !options.description) {
             throw new UsageError(
-                "With --metadata-key-file -, pass the name and --description too: standard input carries the key, so nothing can be prompted.",
+                `With ${flag}, pass the name and --description too: standard input carries the key, so nothing can be prompted.`,
             );
         }
         if (!options.yes) {
             throw new UsageError(
-                "With --metadata-key-file -, pass --yes: standard input carries the key, so nothing can be confirmed.",
+                `With ${flag}, pass --yes: standard input carries the key, so nothing can be confirmed.`,
             );
         }
     }

@@ -43,7 +43,7 @@ const BIN = fileURLToPath(new URL("../bin/create-repo.js", import.meta.url));
 function standIn(log) {
     return `#!/bin/sh
 printf '%s %s key=%s pinned=%s\\n' "$(basename "$0")" "$1" \\
-    "\${METADATA_APP_PRIVATE_KEY:+PRESENT}" "\${MISE_PINNED:-}" >> '${log}'
+    "\${METADATA_APP_PRIVATE_KEY:+PRESENT}\${RELEASE_APP_PRIVATE_KEY:+PRESENT}" "\${MISE_PINNED:-}" >> '${log}'
 printf '%s %s repo=%s\\n' "$(basename "$0")" "$*" "\${GITHUB_REPOSITORY:-}" >> '${log}.argv'
 case "$(basename "$0") $1" in
 "gh repo" | "gh secret") if [ -n "$GH_CREATE" ]; then cat > /dev/null; else exit 1; fi ;;
@@ -81,6 +81,7 @@ function runBin(argv, env = {}) {
                 HOME: root,
                 PATH: `${bin}:/usr/bin:/bin`,
                 METADATA_APP_PRIVATE_KEY: "not for children",
+                RELEASE_APP_PRIVATE_KEY: "not for children",
                 ...env,
             },
         });
@@ -122,6 +123,7 @@ function dryRun(extra = []) {
         "--dir",
         join(root, "x"),
         "--no-metadata",
+        "--no-release",
         "--dry-run",
         "--yes",
         ...extra,
@@ -196,6 +198,7 @@ test("a name a Worker cannot use stops before anything is copied", () => {
         "--dir",
         join(root, "x"),
         "--no-metadata",
+        "--no-release",
         "--dry-run",
         "--yes",
         "--template",
@@ -229,6 +232,7 @@ test("an owner npm refuses stops publish before anything is copied", () => {
         "--dir",
         join(root, "x"),
         "--no-metadata",
+        "--no-release",
         "--dry-run",
         "--yes",
         "--template",
@@ -251,6 +255,7 @@ test("--with publish is refused by a template without it", () => {
         "--dir",
         join(root, "x"),
         "--no-metadata",
+        "--no-release",
         "--dry-run",
         "--yes",
         "--with",
@@ -271,6 +276,7 @@ test("an unknown template stops before any tool runs", () => {
         "--dir",
         join(root, "x"),
         "--no-metadata",
+        "--no-release",
         "--dry-run",
         "--yes",
         "--template",
@@ -295,6 +301,7 @@ test("an unknown feature stops before any tool runs", () => {
         "--dir",
         join(root, "x"),
         "--no-metadata",
+        "--no-release",
         "--dry-run",
         "--yes",
         "--template",
@@ -327,6 +334,7 @@ test("a gh login that is the template's own is refused as the owner", () => {
             "--dir",
             join(root, "x"),
             "--no-metadata",
+            "--no-release",
             "--dry-run",
             "--yes",
         ],
@@ -348,6 +356,7 @@ test("a gh login is the owner when --owner is not given", () => {
             "--dir",
             join(root, "x"),
             "--no-metadata",
+            "--no-release",
             "--dry-run",
             "--yes",
         ],
@@ -465,6 +474,7 @@ test("its checks are told the new repository, not the caller's", () => {
             "--dir",
             join(root, "x"),
             "--no-metadata",
+            "--no-release",
             "--dry-run",
             "--yes",
         ],
@@ -503,6 +513,7 @@ function create(extra) {
             GH_LOGIN: "example",
             GH_CREATE: "1",
             METADATA_APP_PRIVATE_KEY: PEM,
+            RELEASE_APP_PRIVATE_KEY: PEM,
         },
     );
 }
@@ -523,8 +534,20 @@ test("with metadata, the variable and secret are set before the push", () => {
     assert.ok(!order.includes(-1), `${order}\n${run.argv.join("\n")}`);
 });
 
+test("with releases, the Release Please App's are set before the push", () => {
+    const run = create([]);
+    assert.equal(run.result.status, 0, run.result.stderr);
+    const order = inOrder(run.argv, [
+        /^gh repo create example\/x --public /,
+        /^gh variable set RELEASE_APP_CLIENT_ID --repo example\/x --body client /,
+        /^gh secret set RELEASE_APP_PRIVATE_KEY --repo example\/x /,
+        /^git -C \S+ push --quiet --set-upstream origin main /,
+    ]);
+    assert.ok(!order.includes(-1), `${order}\n${run.argv.join("\n")}`);
+});
+
 test("--no-metadata sets neither the variable nor the secret", () => {
-    const run = create(["--no-metadata"]);
+    const run = create(["--no-metadata", "--no-release"]);
     assert.equal(run.result.status, 0, run.result.stderr);
     assert.ok(run.argv.some((line) => /^gh repo create /.test(line)));
     assert.ok(run.argv.some((line) => / push /.test(line)));

@@ -15,6 +15,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseOptions, UsageError } from "../lib/args.js";
 import {
+    APPS,
     childEnv,
     DEFAULT_ENV_FILE,
     loadEnvFile,
@@ -175,4 +176,28 @@ test("children never see the key variables", () => {
         CREATE_REPO_METADATA_KEY_COMMAND: "pass show k",
     });
     assert.deepEqual(env, { PATH: "/bin" });
+});
+
+test("the Release Please App's key has its own flag and variables", async () => {
+    const found = await resolveKey(
+        parseOptions([]),
+        {
+            METADATA_APP_PRIVATE_KEY: OTHER,
+            CREATE_REPO_RELEASE_PLEASE_KEY_COMMAND: "pass show r",
+        },
+        sources({ "$ pass show r": PEM }),
+        APPS.release,
+    );
+    assert.deepEqual(found, { key: PEM, source: 'the command "pass show r"' });
+    await assert.rejects(
+        resolveKey(parseOptions([]), {}, sources(), APPS.release),
+        (error) =>
+            error instanceof UsageError &&
+            /Release Please App/.test(error.message) &&
+            /--no-release/.test(error.message),
+    );
+    assert.deepEqual(
+        Object.keys(childEnv({ RELEASE_APP_PRIVATE_KEY: PEM, KEEP: "1" })),
+        ["KEEP"],
+    );
 });

@@ -24,42 +24,48 @@ tags:
 Personalised tooling configuration for `chewygumxx` repositories, published to
 npm such that updates cascade predictably.
 
-| Package                                                                           | Configures <!-- TODO: These should simply be npm package references -->                                               |
-| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [`@chewygumxx/commitlint-config`](packages/commitlint-config)                     | commitlint rules and the commitizen prompt                                                                            |
-| [`@chewygumxx/cz-commitlint`](packages/cz-commitlint)                             | commitizen adapter labelling choices by title                                                                         |
-| [`@chewygumxx/biome-config`](packages/biome-config)                               | Biome formatting, linting and import sorting                                                                          |
-| [`@chewygumxx/tsconfig`](packages/tsconfig)                                       | strict, type-check-only TypeScript base                                                                               |
-| [`@chewygumxx/prettier-config`](packages/prettier-config)                         | prettier options that agree with Biome                                                                                |
-| [`@chewygumxx/remark-preset`](packages/remark-preset)                             | remark-lint rules for Markdown, no em dashes                                                                          |
-| [`@chewygumxx/markdownlint-cli2-config`](packages/markdownlint-cli2-config)       | markdownlint rules that agree with remark                                                                             |
-| [`@chewygumxx/yamllint-config`](packages/yamllint-config)                         | yamllint rules that agree with prettier                                                                               |
-| [`@chewygumxx/cspell-config`](packages/cspell-config)                             | CSpell settings and the house word list                                                                               |
-| [`@chewygumxx/secretlint-rule-preset`](packages/secretlint-rule-preset)           | secretlint rules for credentials, `.env`, home paths                                                                  |
-| [`@chewygumxx/shellcheck-config`](packages/shellcheck-config)                     | ShellCheck's optional checks that catch mistakes                                                                      |
-| [`@chewygumxx/editorconfig-checker-config`](packages/editorconfig-checker-config) | editorconfig-checker without the indent size check                                                                    |
-| [`@chewygumxx/actionlint-config`](packages/actionlint-config)                     | actionlint without create-github-app-token's false reports                                                            |
-| [`@chewygumxx/tombi-config`](packages/tombi-config)                               | Tombi formatting and linting for TOML                                                                                 |
-| [`@chewygumxx/hk-config`](packages/hk-config)                                     | hk steps that lint and format, imported by `hk.pkl`                                                                   |
-| [`@chewygumxx/mise-tasks-config`](packages/mise-tasks-config)                     | `cgxx:` mise task templates that hand work to hk                                                                      |
-| [`@chewygumxx/validate-config`](packages/validate-config)                         | Validation tooling for chewygumxx repositories: lint, format, test and type checks                                    |
-| [`@chewygumxx/build-config`](packages/build-config)                               | Development environment tooling for chewygumxx repositories: tasks, commits, worktrees, vendored sources and releases |
-| [`@chewygumxx/common-config`](packages/common-config)                             | Common tooling for chewygumxx repositories: secrets, file headers and repository scaffolding                          |
-| [`@chewygumxx/doc-config`](packages/doc-config)                                   | Documentation tooling for chewygumxx repositories, reserved for later                                                 |
-| [`@chewygumxx/agentic-library`](packages/agentic-library)                         | Agent assets for chewygumxx repositories, reserved for later                                                          |
-| [`@chewygumxx/monorepo-config`](packages/monorepo-config)                         | Monorepository tooling for chewygumxx repositories, reserved for later                                                |
-| [`@chewygumxx/vendir-config`](packages/vendir-config)                             | Shared vendir tasks that vendor the source of dependencies for agents                                                 |
-| [`@chewygumxx/worktrunk-config`](packages/worktrunk-config)                       | Shared worktrunk hooks that provision each new worktree                                                               |
+A repository depends on the collections, which pin every other package and
+the CLIs they configure, so a release cascades through one bump of each. Each
+package's README, linked from its directory under `packages/`, says what it
+holds and how to use it; most also ship an agent skill.
+
+| Package                                                                                                            | In              | Provides                                                                       |
+| ------------------------------------------------------------------------------------------------------------------ | --------------- | ------------------------------------------------------------------------------ |
+| [`@chewygumxx/validate-config`](https://www.npmjs.com/package/@chewygumxx/validate-config)                         | collection      | lint, format, test and type checks: hk-config, the configurations and the CLIs |
+| [`@chewygumxx/build-config`](https://www.npmjs.com/package/@chewygumxx/build-config)                               | collection      | the mise tasks, vendir, worktrunk and the commit tooling                       |
+| [`@chewygumxx/common-config`](https://www.npmjs.com/package/@chewygumxx/common-config)                             | collection      | secretlint, file headers and the skills CLI                                    |
+| [`@chewygumxx/doc-config`](https://www.npmjs.com/package/@chewygumxx/doc-config)                                   | collection      | documentation tooling, reserved                                                |
+| [`@chewygumxx/agentic-library`](https://www.npmjs.com/package/@chewygumxx/agentic-library)                         | collection      | agent assets, reserved                                                         |
+| [`@chewygumxx/monorepo-config`](https://www.npmjs.com/package/@chewygumxx/monorepo-config)                         | collection      | monorepository tooling, reserved                                               |
+| [`@chewygumxx/hk-config`](https://www.npmjs.com/package/@chewygumxx/hk-config)                                     | validate        | hk steps and hooks, imported by `hk.pkl`, and the linters' pins                |
+| [`@chewygumxx/biome-config`](https://www.npmjs.com/package/@chewygumxx/biome-config)                               | validate        | Biome formatting, linting and import sorting                                   |
+| [`@chewygumxx/prettier-config`](https://www.npmjs.com/package/@chewygumxx/prettier-config)                         | validate        | prettier options that agree with Biome                                         |
+| [`@chewygumxx/remark-preset`](https://www.npmjs.com/package/@chewygumxx/remark-preset)                             | validate        | remark-lint rules for Markdown, no em dashes                                   |
+| [`@chewygumxx/markdownlint-cli2-config`](https://www.npmjs.com/package/@chewygumxx/markdownlint-cli2-config)       | validate        | markdownlint rules that agree with remark                                      |
+| [`@chewygumxx/yamllint-config`](https://www.npmjs.com/package/@chewygumxx/yamllint-config)                         | validate        | yamllint rules that agree with prettier                                        |
+| [`@chewygumxx/cspell-config`](https://www.npmjs.com/package/@chewygumxx/cspell-config)                             | validate        | CSpell settings, the house word list and `words:add`                           |
+| [`@chewygumxx/shellcheck-config`](https://www.npmjs.com/package/@chewygumxx/shellcheck-config)                     | validate        | ShellCheck's optional checks that catch mistakes                               |
+| [`@chewygumxx/editorconfig-checker-config`](https://www.npmjs.com/package/@chewygumxx/editorconfig-checker-config) | validate        | editorconfig-checker without the indent size check                             |
+| [`@chewygumxx/actionlint-config`](https://www.npmjs.com/package/@chewygumxx/actionlint-config)                     | validate        | actionlint without create-github-app-token's false reports                     |
+| [`@chewygumxx/tombi-config`](https://www.npmjs.com/package/@chewygumxx/tombi-config)                               | validate        | Tombi formatting and linting for TOML                                          |
+| [`@chewygumxx/tsconfig`](https://www.npmjs.com/package/@chewygumxx/tsconfig)                                       | validate        | strict, type-check-only TypeScript base                                        |
+| [`@chewygumxx/commitlint-config`](https://www.npmjs.com/package/@chewygumxx/commitlint-config)                     | validate, build | commitlint rules and the commit prompt                                         |
+| [`@chewygumxx/mise-tasks-config`](https://www.npmjs.com/package/@chewygumxx/mise-tasks-config)                     | build           | the standard mise tasks and their `cgxx:` templates                            |
+| [`@chewygumxx/vendir-config`](https://www.npmjs.com/package/@chewygumxx/vendir-config)                             | build           | vendir tasks that vendor dependency source for agents                          |
+| [`@chewygumxx/worktrunk-config`](https://www.npmjs.com/package/@chewygumxx/worktrunk-config)                       | build           | worktrunk hooks that provision each new worktree                               |
+| [`@chewygumxx/cz-commitlint`](https://www.npmjs.com/package/@chewygumxx/cz-commitlint)                             | build           | commitizen adapter labelling choices by title                                  |
+| [`@chewygumxx/secretlint-rule-preset`](https://www.npmjs.com/package/@chewygumxx/secretlint-rule-preset)           | common          | secretlint rules for credentials, `.env`, home paths                           |
 
 `bun create @chewygumxx/repo` is the
-[repository scaffolder](packages/create-repo). Its templates utilise the
-published packages of this monorepository.
+[repository scaffolder](packages/create-repo). Its templates depend on the
+collections of this monorepository.
 
 ## Development
 
-This repository uses its own packages through Bun workspaces. Run the
-following from the repository root to install the tools, dependencies and
-Git hooks and check your changes.
+This repository uses its own packages through Bun workspaces: it depends on
+the collections, and its `.config/mise/conf.d/` links point at the packages'
+own files. Run the following from the repository root to install the tools,
+dependencies, Git hooks and vendored sources and check your changes.
 
 ```sh
 mise trust
@@ -67,13 +73,14 @@ mise install
 mise run lint
 ```
 
-`mise run lint` checks changed files and `mise run format` applies fixes
-without staging them. Both run hk quietly and report warnings and failures.
-Add `--verbose` for hk debug output.
+`mise tasks` lists what the repository can do. `mise run lint` checks
+changed files and `mise run format` applies fixes without staging them.
+`mise run package:new` creates a package, `package:add` and `package:remove`
+compose a collection, and `words:add` adds to the house word list.
 
-Pre-commit checks staged changes. CI runs the full test suite, package
-checks and checks on the composed templates. Run `mise run check --all`
-when you need the full check locally.
+Pre-commit lints staged changes. CI runs the whole-project steps, the tests,
+package checks and checks on the composed templates. Run
+`mise run check --all` when you need the full check locally.
 
 ## Releases
 

@@ -36,15 +36,21 @@ CSpell's defaults with the house vocabulary:
 bun add --dev cspell @chewygumxx/cspell-config
 ```
 
+Import it from `.config/cspell.json`:
+
 ```json
 {
-  "cspell": {
-    "import": ["@chewygumxx/cspell-config"]
-  },
-  "scripts": {
-    "lint:spell": "git ls-files -z | xargs -0 -r cspell --no-progress --no-summary --no-must-find-files"
-  }
+  "import": ["@chewygumxx/cspell-config"]
 }
+```
+
+In a chewygumxx repository, the validation collection,
+`@chewygumxx/validate-config`, installs this package, and the `cspell` step of
+[`@chewygumxx/hk-config`](../hk-config) checks the files hk selects. Elsewhere,
+pass CSpell the tracked files:
+
+```sh
+git ls-files -z | xargs -0 -r cspell --no-progress --no-summary --no-must-find-files
 ```
 
 ## Extending
@@ -54,10 +60,8 @@ shared list:
 
 ```json
 {
-  "cspell": {
-    "import": ["@chewygumxx/cspell-config"],
-    "words": ["commitlintconfig"]
-  }
+  "import": ["@chewygumxx/cspell-config"],
+  "words": ["commitlintconfig"]
 }
 ```
 

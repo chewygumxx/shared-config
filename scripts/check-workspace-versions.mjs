@@ -9,6 +9,7 @@
 //
 
 import { dirname } from "node:path";
+import { checkCollections } from "./package.mjs";
 
 const lockfile = Bun.JSONC.parse(await Bun.file("bun.lock").text());
 const manifests = new Bun.Glob("packages/*/package.json");
@@ -40,4 +41,11 @@ for (const [name, range] of Object.entries(hkConfig.peerDependencies ?? {})) {
         );
         process.exitCode = 1;
     }
+}
+
+// A collection pins each workspace member at its workspace version, and
+// lists the members that ship skills for the skills CLI to follow.
+for (const problem of await checkCollections(".")) {
+    console.error(problem);
+    process.exitCode = 1;
 }

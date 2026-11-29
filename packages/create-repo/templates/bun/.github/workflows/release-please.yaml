@@ -1,0 +1,52 @@
+# vim:set expandtab shiftwidth=4 filetype=yaml foldlevel=3:
+# SPDX-License-Identifier: GPL-3.0-only
+
+#
+#
+# ~chewygumxx/repo-tmpl.git
+# ::: :/.github/workflows/release-please.yaml
+#
+#
+
+# Release Please keeps a release pull request open with the version and
+# notes that the Conventional Commits since the last release imply; merging
+# it tags the release and publishes it on GitHub. It acts as the Release
+# Please App, whose events, unlike those of GITHUB_TOKEN, run CI on its
+# pull request. Skipped, which GitHub counts as passing, until the
+# RELEASE_APP_CLIENT_ID variable is set, as create-repo sets it unless told
+# not to.
+
+name: Release Please
+
+on:
+    push:
+        branches:
+            - main
+    workflow_dispatch: {}
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}
+    cancel-in-progress: false
+
+jobs:
+    release-please:
+        if: ${{ vars.RELEASE_APP_CLIENT_ID != '' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Mint App Token
+              id: app
+              uses: actions/create-github-app-token@v3
+              with:
+                  client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+                  private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+            - name: Release Please
+              uses: googleapis/release-please-action@v5
+              with:
+                  token: ${{ steps.app.outputs.token }}
+                  config-file: .config/release-please.json
+                  manifest-file: .config/release-please-manifest.json

@@ -1,0 +1,20 @@
+{
+    "name": "@chewygumxx/build-config",
+    "version": "0.0.0",
+    "description": "Development environment tooling for chewygumxx repositories: tasks, commits, worktrees, vendored sources and releases",
+    "keywords": [
+        "collection",
+        "tasks"
+    ],
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/build-config#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/chewygumxx/shared-config.git",
+        "directory": "packages/build-config"
+    },
+    "license": "GPL-3.0-only",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}

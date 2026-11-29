@@ -14,6 +14,11 @@
         "packages/biome-config": {
             "component": "biome-config"
         },
+        "packages/build-config": {
+            "bump-minor-pre-major": true,
+            "component": "build-config",
+            "initial-version": "0.1.0"
+        },
         "packages/commitlint-config": {
             "component": "commitlint-config"
         },

@@ -44,5 +44,8 @@
     "publishConfig": {
         "access": "public",
         "provenance": true
-    }
+    },
+    "skills": [
+        "npm:@chewygumxx/hk-config"
+    ]
 }

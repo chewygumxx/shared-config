@@ -12,6 +12,18 @@
         "directory": "packages/vendir-config"
     },
     "license": "GPL-3.0-only",
+    "type": "module",
+    "exports": {
+        "./tasks.toml": "./tasks.toml"
+    },
+    "bin": {
+        "cgxx-vendir": "bin/cgxx-vendir.js"
+    },
+    "files": [
+        "bin",
+        "tasks.toml",
+        "vendir.js"
+    ],
     "publishConfig": {
         "access": "public",
         "provenance": true

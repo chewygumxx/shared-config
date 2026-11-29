@@ -1,0 +1,352 @@
+// vim:set expandtab shiftwidth=4 filetype=javascript:
+// SPDX-License-Identifier: GPL-3.0-only
+
+//
+//
+// ~chewygumxx/shared-config.git
+// ::: :/packages/vendir-config/vendir.js
+//
+//
+
+// @ts-check
+
+// Composes .config/vendir.yml from the vendir sources that the installed
+// packages and the repository's package.json declare, each at the version
+// the repository pins, and syncs it into vendor/ for agents to read.
+//
+//   cgxx-vendir generate   write .config/vendir.yml
+//   cgxx-vendir check      fail if .config/vendir.yml is out of date
+//   cgxx-vendir sync       generate, then sync vendor/ and its lock
+//
+// A source, in the `vendir` list of a package.json:
+//
+//   { "path": "hk", "git": "https://github.com/jdx/hk",
+//     "ref": "v{version}", "from": "mise:hk" }
+//
+// `from` gives {version}: `mise:<tool>` the version mise pins for a tool,
+// `mise` mise's own min_version, and `npm:<package>` the version installed.
+// The repository's own sources replace a package's at the same path.
+
+import { spawnSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const configPath = ".config/vendir.yml";
+const lockPath = ".config/vendir.lock.yml";
+const vendorDir = "vendor";
+
+/**
+ * @typedef {object} Source
+ * @property {string} path the directory under vendor/
+ * @property {string} git the repository's URL
+ * @property {string} ref the tag, with {version} for the pinned version
+ * @property {string} [from] where {version} comes from
+ */
+
+/**
+ * @typedef {Source & { declarer: string }} Declared
+ */
+
+/**
+ * @typedef {object} Resolver
+ * @property {(tool: string) => string} tool the version mise pins
+ * @property {() => string} mise mise's min_version
+ * @property {(name: string) => string} npm the installed version
+ */
+
+/** @param {string} dir */
+const entries = (dir) => {
+    try {
+        return readdirSync(dir);
+    } catch {
+        return [];
+    }
+};
+
+/**
+ * @param {string} dir
+ * @returns {any}
+ */
+const manifest = (dir) => {
+    try {
+        return JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+    } catch {
+        return undefined;
+    }
+};
+
+/** @param {string} version major.minor.patch, compared numerically */
+const versionKey = (version) =>
+    version.split(".").map((part) => Number.parseInt(part, 10) || 0);
+
+/**
+ * @param {string} a
+ * @param {string} b
+ */
+const newer = (a, b) => {
+    const [x, y] = [versionKey(a), versionKey(b)];
+    for (let i = 0; i < Math.max(x.length, y.length); i++)
+        if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0);
+    return false;
+};
+
+/**
+ * The sources of the packages installed in node_modules, then the
+ * repository's own.
+ * @param {string} root
+ * @returns {Declared[]}
+ */
+export function declarations(root) {
+    /** @type {Declared[]} */
+    const found = [];
+    /**
+     * @param {string} dir
+     * @param {string} [label]
+     */
+    const read = (dir, label) => {
+        const pkg = manifest(dir);
+        if (!Array.isArray(pkg?.vendir)) return;
+        for (const source of pkg.vendir)
+            found.push({ ...source, declarer: label ?? pkg.name });
+    };
+    const modules = join(root, "node_modules");
+    for (const name of entries(modules).sort()) {
+        if (name.startsWith(".")) continue;
+        if (!name.startsWith("@")) read(join(modules, name));
+        else
+            for (const scoped of entries(join(modules, name)).sort())
+                read(join(modules, name, scoped));
+    }
+    read(root, "package.json");
+    return found;
+}
+
+/**
+ * One source per path: the repository's own wins, and packages must agree.
+ * @param {Declared[]} declared
+ */
+export function merge(declared) {
+    /** @type {Map<string, Declared>} */
+    const sources = new Map();
+    for (const source of declared) {
+        for (const key of ["path", "git", "ref"])
+            if (typeof source[/** @type {keyof Source} */ (key)] !== "string")
+                throw new Error(
+                    `${source.declarer} declares a vendir source without a ${key}`,
+                );
+        const existing = sources.get(source.path);
+        const same =
+            existing &&
+            existing.git === source.git &&
+            existing.ref === source.ref &&
+            existing.from === source.from;
+        if (existing && !same && source.declarer !== "package.json")
+            throw new Error(
+                `${existing.declarer} and ${source.declarer} declare different vendir sources at ${source.path}`,
+            );
+        if (!existing || source.declarer === "package.json")
+            sources.set(source.path, source);
+    }
+    return [...sources.values()].sort((a, b) =>
+        a.path < b.path ? -1 : a.path > b.path ? 1 : 0,
+    );
+}
+
+/**
+ * The versions mise and node_modules give.
+ * @param {string} root
+ * @returns {Resolver}
+ */
+function resolver(root) {
+    /** @param {string[]} args */
+    const mise = (args) => {
+        const result = spawnSync("mise", args, { cwd: root, encoding: "utf8" });
+        if (result.status !== 0)
+            throw new Error(`mise ${args.join(" ")} failed: ${result.stderr}`);
+        return result.stdout;
+    };
+    return {
+        tool(name) {
+            const version = mise(["current", name]).trim().split(/\s+/)[0];
+            if (!version) throw new Error(`mise pins no version of ${name}`);
+            return version;
+        },
+        mise() {
+            /** @type {{ path: string }[]} */
+            const files = JSON.parse(mise(["config", "ls", "--json"]));
+            let found = "";
+            for (const { path } of files) {
+                if (!path.endsWith(".toml") || !existsSync(path)) continue;
+                /** @type {any} */
+                const config = Bun.TOML.parse(readFileSync(path, "utf8"));
+                const value = config.min_version;
+                const version = typeof value === "string" ? value : value?.hard;
+                if (
+                    typeof version === "string" &&
+                    (!found || newer(version, found))
+                )
+                    found = version;
+            }
+            if (!found)
+                throw new Error("No mise configuration sets min_version");
+            return found;
+        },
+        npm(name) {
+            const version = manifest(join(root, "node_modules", name))?.version;
+            if (!version) throw new Error(`${name} is not installed`);
+            return version;
+        },
+    };
+}
+
+/**
+ * @param {Source} source
+ * @param {Resolver} resolve
+ */
+export function refOf(source, resolve) {
+    if (!source.ref.includes("{version}")) return source.ref;
+    const from = source.from ?? "";
+    const version = from.startsWith("mise:")
+        ? resolve.tool(from.slice(5))
+        : from === "mise"
+          ? resolve.mise()
+          : from.startsWith("npm:")
+            ? resolve.npm(from.slice(4))
+            : undefined;
+    if (!version)
+        throw new Error(
+            `The vendir source at ${source.path} needs a from of mise, mise:<tool> or npm:<package>`,
+        );
+    return source.ref.replaceAll("{version}", version);
+}
+
+/**
+ * The configuration's body, after its leading comments.
+ * @param {Source[]} sources
+ * @param {Resolver} resolve
+ */
+export function render(sources, resolve) {
+    const lines = [
+        "apiVersion: vendir.k14s.io/v1alpha1",
+        "kind: Config",
+        "",
+        "directories:",
+        `    - path: ${vendorDir}`,
+        "      contents:",
+    ];
+    for (const source of sources)
+        lines.push(
+            `          - path: ${source.path}`,
+            "            lazy: true",
+            "            git:",
+            `                url: ${JSON.stringify(source.git)}`,
+            `                ref: ${JSON.stringify(refOf(source, resolve))}`,
+            "                depth: 1",
+        );
+    return `${lines.join("\n")}\n`;
+}
+
+const defaultHeader = `# vim:set expandtab shiftwidth=4 filetype=yaml:
+
+#
+# Written by cgxx-vendir from the vendir sources of package.json and the
+# installed packages, at the versions mise and the lockfile pin. Change
+# those, then run \`mise run format\`.
+#
+
+`;
+
+/**
+ * Splits a configuration into its leading comments and its body.
+ * @param {string} text
+ */
+export function split(text) {
+    const lines = text.split("\n");
+    let start = 0;
+    while (start < lines.length && /^\s*(#|$)/.test(lines[start])) start++;
+    return {
+        header: lines.slice(0, start).join("\n") + (start ? "\n" : ""),
+        body: lines.slice(start).join("\n"),
+    };
+}
+
+/**
+ * The configuration the sources imply, keeping the existing file's leading
+ * comments, or undefined when no package declares a source.
+ * @param {string} root
+ * @param {Resolver} [resolve]
+ */
+export function generate(root, resolve = resolver(root)) {
+    const sources = merge(declarations(root));
+    if (!sources.length) return undefined;
+    const path = join(root, configPath);
+    const header = existsSync(path)
+        ? split(readFileSync(path, "utf8")).header
+        : defaultHeader;
+    return header + render(sources, resolve);
+}
+
+/**
+ * @param {string} file
+ * @param {string[]} args
+ * @param {string} cwd
+ * @param {boolean} verbose
+ */
+function run(file, args, cwd, verbose) {
+    const result = spawnSync(file, args, {
+        cwd,
+        encoding: "utf8",
+        stdio: verbose ? "inherit" : "pipe",
+    });
+    if (result.status !== 0) {
+        if (!verbose) process.stderr.write(`${result.stdout}${result.stderr}`);
+        throw new Error(`${file} ${args.join(" ")} failed`);
+    }
+}
+
+/** @param {string[]} argv */
+export function main(argv, root = process.cwd()) {
+    const [command, ...rest] = argv;
+    const verbose = process.env.usage_verbose === "true";
+    const path = join(root, configPath);
+    if (rest.length || !["generate", "check", "sync"].includes(command ?? "")) {
+        console.error("Usage: cgxx-vendir generate|check|sync");
+        return 2;
+    }
+    const text = generate(root);
+    const current = existsSync(path) ? readFileSync(path, "utf8") : undefined;
+    if (command === "check") {
+        if (text === undefined || current === text) return 0;
+        console.error(
+            `${configPath} differs from the vendir sources and pinned versions: run \`mise run format\``,
+        );
+        return 1;
+    }
+    if (text !== undefined && current !== text) writeFileSync(path, text);
+    if (command === "generate" || text === undefined) return 0;
+    run(
+        "vendir",
+        ["sync", "--file", configPath, "--lock-file", lockPath, "--yes"],
+        root,
+        verbose,
+    );
+    // The lock as vendir writes it is not as prettier formats YAML.
+    if (existsSync(join(root, "node_modules/.bin/prettier")))
+        run(
+            "bun",
+            [
+                "run",
+                "prettier",
+                ...(existsSync(join(root, ".config/prettierrc.json"))
+                    ? ["--config", ".config/prettierrc.json"]
+                    : []),
+                "--log-level",
+                "warn",
+                "--write",
+                lockPath,
+            ],
+            root,
+            verbose,
+        );
+    return 0;
+}

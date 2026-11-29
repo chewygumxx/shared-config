@@ -1,0 +1,38 @@
+# vim:set expandtab shiftwidth=4 filetype=toml:
+# SPDX-License-Identifier: GPL-3.0-only
+#:schema https://mise.jdx.dev/schema/mise.json
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/packages/vendir-config/tasks.toml
+#
+#
+
+#
+# https://carvel.dev/vendir/docs/latest/
+#
+# vendir, and the tasks that vendor the source of dependencies into vendor/
+# for agents to read. Link this file into .config/mise/conf.d/. Setup syncs
+# on every install outside CI, so a fresh clone or worktree has the source.
+#
+
+[tools]
+vendir = "0.47.0"
+
+[task_templates."cgxx:vendir"]
+description = "Vendor the source of dependencies into vendor/, as .config/vendir.yml lists"
+run         = "bun run cgxx-vendir sync"
+usage       = 'flag "-v --verbose" help="Show vendir output" bool_value=#true'
+
+[task_templates."cgxx:setup:vendir"]
+description = "Vendor the source of dependencies, outside CI"
+run         = 'test -n "${CI-}" || bun run cgxx-vendir sync'
+depends     = [ "setup:tools" ]
+
+[tasks.vendir]
+extends = "cgxx:vendir"
+
+[tasks."setup:vendir"]
+extends = "cgxx:setup:vendir"
+hide    = true

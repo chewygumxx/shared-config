@@ -12,7 +12,9 @@
             "!**/*claude*/settings*.json",
             "!skills-lock.json",
             "!secrets.json",
-            "!packages/cli/assets/pi/vendor"
+            "!**/*.md",
+            "!**/*.yaml",
+            "!**/*.yml"
         ]
     },
     "formatter": {

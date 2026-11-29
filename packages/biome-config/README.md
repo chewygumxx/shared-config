@@ -44,8 +44,10 @@ The shared file is named `config.json` rather than `biome.json` so that Biome
 does not treat it as a nested configuration inside this repository.
 
 The shared config excludes `settings*.json` in directories whose names contain
-`claude`, root-level `skills-lock.json` and `secrets.json`, and
-`packages/cli/assets/pi/vendor`.
+`claude`, and root-level `skills-lock.json` and `secrets.json`. It also
+excludes Markdown and YAML, which
+[`@chewygumxx/hk-config`](../hk-config) formats and lints with remark,
+markdownlint, prettier and yamllint instead.
 
 With Biome 2.6, a list containing only exclusions adds to the shared
 exclusions. For example, to also exclude `dist`:

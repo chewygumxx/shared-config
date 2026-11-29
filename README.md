@@ -47,6 +47,7 @@ npm such that updates cascade predictably.
 | [`@chewygumxx/common-config`](packages/common-config)                             | Common tooling for chewygumxx repositories: secrets, file headers and repository scaffolding                          |
 | [`@chewygumxx/doc-config`](packages/doc-config)                                   | Documentation tooling for chewygumxx repositories, reserved for later                                                 |
 | [`@chewygumxx/agentic-library`](packages/agentic-library)                         | Agent assets for chewygumxx repositories, reserved for later                                                          |
+| [`@chewygumxx/monorepo-config`](packages/monorepo-config)                         | Monorepository tooling for chewygumxx repositories, reserved for later                                                |
 
 `bun create @chewygumxx/repo` is the
 [repository scaffolder](packages/create-repo). Its templates utilise the

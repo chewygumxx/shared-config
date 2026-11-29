@@ -13,6 +13,7 @@
     "packages/hk-config": "0.3.1",
     "packages/markdownlint-cli2-config": "1.1.0",
     "packages/mise-tasks-config": "0.3.2",
+    "packages/monorepo-config": "0.0.0",
     "packages/prettier-config": "1.0.1",
     "packages/remark-preset": "1.1.0",
     "packages/secretlint-rule-preset": "1.0.2",

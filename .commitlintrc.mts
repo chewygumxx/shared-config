@@ -124,6 +124,11 @@ const config = defineConfig({
             fullName: "Agentic library",
             description: "@chewygumxx/agentic-library",
         },
+        {
+            name: "monorepo",
+            fullName: "Monorepository collection",
+            description: "@chewygumxx/monorepo-config",
+        },
     ],
 });
 

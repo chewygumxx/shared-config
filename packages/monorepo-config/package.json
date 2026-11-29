@@ -1,0 +1,20 @@
+{
+    "name": "@chewygumxx/monorepo-config",
+    "version": "0.0.0",
+    "description": "Monorepository tooling for chewygumxx repositories, reserved for later",
+    "keywords": [
+        "collection",
+        "monorepo"
+    ],
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/monorepo-config#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/chewygumxx/shared-config.git",
+        "directory": "packages/monorepo-config"
+    },
+    "license": "GPL-3.0-only",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}

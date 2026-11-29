@@ -21,6 +21,12 @@
 extends = "cgxx:test"
 run     = "bun test ./scripts/*.test.mjs ./packages/*/test.js ./packages/create-repo/test/"
 
+# The skills this workspace's packages ship, linked on every install.
+["setup:skills"]
+description = "Link the skills the workspace's packages ship"
+run         = "mise run skills"
+hide        = true
+
 # Every repository's spell check imports the house word list.
 ["words:add"]
 extends     = "cgxx:words:add"
@@ -85,6 +91,10 @@ arg "<collection>" help="The collection's directory under packages/"
 arg "<package>..." help="The npm names of the packages to remove"
 '''
 run         = "bun scripts/package.mjs remove {{ usage.collection | quote }} {% for name in usage.package %}{{ name | quote }} {% endfor %}"
+
+["package:sync"]
+description = "Pin every collection's members at their workspace versions, with their skills"
+run         = "bun scripts/package.mjs sync"
 
 ["package:bootstrap"]
 description = "Publish new packages by hand and trust publish.yaml for the rest"

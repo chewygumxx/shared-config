@@ -3,8 +3,8 @@
 
 #
 #
-# ~chewygumxx/repo-tmpl.git
-# ::: :/.gitignore
+# ~chewygumxx/shared-config.git
+# ::: :/packages/create-repo/templates/bun/_gitignore
 #
 #
 
@@ -15,6 +15,7 @@
 *.local/
 *.cache/
 *.tmp/
+vendor/
 
 node_modules/
 *.tgz

@@ -3,27 +3,23 @@
 
 #
 #
-# ~chewygumxx/repo-tmpl.git
-# ::: :/.github/workflows/publish.yaml
+# ~chewygumxx/shared-config.git
+# ::: :/packages/create-repo/templates/typescript-publish/.github/workflows/publish.yaml
 #
 #
 
-# Stages the package for a `v<version>` tag, e.g. `v1.0.0`, if package.json
-# has that version. A staged version is not installable until it is approved
-# on npmjs.com with the maintainer's 2FA, so this workflow alone can never
-# release it.
 #
-# Authentication is npm trusted publishing: npm exchanges this job's OIDC
-# token for a short-lived credential, so no NPM_TOKEN secret exists. The
-# package's npm Settings > Trusted Publisher must name this repository and
-# workflow with the stage publish permission.
+# Publishes the package for a semver tag, e.g. `1.0.0`, checks if package.json
+# has that version.
+#
 
 name: Publish
 
 on:
     push:
         tags:
-            - "v*"
+            # Semver
+            - '^([0-9]+)\.([0-9]+)\.([0-9]+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+)?$'
 
 permissions:
     contents: read
@@ -66,4 +62,4 @@ jobs:
             # npm, from Node, only here: Bun cannot stage a publish or
             # publish by trusted publishing. Its prepack builds with Bun.
             - name: Publish
-              run: mise exec node@24 -- npm stage publish
+              run: mise exec node@24 -- npm publish

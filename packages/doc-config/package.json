@@ -1,0 +1,20 @@
+{
+    "name": "@chewygumxx/doc-config",
+    "version": "0.0.0",
+    "description": "Documentation tooling for chewygumxx repositories, reserved for later",
+    "keywords": [
+        "collection",
+        "docs"
+    ],
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/doc-config#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/chewygumxx/shared-config.git",
+        "directory": "packages/doc-config"
+    },
+    "license": "GPL-3.0-only",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}

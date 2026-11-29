@@ -45,6 +45,7 @@ npm such that updates cascade predictably.
 | [`@chewygumxx/validate-config`](packages/validate-config)                         | Validation tooling for chewygumxx repositories: lint, format, test and type checks                                    |
 | [`@chewygumxx/build-config`](packages/build-config)                               | Development environment tooling for chewygumxx repositories: tasks, commits, worktrees, vendored sources and releases |
 | [`@chewygumxx/common-config`](packages/common-config)                             | Common tooling for chewygumxx repositories: secrets, file headers and repository scaffolding                          |
+| [`@chewygumxx/doc-config`](packages/doc-config)                                   | Documentation tooling for chewygumxx repositories, reserved for later                                                 |
 
 `bun create @chewygumxx/repo` is the
 [repository scaffolder](packages/create-repo). Its templates utilise the

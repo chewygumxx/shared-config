@@ -108,8 +108,14 @@ try {
     await run("bun", ["install", "--production", "--ignore-scripts"], {
         cwd: installed,
     });
-    if (!values.registry && !values.tarball)
+    if (!values.registry && !values.tarball) {
         await useWorkspaceConfigs(join(installed, "templates"), scratch);
+        // The bundled skills-lock.json records the released packages'
+        // skills, not the workspace's, so the skills sync may update it, as
+        // it does outside CI. Vendored sources are not needed to check.
+        env.CI = "";
+        env.CGXX_VENDIR_SYNC = "0";
+    }
 
     for (const { template, features } of scenarios) {
         const name = [template, ...features].join("-");

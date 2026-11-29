@@ -1,7 +1,4 @@
 {
     "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-    "extends": ["@chewygumxx/biome-config/configs/recommended"],
-    "files": {
-        "includes": ["!**/*.yaml", "!**/*.yml", "!**/*.md", "!skills-lock.json"]
-    }
+    "extends": ["@chewygumxx/biome-config/configs/recommended"]
 }

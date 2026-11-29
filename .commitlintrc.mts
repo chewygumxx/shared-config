@@ -99,6 +99,11 @@ const config = defineConfig({
             fullName: "mise",
             description: "@chewygumxx/mise-tasks-config",
         },
+        {
+            name: "validate",
+            fullName: "Validation collection",
+            description: "@chewygumxx/validate-config",
+        },
     ],
 });
 

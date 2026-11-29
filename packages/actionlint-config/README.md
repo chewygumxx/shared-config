@@ -36,14 +36,13 @@ mise use aqua:rhysd/actionlint@1.7.12
 bun add --dev @chewygumxx/actionlint-config
 ```
 
-actionlint reads only `.github/actionlint.yaml` by itself, so name this file:
+In a chewygumxx repository, the validation collection,
+`@chewygumxx/validate-config`, installs this package, and the `actionlint` step
+of [`@chewygumxx/hk-config`](../hk-config) runs actionlint by it on the files hk
+selects. Elsewhere, pass it the tracked files:
 
-```json
-{
-  "scripts": {
-    "lint:actions": "actionlint -config-file node_modules/@chewygumxx/actionlint-config/config.yaml"
-  }
-}
+```sh
+actionlint -config-file node_modules/@chewygumxx/actionlint-config/config.yaml
 ```
 
 > [!NOTE]

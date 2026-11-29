@@ -16,6 +16,9 @@
 *.cache/
 *.tmp/
 
+# The source of dependencies, which vendir syncs for agents to read
+vendor/
+
 node_modules/
 *.tgz
 

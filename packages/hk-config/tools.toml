@@ -1,0 +1,28 @@
+# vim:set expandtab shiftwidth=4 filetype=toml:
+# SPDX-License-Identifier: GPL-3.0-only
+#:schema https://mise.jdx.dev/schema/mise.json
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/packages/hk-config/tools.toml
+#
+#
+
+#
+# https://mise.jdx.dev/configuration.html
+#
+# hk, at the version steps.pkl is written for, and the linters the steps run
+# that are not npm packages. Link this file into .config/mise/conf.d/; a
+# repository's own [tools] replace these pins.
+#
+
+[tools]
+hk                   = "2.14.0"
+actionlint           = "1.7.12"
+editorconfig-checker = "4.0.2"
+shellcheck           = "0.11.0"
+shfmt                = "3.14.1"
+tombi                = "1.11.3"
+uv                   = "0.12.19"
+yamllint             = { version = "1.38.0", depends = [ "uv" ] }

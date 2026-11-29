@@ -28,6 +28,7 @@
     },
     "skills": [
         "npm:@chewygumxx/commitlint-config",
-        "npm:@chewygumxx/mise-tasks-config"
+        "npm:@chewygumxx/mise-tasks-config",
+        "npm:@chewygumxx/vendir-config"
     ]
 }

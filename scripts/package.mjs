@@ -533,6 +533,11 @@ async function main() {
         rest.length
     ) {
         await compose(root, target, { [command]: rest });
+        await run(
+            "bun",
+            ["run", "sort-package-json", `packages/${target}/package.json`],
+            { capture: true },
+        );
         await run("bun", ["install", "--lockfile-only", "--ignore-scripts"], {
             capture: true,
         });

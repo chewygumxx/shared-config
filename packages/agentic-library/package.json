@@ -1,0 +1,20 @@
+{
+    "name": "@chewygumxx/agentic-library",
+    "version": "0.0.0",
+    "description": "Agent assets for chewygumxx repositories, reserved for later",
+    "keywords": [
+        "collection",
+        "agents"
+    ],
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/agentic-library#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/chewygumxx/shared-config.git",
+        "directory": "packages/agentic-library"
+    },
+    "license": "GPL-3.0-only",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}

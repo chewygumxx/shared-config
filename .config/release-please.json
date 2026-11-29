@@ -11,6 +11,11 @@
         "packages/actionlint-config": {
             "component": "actionlint-config"
         },
+        "packages/agentic-library": {
+            "bump-minor-pre-major": true,
+            "component": "agentic-library",
+            "initial-version": "0.1.0"
+        },
         "packages/biome-config": {
             "component": "biome-config"
         },

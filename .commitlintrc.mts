@@ -119,6 +119,11 @@ const config = defineConfig({
             fullName: "Documentation collection",
             description: "@chewygumxx/doc-config",
         },
+        {
+            name: "agentic",
+            fullName: "Agentic library",
+            description: "@chewygumxx/agentic-library",
+        },
     ],
 });
 

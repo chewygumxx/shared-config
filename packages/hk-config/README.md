@@ -51,47 +51,50 @@ available and apply the repository's tool options and cache inputs.
 | `packages`          | publint, and attw for typed packages       |       |
 | `sort_package_json` | `package.json` key order                   | yes   |
 | `tsc`               | Types                                      |       |
+| `vendir`            | `.config/vendir.yml` is current            | yes   |
 
-The last five check the whole project on every run. The rest take the
+The last six check the whole project on every run. The rest take the
 selected files. `lint` maps every step and `format` every step that fixes.
+`packages` skips a private package, and `vendir` passes without
+`.config/vendir.yml`.
+
+`hooks` holds the hooks a repository's `hk.pkl` takes whole: `check` and
+`fix`, which `mise run lint` and `mise run format` run; `pre-commit`, which
+lints the staged files, skipping the whole-project steps, which CI runs with
+the tests; and `commit-msg`, which runs commitlint.
 
 ## Usage
 
-Install the package, and each CLI the steps you use run. The npm ones are
-optional peer dependencies, run with `bun run`; pin the rest with mise:
+The validation collection, `@chewygumxx/validate-config`, brings this
+package and the npm CLIs its steps run, which are its optional peer
+dependencies, run with `bun run`. `tools.toml` pins hk and the linters that
+are not npm packages; link it into `.config/mise/conf.d/`:
 
 ```sh
 bun add --dev --exact @chewygumxx/hk-config
-mise use aqua:jdx/hk@2.14.0 aqua:koalaman/shellcheck aqua:mvdan/sh
+ln -s ../../../node_modules/@chewygumxx/hk-config/tools.toml .config/mise/conf.d/40-cgxx-hk.toml
 ```
 
 Import the steps into `.config/hk.pkl`, amending the hk configuration at the
-version they are written for:
+version they are written for, and take the hooks:
 
 ```pkl
 amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
 
-import "../node_modules/@chewygumxx/hk-config/steps.pkl" as cgxx
+import "../node_modules/@chewygumxx/hk-config/steps.pkl" as shared
 
-hooks {
-    ["check"] { steps = cgxx.lint }
-    ["fix"] {
-        stage = false
-        steps = cgxx.format
-    }
-}
+local cgxx = (shared) {}
+
+hooks = cgxx.hooks
 ```
 
 Steps read their configuration from the other `@chewygumxx` packages in
 `node_modules`, and from `.config/prettierrc.json` and
 `.config/remarkrc.json`.
 
-When upgrading from the 2.13.0 schema, update the consumer's `Config.pkl`
-import and hk installation to match the 2.14.0 package used by `steps.pkl`.
-
-Run `bun ci` before `hk install --mise` so `hk.pkl` can load the shared
-steps. The [mise setup](../mise-tasks-config#usage) shows how to run both
-on `mise install`.
+`hk.pkl` can load the shared steps only once the packages are installed, so
+hk's hooks are installed after `bun ci`: the `setup` task of the
+[mise setup](../mise-tasks-config#usage) runs `hk install --mise`.
 
 The shared mise tasks run hk quietly by default. Warnings and failure
 diagnostics remain visible. Use `mise run lint --verbose` or
@@ -100,7 +103,20 @@ use `hk check --quiet` or `hk fix --quiet`.
 
 ## Extending
 
-Pick steps one by one rather than all of them:
+Amend a hook's mapping to change a step or add one of your own:
+
+```pkl
+hooks = (cgxx.hooks) {
+    ["check"] {
+        steps = (cgxx.lint) {
+            ["packages"] { check = "bun run cgxx-lint-packages packages/*/" }
+            ["mine"] { check = "./scripts/check-mine" }
+        }
+    }
+}
+```
+
+Or pick steps one by one rather than all of them:
 
 ```pkl
 ["check"] {
@@ -111,27 +127,27 @@ Pick steps one by one rather than all of them:
 }
 ```
 
-Amend a mapping to change a step or add one of your own:
-
-```pkl
-steps = (cgxx.lint) {
-    ["packages"] { check = "bun run cgxx-lint-packages packages/*/" }
-    ["mine"] { check = "./scripts/check-mine" }
-}
-```
-
 When overriding a command that inherits a `bun run` prefix, write the
 command starting with the CLI name, or set `prefix = null` to supply the
 whole invocation yourself. Use a string prefix for shell commands and an
 argv list for structured commands.
 
 A step's cache keys on its files, its configuration, `bun.lock` and
-`.config/mise/config.toml`. Add inputs for every step by amending the module:
+`.config/mise/config.toml`. Amend the module to add inputs for every step,
+or steps for the pre-commit hook to skip; hk's Pkl cannot amend the
+module's own lists through `super`:
 
 ```pkl
-local cgxx = (import("../node_modules/@chewygumxx/hk-config/steps.pkl")) {
-    extraInputs = List("vendor/**")
+local cgxx = (shared) {
+    extraInputs = List("vendor-config/**")
+    extraPreCommitSkip = List("slow")
 }
 ```
+
+hk's version appears in `tools.toml`, in `steps.pkl`'s imports and in every
+`hk.pkl`, and all three must agree. This package's `vendir` list declares
+hk's source, for [`@chewygumxx/vendir-config`](../vendir-config), and the
+`extending-hk-config` skill, under `skills/`, explains all of this to an
+agent.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

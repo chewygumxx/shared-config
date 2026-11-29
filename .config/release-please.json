@@ -36,6 +36,11 @@
         "packages/cz-commitlint": {
             "component": "cz-commitlint"
         },
+        "packages/doc-config": {
+            "bump-minor-pre-major": true,
+            "component": "doc-config",
+            "initial-version": "0.1.0"
+        },
         "packages/editorconfig-checker-config": {
             "component": "editorconfig-checker-config"
         },

@@ -114,6 +114,11 @@ const config = defineConfig({
             fullName: "Common collection",
             description: "@chewygumxx/common-config",
         },
+        {
+            name: "doc",
+            fullName: "Documentation collection",
+            description: "@chewygumxx/doc-config",
+        },
     ],
 });
 

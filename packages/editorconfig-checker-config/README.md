@@ -36,14 +36,13 @@ mise use aqua:editorconfig-checker/editorconfig-checker@4.0.2
 bun add --dev @chewygumxx/editorconfig-checker-config
 ```
 
-With no files named, it checks every tracked file:
+In a chewygumxx repository, the validation collection,
+`@chewygumxx/validate-config`, installs this package, and the `editorconfig`
+step of [`@chewygumxx/hk-config`](../hk-config) runs editorconfig-checker by it
+on the files hk selects. Elsewhere, pass it the tracked files:
 
-```json
-{
-  "scripts": {
-    "lint:editorconfig": "editorconfig-checker -config node_modules/@chewygumxx/editorconfig-checker-config/config.json"
-  }
-}
+```sh
+editorconfig-checker -config node_modules/@chewygumxx/editorconfig-checker-config/config.json
 ```
 
 The file has no `Version`, so that it applies to whichever version of

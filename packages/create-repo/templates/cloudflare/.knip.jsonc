@@ -15,33 +15,35 @@
 {
     "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
     "ignoreDependencies": [
-        // The shared configurations, named by path in the hk steps or the
-        // mise conf.d link, by `extends` or `import`, or from
-        // `.secretlintrc.json`.
+        // The collections, which install the configurations the hk steps,
+        // hk.pkl and the conf.d links read and the CLIs the steps run, none
+        // of which knip sees; and the skills, which the skills CLI links.
         "@chewygumxx/.+",
-        // Extended by @chewygumxx/commitlint-config, which depends on them.
+        // Extended by @chewygumxx/commitlint-config, which depends on it.
         "@commitlint/config-conventional",
-        // Run by the hk steps, which knip does not read.
-        "commitizen",
-        "secretlint",
-        "sort-package-json",
-        "sync-header-metadata",
         // Run by the mise tasks and the hk types step.
         "wrangler"
     ],
     // The tool manager, which `package.json` runs for its `check`.
     "ignoreBinaries": ["mise"],
-    // Vitest's own default, which knip does not see when a Vitest plugin,
-    // such as the Workers pool, runs the tests.
-    "vitest": {
-        "entry": ["**/*.{test,spec}.?(c|m)[jt]s?(x)"]
+    // Their configurations, which knip reads only when it is told to: the
+    // CLIs are the collections' dependencies, not this repository's, and
+    // prettier and remark are configured under `.config/`.
+    "commitlint": {
+        "config": [".commitlintrc.mts"]
     },
-    // Configured under `.config/`, where neither tool looks unless the hk
-    // steps pass the path.
     "prettier": {
         "config": [".config/prettierrc.json"]
     },
     "remark": {
         "config": [".config/remarkrc.json"]
+    },
+    "typescript": {
+        "config": ["tsconfig.json"]
+    },
+    // Vitest's own default, which knip does not see when a Vitest plugin,
+    // such as the Workers pool, runs the tests.
+    "vitest": {
+        "entry": ["**/*.{test,spec}.?(c|m)[jt]s?(x)"]
     }
 }

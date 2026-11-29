@@ -1,5 +1,6 @@
 {
     "name": "repo-tmpl",
+    "version": "0.0.0",
     "private": true,
     "description": "Repository Template",
     "keywords": [
@@ -16,7 +17,7 @@
     "type": "module",
     "scripts": {
         "check": "mise run check --all",
-        "prepare": "test ! -d node_modules/skills || DO_NOT_TRACK=1 skills experimental_sync --yes --agent claude-code codex"
+        "prepare": "! command -v mise > /dev/null || mise run --quiet skills"
     },
     "config": {
         "commitizen": {
@@ -24,39 +25,14 @@
         }
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.9",
-        "@chewygumxx/actionlint-config": "^1.0.2",
-        "@chewygumxx/biome-config": "^1.3.1",
-        "@chewygumxx/commitlint-config": "^1.2.0",
-        "@chewygumxx/cspell-config": "^1.0.3",
-        "@chewygumxx/editorconfig-checker-config": "^1.0.1",
-        "@chewygumxx/hk-config": "0.3.1",
-        "@chewygumxx/markdownlint-cli2-config": "^1.1.0",
-        "@chewygumxx/mise-tasks-config": "0.3.2",
-        "@chewygumxx/prettier-config": "^1.0.1",
-        "@chewygumxx/remark-preset": "^1.1.0",
-        "@chewygumxx/secretlint-rule-preset": "^1.0.2",
-        "@chewygumxx/shellcheck-config": "^1.0.1",
+        "@chewygumxx/agentic-library": "0.1.0",
+        "@chewygumxx/build-config": "0.1.0",
+        "@chewygumxx/common-config": "0.1.0",
+        "@chewygumxx/doc-config": "0.1.0",
         "@chewygumxx/skill-creating-bun-repositories": "0.0.2",
-        "@chewygumxx/tombi-config": "0.0.2",
-        "@chewygumxx/tsconfig": "^1.0.1",
-        "@chewygumxx/yamllint-config": "^1.0.1",
+        "@chewygumxx/validate-config": "0.1.0",
         "@cloudflare/vitest-plugin": "^1.9.0",
         "@cloudflare/workers-types": "^5.20261121.1",
-        "@commitlint/cli": "^21.2.4",
-        "@types/bun": "^1.4.5",
-        "commitizen": "^4.3.2",
-        "cspell": "^10.5.2",
-        "cz-git": "^1.14.1",
-        "knip": "^6.47.0",
-        "markdownlint-cli2": "^0.24.2",
-        "prettier": "^3.10.1",
-        "remark-cli": "^12.0.1",
-        "secretlint": "^13.0.7",
-        "skills": "^1.9.0",
-        "sort-package-json": "^4.1.0",
-        "sync-header-metadata": "^2.4.3",
-        "typescript": "^7.0.2",
         "vitest": "^5.1.1",
         "wrangler": "^4.166.0"
     },

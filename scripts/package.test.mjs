@@ -249,3 +249,20 @@ repository: o/s
     assert.equal(trustListed(list, "o/s"), false);
     assert.equal(trustListed("", "o/r"), false);
 });
+
+test("sync re-pins workspace members and lists their skills", async () => {
+    await writeFile(
+        join(root, "packages/set/package.json"),
+        json({
+            name: "@o/set",
+            version: "0.0.0",
+            dependencies: { "@o/a-config": "1.0.0", tool: "2.0.0" },
+        }),
+    );
+    const pkg = await compose(root, "set", { sync: true });
+    assert.deepEqual(pkg.dependencies, {
+        "@o/a-config": "1.2.3",
+        tool: "2.0.0",
+    });
+    assert.deepEqual(pkg.skills, ["npm:@o/a-config"]);
+});

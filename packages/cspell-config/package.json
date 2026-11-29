@@ -14,14 +14,20 @@
         "directory": "packages/cspell-config"
     },
     "license": "GPL-3.0-only",
+    "type": "module",
     "exports": {
         ".": "./config.yaml",
         "./config.yaml": "./config.yaml",
         "./en.utf-8.add": "./en.utf-8.add"
     },
+    "bin": {
+        "cgxx-cspell-words": "bin/cgxx-cspell-words.js"
+    },
     "files": [
+        "bin",
         "config.yaml",
-        "en.utf-8.add"
+        "en.utf-8.add",
+        "words.js"
     ],
     "peerDependencies": {
         "cspell": "^10.3.6"

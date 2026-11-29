@@ -65,4 +65,17 @@ shared list:
 as Neovim's `spellfile` requires, so Neovim can list it after its own word list
 and check against the same vocabulary.
 
+## Adding words
+
+`cgxx-cspell-words add <word>...` adds words to `.config/cspell.json`'s
+`words`, or to the word list or configuration `--file` names, sorted without
+regard to case and skipping any already known. `--commit` commits the file
+alone, as `<type>: Know <words>`, with `--type` giving the type and scope,
+`chore` by default. The `words:add` task of
+[`@chewygumxx/mise-tasks-config`](../mise-tasks-config) runs it.
+
+The `adding-spelling-words` skill, under `skills/`, tells an agent when a
+word belongs to the repository, when to the house list, and when it is a
+misspelling.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

@@ -31,7 +31,8 @@ bun create @chewygumxx/repo my-thing
 
 It asks for anything not given as a flag, shows a summary, and on
 confirmation copies the chosen template and runs `mise install` in it, which
-installs the tools, the packages and the git hooks. It then rewrites the
+installs the tools and the packages and runs setup: the packages' tools,
+the Git hooks and the vendored sources. It then rewrites the
 template's identity, records the new repository's own words for the spell
 check, runs `mise run format --all`, and commits once `mise run check --all`
 passes. Only then does it create the repository, set the metadata App's
@@ -39,7 +40,9 @@ passes. Only then does it create the repository, set the metadata App's
 push. A failure before that leaves nothing on GitHub.
 
 It needs Bun 1.4 or later, `git`, `mise`, and `gh` logged in with
-`gh auth login`. It runs `mise trust` on the directory it creates.
+`gh auth login`. It runs `mise trust` on the directory it creates, and
+sets the Release Please App's variable and secret as it does the
+metadata App's.
 
 Run with `npm create` instead, it still needs Bun: the CLI runs on it.
 
@@ -58,41 +61,29 @@ Run with `npm create` instead, it still needs Bun: the CLI runs on it.
 ## What a new repository holds
 
 Every template sets a repository up as
-[shared-config](https://github.com/chewygumxx/shared-config) and
-[agentic-library](https://github.com/chewygumxx/agentic-library) are:
+[shared-config](https://github.com/chewygumxx/shared-config) is, on the
+shared configuration packages:
 
-- **mise** is the switchboard. `.config/mise/config.toml` pins Bun, hk and
-  the linters that are not npm packages, and its `postinstall` hook runs
-  `bun ci && hk install --mise` outside CI. The tasks in
-  `.config/mise/tasks.toml` extend the `cgxx:` templates of
-  `@chewygumxx/mise-tasks-config`, linked in `.config/mise/conf.d/`.
-  `mise run check` runs `lint` and `test`, `mise run format` runs the
-  formatters, and `mise run commit` composes a commit.
-- **hk** runs the steps of `@chewygumxx/hk-config`, by `.config/hk.pkl`:
-  `lint` and `format` are its `check` and `fix` hooks, and its git hooks run
-  `mise run check --staged` before a commit and commitlint on its message.
-  Lint and format select changed files by default and report warnings and
-  failures. Use `--staged` for staged files, `--all` for all tracked and
-  unignored files, or `--verbose` for hk debug output.
-- The configurations the steps read: the shared `@chewygumxx` packages,
-  `.config/cspell.json`, `.config/prettierrc.json`, `.config/remarkrc.json`,
-  `.config/tombi.toml`, `.biome.json`, `.markdownlint-cli2.jsonc`,
-  `.secretlintrc.json` and `.knip.jsonc`.
-- `package.json` delegates `check` to `mise run check --all` and selects
-  cz-git as the Commitizen adapter.
-- CI calls the shared workflows of
-  [chewygumxx/.github](https://github.com/chewygumxx/.github) at `v1`, then
-  `bun run check`. Dependabot groups the `@chewygumxx` bumps.
-- `AGENTS.md` holds the guidance for agents, and the
-  `creating-bun-repositories` skill, an exact devDependency, explains
-  the setup to them: the `skills` CLI links it into `.agents/skills/` and
-  `.claude/skills/` on every install, and `skills-lock.json` records it.
-
-The templates pin `@chewygumxx/hk-config` and
-`@chewygumxx/mise-tasks-config` to exact versions. The Biome CLI matches
-the schema version in `@chewygumxx/biome-config`. The bundled Bun lockfiles
-record the exact versions installed by each template, including packages
-whose manifests use caret ranges.
+- **The collections** in `devDependencies`, each pinned exactly:
+  `@chewygumxx/validate-config`, `build-config` and `common-config` bring
+  every configuration, the hk steps, the mise tasks and the CLIs they
+  run; `doc-config` and `agentic-library` are reserved for what follows.
+- **mise** is the switchboard. `.config/mise/config.toml` pins Bun and
+  holds the `postinstall` hook, which runs `bun ci` and then
+  `mise run setup` outside CI. `conf.d/` links the files the packages ship:
+  the standard tasks, their `cgxx:` templates, and the tools they pin.
+  `tasks.toml` is for the repository's own tasks.
+- **hk** runs hk-config's steps and hooks, by `.config/hk.pkl`: `lint` and
+  `format`, a pre-commit hook that lints the staged files and leaves the
+  whole-project steps and the tests to CI, and commitlint on each message.
+- **Release Please** proposes releases as the Release Please App, and the
+  metadata sync applies `.repo-metadata.jsonc` as the metadata App.
+  `typescript --with publish` publishes each release to npm.
+- **For agents**: `AGENTS.md` maps each concern to the tool that owns it;
+  the skills the packages ship are linked on every install and recorded
+  in `skills-lock.json`, which the first install writes; `vendor/` holds
+  the source of the pinned tools, which setup syncs; and `.config/wt.toml`
+  links worktrunk's hooks, which provision each new worktree.
 
 `--template` chooses one, `standard` by default, and `--with` turns on its
 optional features; `--help` lists both. A package version always creates
@@ -105,12 +96,11 @@ they name.
 
 Each template is an ordered list of layers under `templates/`, declared in
 `lib/templates.js`: a later layer's file replaces the same file from an
-earlier one. `common` holds what every repository carries, `bun` the mise
-and hk setup, `typescript` its sources, `typescript-publish` what
+earlier one. `common` holds what every repository carries, `bun` the mise,
+hk and release setup, `typescript` its sources, `typescript-publish` what
 `--with publish` replaces and adds, and `cloudflare` the Worker. A layer
 that holds a `package.json` holds its `bun.lock`; regenerate it with
-`bun install --lockfile-only` in the layer's directory, and delete the
-`node_modules` that leaves, if any.
+`bun install --lockfile-only` in the layer's directory.
 
 The templates' identity stays `chewygumxx/repo-tmpl`:
 `~chewygumxx/repo-tmpl.git` in every file header and the slug in
@@ -121,17 +111,19 @@ header sync out of `templates/`. After its edits, init fails if
 
 A layer stores `.gitignore` as `_gitignore`, since npm drops nested
 `.gitignore` files from the package, and it is renamed back on copy. The
-last layer's applies to all of them. npm drops symlinks too, so a layer holds
-only regular files, and the copy makes both mise template links in `.config/mise/conf.d/`.
+last layer's applies to all of them. npm drops symlinks too, so a layer
+holds only regular files, and the copy makes the links into the
+packages: the five in `.config/mise/conf.d/` and `.config/wt.toml`.
 
 ## Development
 
 From the workspace root, run `mise run templates:materialize` to inspect
 the composed templates in `.templates/` or `mise run templates:verify`
 to exercise all four combinations from the packed CLI. The verifier uses
-packed workspace configs and checks a fresh clone of every generated
-repository. Add `--template typescript` to focus on a template and its
-feature combinations, or `--registry` to test the bundled pins from npm.
+packed workspace packages, each collection's members included, and checks
+a fresh clone of every generated repository. Add `--template typescript`
+to focus on a template and its feature combinations, or `--registry` to
+test the bundled pins from npm.
 
 The templates keep the `chewygumxx/repo-tmpl` identity until the CLI
 initialises them. The root `.gitattributes` preserves their headers.
@@ -160,29 +152,34 @@ bun create @chewygumxx/repo \
 Run with `--help` for every flag. Without a terminal, the name and
 `--description` are required, topics and scopes default to none, and `--yes`
 is required. `--dry-run` does everything locally and prints the GitHub
-commands instead of running them. `--no-metadata` skips the App variable and
-secret, and switches the metadata sync off in the new repository's
-`ci.yaml`.
+commands instead of running them. `--no-metadata` skips the metadata App's
+variable and secret, and switches the metadata sync off in the new
+repository's `ci.yaml`. `--no-release` skips the Release Please App's,
+whose workflow stays skipped until they are set.
 
-## The metadata App private key
+## The GitHub Apps' private keys
 
-The client ID is read from the `chewygumxx/shared-config` repository's
-variable. The private key comes from the first of:
+Each App's client ID is read from the `chewygumxx/shared-config`
+repository's variable, `METADATA_APP_CLIENT_ID` or `RELEASE_APP_CLIENT_ID`.
+Each private key comes from the first of:
 
-1. `--metadata-key-file <path>`, or `-` for standard input
-2. `METADATA_APP_PRIVATE_KEY`, the key itself
-3. `METADATA_APP_PRIVATE_KEY_FILE`, a path
-4. The output of `--metadata-key-command` or
-   `CREATE_REPO_METADATA_KEY_COMMAND`, such as `pass show github/metadata-app`
+| Source | Metadata App | Release Please App |
+| --- | --- | --- |
+| A file, or `-` for standard input | `--metadata-key-file` | `--release-key-file` |
+| The key itself | `METADATA_APP_PRIVATE_KEY` | `RELEASE_APP_PRIVATE_KEY` |
+| A path | `METADATA_APP_PRIVATE_KEY_FILE` | `RELEASE_APP_PRIVATE_KEY_FILE` |
+| A command's output | `--metadata-key-command`, `CREATE_REPO_METADATA_KEY_COMMAND` | `--release-key-command`, `CREATE_REPO_RELEASE_PLEASE_KEY_COMMAND` |
 
-Variables may be set in an env-file, `~/.config/chewygumxx/create-repo.env` by
-default or `--env-file`. Setting the command there once is enough:
+Only one key can come from standard input. Variables may be set in an
+env-file, `~/.config/chewygumxx/create-repo.env` by default or
+`--env-file`. Setting the commands there once is enough:
 
 ```sh
 CREATE_REPO_METADATA_KEY_COMMAND="pass show github/metadata-app"
+CREATE_REPO_RELEASE_PLEASE_KEY_COMMAND="pass show github/release-app"
 ```
 
-The key is only ever written to the standard input of `gh secret set`. It is
+A key is only ever written to the standard input of `gh secret set`. It is
 not printed or stored, and the variables above are removed from the
 environment of every other command it runs, including `bun install`.
 

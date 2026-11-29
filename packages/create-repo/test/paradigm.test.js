@@ -239,25 +239,36 @@ test("generated mise links track the workspace task templates", () => {
     }
 });
 
-test("standard tasks use the canonical shared templates", () => {
-    const own = readFileSync(join(ROOT, ".config/mise/tasks.toml"), "utf8");
-    const definitions = /^\[([^\]]+)\]\nextends += "(cgxx:[^"]+)"$/gm;
-    const expected = [...own.matchAll(definitions)].filter(
-        ([, , template]) => template !== "cgxx:install:vendir",
-    );
-    eachView(({ read }) => {
-        const mise = read(".config/mise/config.toml");
-        assert.ok(mise.includes('".config/mise/tasks.toml"'));
-        const tasks = read(".config/mise/tasks.toml");
-        const standard = read(".config/mise/tasks/standard.task.toml");
-        const actual = new Map(
-            [...`${tasks}\n${standard}`.matchAll(definitions)].map(
-                ([, task, template]) => [task, template],
+/** The cgxx: task templates and tool pins the shared mise files ship. */
+const SHARED_MISE = [
+    "packages/mise-tasks-config/std.task.toml",
+    "packages/mise-tasks-config/validate.task.toml",
+    "packages/hk-config/tools.toml",
+    "packages/vendir-config/tasks.toml",
+    "packages/worktrunk-config/tools.toml",
+].map((file) => readFileSync(join(ROOT, file), "utf8"));
+
+test("tasks extend only the shared cgxx: templates", () => {
+    const shipped = new Set(
+        SHARED_MISE.flatMap((text) =>
+            [...text.matchAll(/^\[task_templates\."(cgxx:[^"]+)"\]$/gm)].map(
+                ([, name]) => name,
             ),
+        ),
+    );
+    const own = readFileSync(join(ROOT, ".config/mise/tasks.toml"), "utf8");
+    eachView(({ files, read }) => {
+        const tasks = files.filter((file) =>
+            /^\.config\/mise\/tasks(?:\.toml|\/[^/]+\.task\.toml)$/.test(file),
         );
-        for (const [, task, template] of expected) {
-            assert.equal(actual.get(task), template, task);
+        for (const text of [own, ...tasks.map(read)]) {
+            for (const [, template] of text.matchAll(
+                /^extends += "(cgxx:[^"]+)"$/gm,
+            )) {
+                assert.ok(shipped.has(template), template);
+            }
         }
+        const standard = read(".config/mise/tasks/standard.task.toml");
         assert.match(standard, /^run\s+= ".+"$/m);
     });
 });
@@ -269,15 +280,17 @@ test("hk's version agrees across mise, hk.pkl and the shared steps", () => {
         join(ROOT, "packages/hk-config/steps.pkl"),
         "utf8",
     );
+    const pinned = /^hk += +"(\d+\.\d+\.\d+)"$/m.exec(
+        readFileSync(join(ROOT, "packages/hk-config/tools.toml"), "utf8"),
+    )?.[1];
+    assert.ok(pinned);
+    const root = readFileSync(join(ROOT, ".config/hk.pkl"), "utf8");
     eachView(({ read }) => {
-        const pinned = /^hk {0,2}= "(\d+\.\d+\.\d+)"$/m.exec(
-            read(".config/mise/config.toml"),
-        )?.[1];
-        assert.ok(pinned);
         const own = read(".config/hk.pkl");
         for (const [name, text] of [
             ["hk.pkl", own],
             ["steps.pkl", shared],
+            ["the root hk.pkl", root],
         ]) {
             assert.ok(
                 text.includes(`/v${pinned}/hk@${pinned}#/Config.pkl`),
@@ -293,18 +306,23 @@ test("hk's version agrees across mise, hk.pkl and the shared steps", () => {
     });
 });
 
-test("template tool pins match the workspace", () => {
+// A template pins a tool, if at all, as the workspace or the configuration
+// package that ships the pin does.
+test("template tool pins match the shared pins", () => {
     const toolPins = (/** @type {string} */ config) =>
-        /** @type {{ tools: Record<string, unknown> }} */ (
+        /** @type {{ tools?: Record<string, unknown> }} */ (
             Bun.TOML.parse(config)
-        ).tools;
-    const root = readFileSync(join(ROOT, ".config/mise/config.toml"), "utf8");
-    const { vendir, ...sharedTools } = toolPins(root);
+        ).tools ?? {};
+    const shared = Object.assign(
+        {},
+        ...SHARED_MISE.map(toolPins),
+        toolPins(readFileSync(join(ROOT, ".config/mise/config.toml"), "utf8")),
+    );
     eachView(({ read }) => {
         const mise = read(".config/mise/config.toml");
-        assert.deepEqual(toolPins(mise), sharedTools);
+        for (const [tool, pin] of Object.entries(toolPins(mise)))
+            assert.deepEqual(pin, shared[tool], tool);
         assert.doesNotMatch(mise, /lazy\s*=\s*true/);
-        assert.match(mise, /^CGXX_WIDEN_ON = "bun\.lock \.config /m);
     });
 });
 

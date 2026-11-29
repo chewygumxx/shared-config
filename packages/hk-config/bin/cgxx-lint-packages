@@ -13,7 +13,8 @@
 #
 # Checks each package directory, the current one by default, with publint,
 # and a typed package's types with attw, reporting every failure before
-# failing. attw prints its table only for a package that fails.
+# failing. attw prints its table only for a package that fails. A private
+# package publishes nothing, so it is skipped.
 
 set -eu
 
@@ -22,6 +23,9 @@ set -eu
 status=0
 for dir; do
     dir=${dir%/}
+    if grep -Eq '^[[:space:]]*"private":[[:space:]]*true' "$dir/package.json"; then
+        continue
+    fi
     if ! bun run publint --level warning "$dir"; then
         status=1
     fi

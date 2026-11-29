@@ -49,6 +49,7 @@ npm such that updates cascade predictably.
 | [`@chewygumxx/agentic-library`](packages/agentic-library)                         | Agent assets for chewygumxx repositories, reserved for later                                                          |
 | [`@chewygumxx/monorepo-config`](packages/monorepo-config)                         | Monorepository tooling for chewygumxx repositories, reserved for later                                                |
 | [`@chewygumxx/vendir-config`](packages/vendir-config)                             | Shared vendir tasks that vendor the source of dependencies for agents                                                 |
+| [`@chewygumxx/worktrunk-config`](packages/worktrunk-config)                       | Shared worktrunk hooks that provision each new worktree                                                               |
 
 `bun create @chewygumxx/repo` is the
 [repository scaffolder](packages/create-repo). Its templates utilise the

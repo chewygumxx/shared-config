@@ -134,6 +134,11 @@ const config = defineConfig({
             fullName: "vendir",
             description: "@chewygumxx/vendir-config",
         },
+        {
+            name: "worktrunk",
+            fullName: "worktrunk",
+            description: "@chewygumxx/worktrunk-config",
+        },
     ],
 });
 

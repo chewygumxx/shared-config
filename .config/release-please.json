@@ -95,6 +95,11 @@
             "component": "vendir-config",
             "initial-version": "0.1.0"
         },
+        "packages/worktrunk-config": {
+            "bump-minor-pre-major": true,
+            "component": "worktrunk-config",
+            "initial-version": "0.1.0"
+        },
         "packages/yamllint-config": {
             "component": "yamllint-config"
         }

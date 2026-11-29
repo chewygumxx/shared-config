@@ -1,0 +1,413 @@
+// vim:set expandtab shiftwidth=4 filetype=javascript:
+// SPDX-License-Identifier: GPL-3.0-only
+
+//
+// ~chewygumxx/shared-config.git
+// ::: :/scripts/package.mjs
+//
+
+// @ts-check
+
+// Creates the workspace packages of this repository and declares what a
+// collection package is composed of:
+//
+//   package.mjs new <name> --description <text> --scope <scope> [--title <t>]
+//   package.mjs add <collection> <package>...
+//   package.mjs remove <collection> <package>...
+//   package.mjs check
+//
+// A new package starts at 0.0.0 and is registered with Release Please, the
+// commit scopes and the README's table. A collection pins each member
+// exactly: a workspace package at its workspace version, any other at the
+// version bun.lock resolves, else npm's latest. Members that ship agent
+// skills are listed in the collection's `skills` field, which the skills
+// CLI follows to find them.
+
+import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { run } from "../packages/create-repo/lib/run.js";
+
+const componentPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const releaseConfig = ".config/release-please.json";
+const releaseManifest = ".config/release-please-manifest.json";
+
+/** @param {string} path */
+const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
+
+/**
+ * @param {string} path
+ * @param {unknown} value
+ */
+const writeJson = (path, value) =>
+    writeFile(path, `${JSON.stringify(value, null, 4)}\n`);
+
+/**
+ * @template T
+ * @param {Record<string, T>} record
+ * @returns {Record<string, T>}
+ */
+const sorted = (record) =>
+    Object.fromEntries(
+        Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+    );
+
+/**
+ * The owner, repository and scope this repository publishes under, from the
+ * root manifest's `github:owner/repo` repository.
+ * @param {string} root
+ */
+async function identity(root) {
+    const pkg = await readJson(join(root, "package.json"));
+    const repository =
+        typeof pkg.repository === "string"
+            ? pkg.repository
+            : pkg.repository?.url;
+    const match = /github[:/.](?:com\/)?([^/]+)\/([^/.#]+)/.exec(
+        repository ?? "",
+    );
+    if (!match)
+        throw new Error("The root package.json names no GitHub repository");
+    const [, owner, repo] = match;
+    return { owner, repo, scope: `@${owner}`, license: pkg.license };
+}
+
+/**
+ * The workspace packages by npm name.
+ * @param {string} root
+ * @returns {Promise<Map<string, { dir: string, path: string, pkg: any }>>}
+ */
+async function workspaces(root) {
+    const found = new Map();
+    for (const dir of (await readdir(join(root, "packages"))).sort()) {
+        const path = join(root, "packages", dir, "package.json");
+        const pkg = await readJson(path).catch(() => undefined);
+        if (pkg?.name) found.set(pkg.name, { dir, path, pkg });
+    }
+    return found;
+}
+
+/**
+ * @param {string} text
+ * @param {{ name: string, title: string, description: string }} scope
+ */
+export function addCommitScope(text, { name, title, description }) {
+    if (text.includes(`name: ${JSON.stringify(name)},`))
+        throw new Error(`The commit scope ${name} already exists`);
+    const end = /\n {4}\],\n\}\);\n/;
+    if (!end.test(text))
+        throw new Error(
+            "Cannot find the end of the scopes in .commitlintrc.mts",
+        );
+    return text.replace(
+        end,
+        () =>
+            `\n        {\n` +
+            `            name: ${JSON.stringify(name)},\n` +
+            `            fullName: ${JSON.stringify(title)},\n` +
+            `            description: ${JSON.stringify(description)},\n` +
+            `        },\n    ],\n});\n`,
+    );
+}
+
+/**
+ * Adds a row to the README's package table and realigns its columns.
+ * @param {string} text
+ * @param {string[]} row
+ */
+export function addTableRow(text, row) {
+    const lines = text.split("\n");
+    const start = lines.findIndex((line) => /^\| Package\b/.test(line));
+    if (start === -1) throw new Error("Cannot find the README's package table");
+    let end = start;
+    while (lines[end + 1]?.startsWith("|")) end++;
+    /** @param {string} line */
+    const cells = (line) =>
+        line
+            .slice(1, -1)
+            .split(" | ")
+            .map((cell) => cell.trim());
+    const rows = lines.slice(start, end + 1).map(cells);
+    rows.push(row);
+    const widths = rows[0].map((_, i) =>
+        Math.max(...rows.map((cells) => cells[i].length)),
+    );
+    const rendered = rows.map((cells, i) =>
+        i === 1
+            ? `| ${widths.map((width) => "-".repeat(width)).join(" | ")} |`
+            : `| ${cells.map((cell, j) => cell.padEnd(widths[j])).join(" | ")} |`,
+    );
+    lines.splice(start, end - start + 1, ...rendered);
+    return lines.join("\n");
+}
+
+/**
+ * @param {string} root
+ * @param {{ name: string, description: string, scope: string, title?: string, keywords?: string[], date?: string }} options
+ */
+export async function createPackage(root, options) {
+    const { name, description, scope, keywords = [] } = options;
+    if (!componentPattern.test(name))
+        throw new Error(`${name} is not a lowercase, hyphenated package name`);
+    const title = options.title ?? name;
+    const date = options.date ?? new Date().toISOString().slice(0, 10);
+    const { owner, repo, scope: npmScope, license } = await identity(root);
+    const npmName = `${npmScope}/${name}`;
+    const dir = join(root, "packages", name);
+    if ((await workspaces(root)).has(npmName))
+        throw new Error(`${npmName} already exists`);
+    await mkdir(dir);
+
+    await writeJson(join(dir, "package.json"), {
+        name: npmName,
+        version: "0.0.0",
+        description,
+        keywords,
+        homepage: `https://github.com/${owner}/${repo}/tree/main/packages/${name}#readme`,
+        repository: {
+            type: "git",
+            url: `git+https://github.com/${owner}/${repo}.git`,
+            directory: `packages/${name}`,
+        },
+        license,
+        publishConfig: { access: "public", provenance: true },
+    });
+    await writeFile(
+        join(dir, "README.md"),
+        [
+            "---",
+            `ctime: ${date}`,
+            `mtime: ${date}`,
+            `spdx: ${license}`,
+            `title: "${npmName}"`,
+            "description: >-",
+            `  ${description}`,
+            "tags:",
+            ...["npm", "config", ...keywords].map((tag) => `  - ${tag}`),
+            "---",
+            "",
+            "<!--",
+            "   -",
+            `   - ~${owner}/${repo}.git`,
+            `   - ::: :/packages/${name}/README.md`,
+            "   -",
+            "   -->",
+            "",
+            `# ${npmName}`,
+            "",
+            `${description}.`,
+            "",
+            "<!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->",
+            "",
+        ].join("\n"),
+    );
+    await cp(join(root, "LICENSE"), join(dir, "LICENSE"));
+
+    const config = await readJson(join(root, releaseConfig));
+    config.packages = sorted({
+        ...config.packages,
+        [`packages/${name}`]: {
+            "bump-minor-pre-major": true,
+            component: name,
+            "initial-version": "0.1.0",
+        },
+    });
+    await writeJson(join(root, releaseConfig), config);
+    const manifest = await readJson(join(root, releaseManifest));
+    await writeJson(
+        join(root, releaseManifest),
+        sorted({ ...manifest, [`packages/${name}`]: "0.0.0" }),
+    );
+
+    const commitlint = join(root, ".commitlintrc.mts");
+    await writeFile(
+        commitlint,
+        addCommitScope(await readFile(commitlint, "utf8"), {
+            name: scope,
+            title,
+            description: npmName,
+        }),
+    );
+    const readme = join(root, "README.md");
+    await writeFile(
+        readme,
+        addTableRow(await readFile(readme, "utf8"), [
+            `[\`${npmName}\`](packages/${name})`,
+            description,
+        ]),
+    );
+    return { dir, npmName };
+}
+
+/**
+ * The version to pin a collection member at.
+ * @param {string} root
+ * @param {string} name
+ * @param {Map<string, { pkg: any }>} members the workspace packages
+ */
+async function pinFor(root, name, members) {
+    const workspace = members.get(name);
+    if (workspace) return workspace.pkg.version;
+    const lock = Bun.JSONC.parse(
+        await readFile(join(root, "bun.lock"), "utf8"),
+    );
+    const resolved = lock.packages?.[name]?.[0];
+    if (typeof resolved === "string" && !resolved.includes("@workspace:"))
+        return resolved.slice(resolved.lastIndexOf("@") + 1);
+    const { stdout } = await run("npm", ["view", name, "version"], {
+        capture: true,
+    });
+    return stdout.trim();
+}
+
+/**
+ * Whether a package offers agent skills: its own under skills/, or those of
+ * the packages its `skills` field names.
+ * @param {string} root
+ * @param {{ dir: string, pkg: any } | undefined} member
+ */
+async function shipsSkills(root, member) {
+    if (!member) return false;
+    if (Array.isArray(member.pkg.skills) && member.pkg.skills.length)
+        return true;
+    const entries = await readdir(
+        join(root, "packages", member.dir, "skills"),
+        {
+            withFileTypes: true,
+        },
+    ).catch(() => []);
+    return entries.some((entry) => entry.isDirectory());
+}
+
+/**
+ * The `skills` field a collection needs for its members.
+ * @param {string} root
+ * @param {Record<string, string>} dependencies
+ * @param {Map<string, { dir: string, pkg: any }>} members
+ */
+async function skillsField(root, dependencies, members) {
+    const names = [];
+    for (const name of Object.keys(dependencies))
+        if (await shipsSkills(root, members.get(name)))
+            names.push(`npm:${name}`);
+    return names;
+}
+
+/**
+ * @param {string} root
+ * @param {string} collection the collection's directory under packages/
+ * @param {{ add?: string[], remove?: string[] }} change
+ */
+export async function compose(root, collection, { add = [], remove = [] }) {
+    const members = await workspaces(root);
+    const entry = [...members.values()].find(({ dir }) => dir === collection);
+    if (!entry) throw new Error(`No package in packages/${collection}`);
+    const { pkg, path } = entry;
+    const dependencies = { ...pkg.dependencies };
+    for (const name of remove) {
+        if (!(name in dependencies))
+            throw new Error(`${pkg.name} does not depend on ${name}`);
+        delete dependencies[name];
+    }
+    for (const name of add) {
+        if (name === pkg.name) throw new Error(`${name} cannot contain itself`);
+        dependencies[name] = await pinFor(root, name, members);
+    }
+    const skills = await skillsField(root, dependencies, members);
+    const { dependencies: _, skills: __, ...rest } = pkg;
+    const next = { ...rest };
+    if (Object.keys(dependencies).length)
+        next.dependencies = sorted(dependencies);
+    if (skills.length) next.skills = skills;
+    await writeJson(path, next);
+    return next;
+}
+
+/**
+ * The problems with each collection's pins and skills: every workspace
+ * member pinned at its workspace version, and the skills field complete.
+ * @param {string} root
+ */
+export async function checkCollections(root) {
+    const members = await workspaces(root);
+    const problems = [];
+    for (const { pkg } of members.values()) {
+        for (const [name, pin] of Object.entries(pkg.dependencies ?? {})) {
+            const member = members.get(name);
+            if (member && member.pkg.version !== pin)
+                problems.push(
+                    `${pkg.name} pins ${name} ${pin}, but the workspace is at ${member.pkg.version}`,
+                );
+        }
+        const expected = await skillsField(
+            root,
+            pkg.dependencies ?? {},
+            members,
+        );
+        const actual = Array.isArray(pkg.skills) ? pkg.skills : [];
+        const missing = expected.filter((name) => !actual.includes(name));
+        if (missing.length)
+            problems.push(
+                `${pkg.name} lacks the skills of ${missing.join(", ")}`,
+            );
+    }
+    return problems;
+}
+
+async function main() {
+    const root = process.cwd();
+    const { positionals, values } = parseArgs({
+        allowPositionals: true,
+        options: {
+            description: { type: "string" },
+            scope: { type: "string" },
+            title: { type: "string" },
+            keyword: { type: "string", multiple: true },
+        },
+    });
+    const [command, target, ...rest] = positionals;
+    if (command === "new" && target && !rest.length) {
+        if (!values.description || !values.scope)
+            throw new Error("new needs --description and --scope");
+        const { npmName } = await createPackage(root, {
+            name: target,
+            description: values.description,
+            scope: values.scope,
+            title: values.title,
+            keywords: values.keyword,
+        });
+        await run(
+            "bun",
+            ["run", "sort-package-json", `packages/${target}/package.json`],
+            {
+                capture: true,
+            },
+        );
+        await run("bun", ["install", "--lockfile-only", "--ignore-scripts"], {
+            capture: true,
+        });
+        console.log(`Created ${npmName} in packages/${target}`);
+    } else if (
+        (command === "add" || command === "remove") &&
+        target &&
+        rest.length
+    ) {
+        await compose(root, target, { [command]: rest });
+        await run("bun", ["install", "--lockfile-only", "--ignore-scripts"], {
+            capture: true,
+        });
+    } else if (command === "check" && !target) {
+        const problems = await checkCollections(root);
+        for (const problem of problems) console.error(problem);
+        if (problems.length) process.exitCode = 1;
+    } else {
+        console.error(
+            "Usage: package.mjs new <name> --description <text> --scope <scope> [--title <title>] [--keyword <keyword>]...\n" +
+                "       package.mjs add|remove <collection> <package>...\n" +
+                "       package.mjs check",
+        );
+        process.exitCode = 2;
+    }
+}
+
+if (import.meta.main) await main();

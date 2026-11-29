@@ -71,6 +71,39 @@ flag "--check" help="Fail if a proposed version is inconsistent or already used"
 '''
 run         = "bun scripts/release-status.mjs {% if usage.json %}--json{% endif %} {% if usage.main %}--main{% endif %} {% if usage.check %}--check{% endif %}"
 
+["package:new"]
+description = "Create a workspace package at 0.0.0, registered for release"
+usage       = '''
+arg "<name>" help="The directory under packages/, and the npm name after the scope"
+flag "-d --description <text>" required=#true help="One line for package.json and the README"
+flag "-s --scope <scope>" required=#true help="The commit scope of the package"
+flag "-t --title <title>" help="The scope's title in the commit prompt"
+flag "-k --keyword <keyword>" var=#true help="A package.json keyword and README tag"
+'''
+run         = """
+bun scripts/package.mjs new {{ usage.name | quote }} \
+    --description {{ usage.description | quote }} \
+    --scope {{ usage.scope | quote }} \
+    {% if usage.title %}--title {{ usage.title | quote }}{% endif %} \
+    {% for keyword in usage.keyword | default(value=[]) %}--keyword {{ keyword | quote }} {% endfor %}
+"""
+
+["package:add"]
+description = "Add packages to a collection, pinned exactly"
+usage       = '''
+arg "<collection>" help="The collection's directory under packages/"
+arg "<package>..." help="The npm names of the packages to add"
+'''
+run         = "bun scripts/package.mjs add {{ usage.collection | quote }} {% for name in usage.package %}{{ name | quote }} {% endfor %}"
+
+["package:remove"]
+description = "Remove packages from a collection"
+usage       = '''
+arg "<collection>" help="The collection's directory under packages/"
+arg "<package>..." help="The npm names of the packages to remove"
+'''
+run         = "bun scripts/package.mjs remove {{ usage.collection | quote }} {% for name in usage.package %}{{ name | quote }} {% endfor %}"
+
 ["templates:update-pins"]
 description = "Refresh bundled manifests and lockfiles from released packages"
 usage       = 'flag "--dry-run" help="Show planned shared package updates"'

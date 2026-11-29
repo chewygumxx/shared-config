@@ -27,6 +27,7 @@
         "bin",
         "config.yaml",
         "en.utf-8.add",
+        "skills",
         "words.js"
     ],
     "peerDependencies": {

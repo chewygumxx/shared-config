@@ -14,7 +14,8 @@
 #
 # vendir, and the tasks that vendor the source of dependencies into vendor/
 # for agents to read. Link this file into .config/mise/conf.d/. Setup syncs
-# on every install outside CI, so a fresh clone or worktree has the source.
+# on every install outside CI, so a fresh clone or worktree has the source;
+# CGXX_VENDIR_SYNC=0 skips it, as a scratch checkout may.
 #
 
 [tools]
@@ -27,7 +28,7 @@ usage       = 'flag "-v --verbose" help="Show vendir output" bool_value=#true'
 
 [task_templates."cgxx:setup:vendir"]
 description = "Vendor the source of dependencies, outside CI"
-run         = 'test -n "${CI-}" || bun run cgxx-vendir sync'
+run         = 'test -n "${CI-}" || test "${CGXX_VENDIR_SYNC-1}" = 0 || bun run cgxx-vendir sync'
 depends     = [ "setup:tools" ]
 
 [tasks.vendir]

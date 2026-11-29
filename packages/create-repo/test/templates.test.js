@@ -630,7 +630,7 @@ test("typescript's example test is Bun's", () => {
     assert.doesNotMatch(text, /node:test|node:assert/);
 });
 
-// Bun cannot stage a publish, nor publish by trusted publishing; npm comes
+// Bun cannot publish by trusted publishing; npm comes
 // from Node, fetched for this step alone.
 test("typescript-publish installs with Bun and publishes with npm", () => {
     const text = readFileSync(
@@ -642,7 +642,7 @@ test("typescript-publish installs with Bun and publishes with npm", () => {
         "utf8",
     );
     assert.match(text, /run: bun install --frozen-lockfile$/m);
-    assert.match(text, /run: mise exec node@24 -- npm stage publish$/m);
+    assert.match(text, /run: mise exec node@24 -- npm publish$/m);
     assert.doesNotMatch(text, /npm ci|node -p/);
 });
 

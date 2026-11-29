@@ -4,8 +4,8 @@ mtime: 2026-11-29
 spdx: GPL-3.0-only
 title: "@chewygumxx/common-config"
 description: >-
-  Common tooling for chewygumxx repositories: secrets, file headers and
-  repository scaffolding
+  The tooling every chewygumxx repository shares beyond validation and the
+  development environment, in one devDependency.
 tags:
   - npm
   - config
@@ -21,7 +21,28 @@ tags:
 
 # @chewygumxx/common-config
 
-Common tooling for chewygumxx repositories: secrets, file headers and repository
-scaffolding.
+The tooling every chewygumxx repository shares beyond validation and the
+development environment, in one devDependency, each member pinned
+exactly:
+
+- secretlint, with [`@chewygumxx/secretlint-rule-preset`](../secretlint-rule-preset)
+- sync-header-metadata, which checks and writes each file's header
+- the skills CLI, which links the agent skills the packages ship
+
+## Usage
+
+```sh
+bun add --dev --exact @chewygumxx/common-config
+```
+
+Bun installs each member at the top of `node_modules`, so each
+configuration, CLI and skill is where it would be as a dependency of the
+repository's own. The members' versions move with the collection: a
+release of a member releases the collection with its new pin.
+
+The repository scaffolder, [`@chewygumxx/create-repo`](../create-repo),
+joins once it ships checks of a repository's conformity. Its templates
+depend on this collection, so until then each would release the other in
+turn.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

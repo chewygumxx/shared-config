@@ -475,7 +475,9 @@ test("every bun template's package runs on Bun", () => {
         );
         assert.deepEqual(pkg.engines, { bun: ">=1.4" }, layer);
         assert.ok(!("@types/node" in pkg.devDependencies), layer);
-        assert.match(pkg.devDependencies["@types/bun"], /^\^1\.4\./, layer);
+        // Bun's types come with the validation collection.
+        assert.ok(!("@types/bun" in pkg.devDependencies), layer);
+        assert.ok("@chewygumxx/validate-config" in pkg.devDependencies, layer);
         for (const [name, script] of Object.entries(pkg.scripts)) {
             assert.doesNotMatch(
                 script,

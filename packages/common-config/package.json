@@ -12,6 +12,12 @@
         "directory": "packages/common-config"
     },
     "license": "GPL-3.0-only",
+    "dependencies": {
+        "@chewygumxx/secretlint-rule-preset": "1.0.2",
+        "secretlint": "14.1.0",
+        "skills": "1.9.1",
+        "sync-header-metadata": "2.4.3"
+    },
     "publishConfig": {
         "access": "public",
         "provenance": true

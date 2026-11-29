@@ -104,6 +104,11 @@ const config = defineConfig({
             fullName: "Validation collection",
             description: "@chewygumxx/validate-config",
         },
+        {
+            name: "build",
+            fullName: "Build collection",
+            description: "@chewygumxx/build-config",
+        },
     ],
 });
 

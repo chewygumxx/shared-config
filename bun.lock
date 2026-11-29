@@ -40,6 +40,10 @@
         "@biomejs/biome": "^2.5.14",
       },
     },
+    "packages/build-config": {
+      "name": "@chewygumxx/build-config",
+      "version": "0.0.0",
+    },
     "packages/commitlint-config": {
       "name": "@chewygumxx/commitlint-config",
       "version": "1.2.0",
@@ -245,6 +249,8 @@
     "@chewygumxx/actionlint-config": ["@chewygumxx/actionlint-config@workspace:packages/actionlint-config"],
 
     "@chewygumxx/biome-config": ["@chewygumxx/biome-config@workspace:packages/biome-config"],
+
+    "@chewygumxx/build-config": ["@chewygumxx/build-config@workspace:packages/build-config"],
 
     "@chewygumxx/commitlint-config": ["@chewygumxx/commitlint-config@workspace:packages/commitlint-config"],
 

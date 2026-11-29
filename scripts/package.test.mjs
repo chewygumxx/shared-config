@@ -145,7 +145,7 @@ test("new creates a package at 0.0.0 and registers it", async () => {
     );
     assert.match(
         await read("README.md"),
-        /\| \[`@o\/c-config`\]\(packages\/c-config\) \| Shared C configuration \|/,
+        /\| \[`@o\/c-config`\]\(https:\/\/www\.npmjs\.com\/package\/@o\/c-config\) \| Shared C configuration \|/,
     );
 });
 
@@ -175,6 +175,14 @@ test("a commit scope is added once", () => {
         () => addCommitScope(text, { name: "b", title: "B", description: "" }),
         /already exists/,
     );
+});
+
+test("a short row leaves the middle columns empty", () => {
+    const text = addTableRow("| Package | In | Provides |\n| - | - | - |\n", [
+        "p",
+        "d",
+    ]);
+    assert.match(text, /^\| p +\| +\| d +\|$/m);
 });
 
 test("a table row realigns the columns", () => {

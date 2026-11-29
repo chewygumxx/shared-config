@@ -489,7 +489,7 @@ export function commitlintScopes({ dir, identity: { scopes } }) {
     editText(join(dir, ".commitlintrc.mts"), (text) =>
         replace(
             text,
-            /\n {4}\],\n\}\);\n(?=\nconst typeChoices\b|$)/,
+            /\n {4}\],\n\}\);\n(?=\n(?:const typeChoices|export default)\b|$)/,
             () =>
                 `${scopes
                     .map(

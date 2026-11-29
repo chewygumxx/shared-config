@@ -6,10 +6,9 @@
 // ::: :/packages/create-repo/scripts/verify-templates.js
 //
 
-import { existsSync } from "node:fs";
 import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { run } from "../lib/run.js";
@@ -18,42 +17,52 @@ import { combinations, getTemplate } from "../lib/templates.js";
 const workspace = fileURLToPath(new URL("../../..", import.meta.url));
 const packageDir = fileURLToPath(new URL("..", import.meta.url));
 
-/** Point a scratch copy of the bundled layers at tarballs from this workspace.
+/**
+ * Packs every public package of this workspace but the scaffolder.
+ * @param {string} scratch
+ * @returns {Promise<Map<string, string>>} each package's name to its tarball
+ */
+async function packWorkspace(scratch) {
+    const packages = join(workspace, "packages");
+    /** @type {Map<string, string>} */
+    const tarballs = new Map();
+    for (const dir of (await readdir(packages)).sort()) {
+        const manifest = Bun.file(join(packages, dir, "package.json"));
+        if (!(await manifest.exists())) continue;
+        const { name, private: hidden } = await manifest.json();
+        if (hidden || name === "@chewygumxx/create-repo") continue;
+        const tarball = join(scratch, `${dir}.tgz`);
+        await run(
+            "bun",
+            ["pm", "pack", "--ignore-scripts", "--filename", tarball],
+            { cwd: join(packages, dir), capture: true },
+        );
+        tarballs.set(name, tarball);
+    }
+    return tarballs;
+}
+
+/**
+ * Points a scratch copy of the bundled layers at tarballs from this
+ * workspace: its own dependencies, and through overrides those of the
+ * collections, which pin their members by version.
  * @param {string} templates
  * @param {string} scratch
  */
 async function useWorkspaceConfigs(templates, scratch) {
-    const packages = join(workspace, "packages");
-    /** @type {Map<string, string>} */
-    const tarballs = new Map();
+    const tarballs = await packWorkspace(scratch);
+    const overrides = Object.fromEntries(
+        [...tarballs].map(([name, tarball]) => [name, `file:${tarball}`]),
+    );
     for (const layer of await readdir(templates)) {
         const cwd = join(templates, layer);
         const manifest = Bun.file(join(cwd, "package.json"));
         if (!(await manifest.exists())) continue;
         const pkg = await manifest.json();
         for (const name of Object.keys(pkg.devDependencies)) {
-            if (
-                !name.startsWith("@chewygumxx/") ||
-                name === "@chewygumxx/create-repo"
-            )
-                continue;
-            const dir = join(packages, basename(name));
-            if (!existsSync(join(dir, "package.json"))) continue;
-            let tarball = tarballs.get(name);
-            if (tarball === undefined) {
-                tarball = join(scratch, `${basename(name)}.tgz`);
-                await run(
-                    "bun",
-                    ["pm", "pack", "--ignore-scripts", "--filename", tarball],
-                    {
-                        cwd: dir,
-                        capture: true,
-                    },
-                );
-                tarballs.set(name, tarball);
-            }
-            pkg.devDependencies[name] = `file:${tarball}`;
+            if (overrides[name]) pkg.devDependencies[name] = overrides[name];
         }
+        pkg.overrides = overrides;
         await Bun.write(manifest, `${JSON.stringify(pkg, null, 4)}\n`);
         await run("bun", ["install", "--lockfile-only", "--ignore-scripts"], {
             cwd,
@@ -83,6 +92,8 @@ try {
         GIT_AUTHOR_EMAIL: "create-repo@example.com",
         GIT_COMMITTER_NAME: "Create Repo Test",
         GIT_COMMITTER_EMAIL: "create-repo@example.com",
+        // Vendored sources are not needed to check a repository.
+        CGXX_VENDIR_SYNC: "0",
     };
     let tarball = values.tarball && resolve(values.tarball);
     if (!tarball) {
@@ -108,17 +119,8 @@ try {
     await run("bun", ["install", "--production", "--ignore-scripts"], {
         cwd: installed,
     });
-    if (!values.registry && !values.tarball) {
+    if (!values.registry && !values.tarball)
         await useWorkspaceConfigs(join(installed, "templates"), scratch);
-        // The bundled skills-lock.json records the released packages'
-        // skills, not the workspace's, so the skills sync may update it, as
-        // it does outside CI. Vendored sources are not needed to check.
-        Object.assign(env, {
-            CI: "",
-            GITHUB_ACTIONS: "",
-            CGXX_VENDIR_SYNC: "0",
-        });
-    }
 
     for (const { template, features } of scenarios) {
         const name = [template, ...features].join("-");

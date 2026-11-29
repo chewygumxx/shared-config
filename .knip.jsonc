@@ -23,6 +23,9 @@
             "entry": ["test/*.test.js", "scripts/*.js"],
             "ignore": ["templates/**"]
         },
+        "packages/cspell-config": {
+            "entry": ["test.js", "bin/*.js"]
+        },
         "packages/cz-commitlint": {
             "entry": ["test.js"]
         },
@@ -34,6 +37,9 @@
         },
         "packages/secretlint-rule-preset": {
             "entry": ["test.js"]
+        },
+        "packages/vendir-config": {
+            "entry": ["test.js", "bin/*.js"]
         }
     },
     "ignoreDependencies": [

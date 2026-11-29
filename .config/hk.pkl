@@ -12,10 +12,9 @@
 // https://hk.jdx.dev/configuration
 //
 // The git hooks, and the check and fix hooks that `mise run lint` and
-// `mise run format` run. The steps come from @chewygumxx/hk-config, this
+// `mise run format` run, as @chewygumxx/hk-config defines them, with this
 // repository's own copies of the configuration packages among their cache
-// inputs. `mise install` installs the hooks; see [hooks] in
-// .config/mise/config.toml.
+// inputs and its own steps added. `mise install` installs the hooks.
 //
 
 amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
@@ -24,6 +23,8 @@ import "./../node_modules/@chewygumxx/hk-config/steps.pkl" as shared
 
 local cgxx = (shared) {
     extraInputs = List("packages/**")
+    // Composing every template is for CI.
+    extraPreCommitSkip = List("templates")
 }
 
 local lockfile = new Step {
@@ -61,7 +62,7 @@ local sortPackageJson = (cgxx.sort_package_json) {
     fix = "sort-package-json package.json packages/*/package.json"
 }
 
-hooks {
+hooks = (cgxx.hooks) {
     ["check"] {
         steps = (cgxx.lint) {
             ["biome"] { exclude = templateFiles }
@@ -74,29 +75,9 @@ hooks {
         }
     }
     ["fix"] {
-        stage = false
         steps = (cgxx.format) {
             ["biome"] { exclude = templateFiles }
             ["sort_package_json"] = sortPackageJson
-        }
-    }
-    ["pre-commit"] {
-        stash = "git"
-        fix = false
-        stage = false
-        steps {
-            ["check"] {
-                check = """
-                    HK_SKIP_STEPS="${HK_SKIP_STEPS:+$HK_SKIP_STEPS,}packages,templates" mise run lint --staged
-                    """
-            }
-        }
-    }
-    ["commit-msg"] {
-        steps {
-            ["commitlint"] {
-                check = "mise run commit:lint \"{{ commit_msg_file }}\""
-            }
         }
     }
 }

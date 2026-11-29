@@ -17,6 +17,7 @@ import {
     checkCollections,
     compose,
     createPackage,
+    trustListed,
     wrap,
 } from "./package.mjs";
 
@@ -230,4 +231,21 @@ test("check reports stale pins and missing skills", async () => {
 test("wrap keeps lines within the width", () => {
     assert.deepEqual(wrap("aa bb cc dd", 8, "  "), ["  aa bb", "  cc dd"]);
     assert.deepEqual(wrap("word", 2), ["word"]);
+});
+
+test("a trust list names the publish workflow of the repository", () => {
+    const list = `type: github
+id: 1
+file: publish.yaml
+repository: o/r
+permissions: publish
+
+type: github
+id: 2
+file: other.yaml
+repository: o/s
+`;
+    assert.equal(trustListed(list, "o/r"), true);
+    assert.equal(trustListed(list, "o/s"), false);
+    assert.equal(trustListed("", "o/r"), false);
 });

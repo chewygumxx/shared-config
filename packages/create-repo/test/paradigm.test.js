@@ -22,7 +22,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { parse } from "jsonc-parser";
-import { compose, RENAMED, TASKS_LINKS } from "../lib/template.js";
+import { compose, LINKS, RENAMED } from "../lib/template.js";
 import { combinations, label, TEMPLATES } from "../lib/templates.js";
 
 const ROOT = fileURLToPath(new URL("../../..", import.meta.url));
@@ -227,8 +227,8 @@ test("each configuration the shared steps read is where they read it", () =>
         );
     }));
 
-test("generated mise links track the workspace task templates", () => {
-    for (const { path, target } of TASKS_LINKS) {
+test("generated links track this repository's own", () => {
+    for (const { path, target } of LINKS) {
         assert.equal(
             readlinkSync(join(ROOT, path)).replace(
                 "packages/",

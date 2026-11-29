@@ -20,9 +20,9 @@
 // copyTemplate() includes.
 //
 // Layers hold only regular files: npm drops a symlink from a package. So
-// copyTemplate() itself links the mise task templates into the copy's
-// .config/mise/conf.d/, where mise ignores the link until Bun installs its
-// target.
+// copyTemplate() itself links the configuration packages' mise files into
+// the copy's .config/mise/conf.d/, where mise ignores a link until Bun
+// installs its target, and worktrunk's hooks as its .config/wt.toml.
 
 import {
     cpSync,
@@ -51,17 +51,38 @@ export const VERSION = JSON.parse(
     readFileSync(new URL("../package.json", import.meta.url), "utf8"),
 ).version;
 
+/** @param {string} file under node_modules/@chewygumxx/, from conf.d */
+const confD = (file) => `../../../node_modules/@chewygumxx/${file}`;
+
 /**
- * Links to the mise task templates, relative to the generated repository.
+ * Links into the configuration packages, relative to the generated
+ * repository: each package's mise file in conf.d/, by the order mise loads
+ * them, and worktrunk's project hooks.
  */
-export const TASKS_LINKS = [
+export const LINKS = [
+    {
+        path: ".config/mise/conf.d/40-cgxx-hk.toml",
+        target: confD("hk-config/tools.toml"),
+    },
     {
         path: ".config/mise/conf.d/50-cgxx-std.toml",
-        target: "../../../node_modules/@chewygumxx/mise-tasks-config/std.task.toml",
+        target: confD("mise-tasks-config/std.task.toml"),
     },
     {
         path: ".config/mise/conf.d/60-cgxx-validate.toml",
-        target: "../../../node_modules/@chewygumxx/mise-tasks-config/validate.task.toml",
+        target: confD("mise-tasks-config/validate.task.toml"),
+    },
+    {
+        path: ".config/mise/conf.d/70-cgxx-vendir.toml",
+        target: confD("vendir-config/tasks.toml"),
+    },
+    {
+        path: ".config/mise/conf.d/70-cgxx-worktrunk.toml",
+        target: confD("worktrunk-config/tools.toml"),
+    },
+    {
+        path: ".config/wt.toml",
+        target: "../node_modules/@chewygumxx/worktrunk-config/wt.toml",
     },
 ];
 
@@ -221,7 +242,7 @@ function copy(dir, layers, root) {
         mkdirSync(dirname(target), { recursive: true });
         cpSync(source, target);
     }
-    for (const { path, target } of TASKS_LINKS) {
+    for (const { path, target } of LINKS) {
         const link = join(dir, path);
         mkdirSync(dirname(link), { recursive: true });
         symlinkSync(target, link);

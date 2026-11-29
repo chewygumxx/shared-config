@@ -45,15 +45,13 @@ mise use aqua:koalaman/shellcheck@0.11.0
 bun add --dev @chewygumxx/shellcheck-config
 ```
 
-ShellCheck reads no `extends`, so name the file with `--rcfile`. Pass tracked
-shell scripts only; `shfmt -f` finds them by extension or shebang:
+In a chewygumxx repository, the validation collection,
+`@chewygumxx/validate-config`, installs this package, and the `shellcheck` step
+of [`@chewygumxx/hk-config`](../hk-config) runs ShellCheck by it on the files hk
+selects. Elsewhere, pass it the tracked files:
 
-```json
-{
-  "scripts": {
-    "lint:sh": "git ls-files -z | xargs -0 -r shfmt -f | tr '\\n' '\\0' | xargs -0 -r shellcheck --rcfile node_modules/@chewygumxx/shellcheck-config/config.shellcheckrc"
-  }
-}
+```sh
+git ls-files -z | xargs -0 -r shfmt -f | tr '\n' '\0' | xargs -0 -r shellcheck --rcfile node_modules/@chewygumxx/shellcheck-config/config.shellcheckrc
 ```
 
 > [!NOTE]

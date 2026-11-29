@@ -19,6 +19,16 @@
         "packages/commitlint-config": {
             "entry": ["test.js"]
         },
+        // A collection only depends on its members.
+        "packages/build-config": {
+            "ignoreDependencies": [".+"]
+        },
+        "packages/common-config": {
+            "ignoreDependencies": [".+"]
+        },
+        "packages/validate-config": {
+            "ignoreDependencies": [".+"]
+        },
         "packages/create-repo": {
             "entry": ["test/*.test.js", "scripts/*.js"],
             "ignore": ["templates/**"]
@@ -43,25 +53,19 @@
         }
     },
     "ignoreDependencies": [
+        // The collections, which install the CLIs the hk steps run and the
+        // configurations hk.pkl and the conf.d links read, none of which
+        // Knip sees.
+        "@chewygumxx/build-config",
+        "@chewygumxx/common-config",
+        "@chewygumxx/validate-config",
         // Extended by the shared commitlint configuration.
-        "@commitlint/config-conventional",
-        // Read by .config/hk.pkl and .config/mise/conf.d, which Knip does not.
-        "@chewygumxx/hk-config",
-        "@chewygumxx/mise-tasks-config",
-        // Run from hk steps, which Knip does not read.
-        "@arethetypeswrong/cli",
-        "@biomejs/biome",
-        "commitizen",
-        "cspell",
-        "markdownlint-cli2",
-        "prettier",
-        "publint",
-        "remark-cli",
-        "secretlint",
-        "sort-package-json",
-        "sync-header-metadata"
+        "@commitlint/config-conventional"
     ],
     "ignoreBinaries": ["mise"],
+    "commitlint": {
+        "config": [".commitlintrc.mts"]
+    },
     "prettier": {
         "config": [".config/prettierrc.json"]
     },

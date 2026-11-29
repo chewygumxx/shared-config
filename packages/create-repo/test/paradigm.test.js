@@ -333,9 +333,10 @@ test("the generated Commitizen prompt uses the workspace adapter", () => {
     eachView(({ read }) => {
         const pkg = JSON.parse(read("package.json"));
         assert.deepEqual(pkg.config.commitizen, manifest.config.commitizen);
-        assert.equal(
-            pkg.devDependencies["cz-git"],
-            manifest.devDependencies["cz-git"],
+        // The adapter comes with the build collection, or on its own.
+        assert.ok(
+            pkg.devDependencies["@chewygumxx/build-config"] ??
+                pkg.devDependencies["cz-git"],
         );
         assert.match(
             read(".commitlintrc.mts"),

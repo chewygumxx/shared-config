@@ -22,5 +22,6 @@
     "packages/tsconfig": "1.0.1",
     "packages/validate-config": "0.0.0",
     "packages/vendir-config": "0.0.0",
+    "packages/worktrunk-config": "0.0.0",
     "packages/yamllint-config": "1.0.1"
 }

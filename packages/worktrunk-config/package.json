@@ -1,0 +1,19 @@
+{
+    "name": "@chewygumxx/worktrunk-config",
+    "version": "0.0.0",
+    "description": "Shared worktrunk hooks that provision each new worktree",
+    "keywords": [
+        "worktrunk"
+    ],
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/worktrunk-config#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/chewygumxx/shared-config.git",
+        "directory": "packages/worktrunk-config"
+    },
+    "license": "GPL-3.0-only",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}

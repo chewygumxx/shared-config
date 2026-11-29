@@ -131,6 +131,17 @@ function promptQuestionEnum(enumerable) {
 }
 
 /**
+ * cz-git's choices: each item's title then its description.
+ * @param {Enumerable[]} enumerable
+ */
+function czGitChoices(enumerable) {
+    return enumerable.map((item) => ({
+        value: item.name,
+        name: `${item.fullName}    ${item.description}`.trimEnd(),
+    }));
+}
+
+/**
  * Builds the shared configuration with optional type and scope lists.
  * With no scopes given, any scope is accepted.
  *
@@ -188,7 +199,18 @@ export function defineConfig({ types: customTypes, scopes = [] } = {}) {
             "body-max-line-length": [lvl.err, "always", 72],
         },
 
+        // commitlint's prompt reads `settings`, `messages` and `questions`;
+        // the cz-git adapter reads the rest.
         prompt: {
+            types: czGitChoices(configuredTypes),
+            scopes: czGitChoices(scopes),
+            typesSearchValue: true,
+            scopesSearchValue: true,
+            enableMultipleScopes: true,
+            scopeEnumSeparator: delimiters.at(0),
+            upperCaseSubject: true,
+            markBreakingChangeMode: true,
+            allowBreakingChanges: configuredTypes.map((type) => type.name),
             settings: {
                 useExclamationMark: true,
                 enableMultipleScopes: true,

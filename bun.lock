@@ -60,6 +60,10 @@
         "@commitlint/cli": "^21.2.2",
       },
     },
+    "packages/common-config": {
+      "name": "@chewygumxx/common-config",
+      "version": "0.0.0",
+    },
     "packages/create-repo": {
       "name": "@chewygumxx/create-repo",
       "version": "4.2.2",
@@ -253,6 +257,8 @@
     "@chewygumxx/build-config": ["@chewygumxx/build-config@workspace:packages/build-config"],
 
     "@chewygumxx/commitlint-config": ["@chewygumxx/commitlint-config@workspace:packages/commitlint-config"],
+
+    "@chewygumxx/common-config": ["@chewygumxx/common-config@workspace:packages/common-config"],
 
     "@chewygumxx/create-repo": ["@chewygumxx/create-repo@workspace:packages/create-repo"],
 

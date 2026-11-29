@@ -22,6 +22,11 @@
         "packages/commitlint-config": {
             "component": "commitlint-config"
         },
+        "packages/common-config": {
+            "bump-minor-pre-major": true,
+            "component": "common-config",
+            "initial-version": "0.1.0"
+        },
         "packages/create-repo": {
             "component": "create-repo"
         },

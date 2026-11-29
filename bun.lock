@@ -156,6 +156,10 @@
         "cgxx-hk": "bin/cgxx-hk",
       },
     },
+    "packages/monorepo-config": {
+      "name": "@chewygumxx/monorepo-config",
+      "version": "0.0.0",
+    },
     "packages/prettier-config": {
       "name": "@chewygumxx/prettier-config",
       "version": "1.0.1",
@@ -285,6 +289,8 @@
     "@chewygumxx/markdownlint-cli2-config": ["@chewygumxx/markdownlint-cli2-config@workspace:packages/markdownlint-cli2-config"],
 
     "@chewygumxx/mise-tasks-config": ["@chewygumxx/mise-tasks-config@workspace:packages/mise-tasks-config"],
+
+    "@chewygumxx/monorepo-config": ["@chewygumxx/monorepo-config@workspace:packages/monorepo-config"],
 
     "@chewygumxx/prettier-config": ["@chewygumxx/prettier-config@workspace:packages/prettier-config"],
 

@@ -3,8 +3,8 @@
 
 //
 //
-// ~chewygumxx/shared-config.git
-// ::: :/packages/create-repo/templates/bun/.commitlintrc.mts
+// ~chewygumxx/repo-tmpl.git
+// ::: :/.commitlintrc.mts
 //
 //
 

@@ -12,42 +12,76 @@ description: Repository agent instructions
 
 # Repository Agent Instructions
 
+## mise Is the Authority
+
+`.config/mise/` states which development tools this repository has and
+which one owns which concern. Consult it before reaching for a tool, run
+work through its tasks rather than the tools behind them, and change it,
+not a script elsewhere, to change what a task does.
+
+- `mise tasks` lists every task, and `mise run <task> --help` its flags.
+- `config.toml` holds what is needed before the packages install, and
+  what this repository does differently.
+- `conf.d/` links the files the `@chewygumxx` configuration packages ship:
+  the standard tasks, the `cgxx:` templates they extend, and the tools
+  they pin. The packages come with the collections in `package.json`.
+- `tasks.toml` and `tasks/*.task.toml` hold this repository's own tasks. A
+  task named as a shipped one replaces it.
+
+| Concern | Task | Done by | Configured by |
+| --- | --- | --- | --- |
+| Tools, environment | `mise install` | mise | `.config/mise/` |
+| Packages, provisioning | `install`, `setup` | Bun, then each package's `setup:*` step | `package.json`, `bun.lock` |
+| Lint and format | `lint`, `format` | hk, running hk-config's steps | `.config/hk.pkl` |
+| Tests | `test` | the runner the task names | `.config/mise/` |
+| What CI runs | `check --all` | `lint` and `test` | `.github/workflows/` |
+| Commits | `commit`, `commit:lint` | commitizen and commitlint | `.commitlintrc.mts` |
+| Releases | `release:as` | Release Please | `.config/release-please.json` |
+| Spelling | `words:add` | CSpell | `.config/cspell.json` |
+| Agent skills | `skills` | the skills CLI | `skills-lock.json` |
+| Dependency source | `vendir` | vendir, into `vendor/` | `.config/vendir.yml` |
+| Worktrees | | worktrunk, running `mise install` in each | `.config/wt.toml` |
+
+Each tool reads a shared configuration from its `@chewygumxx` package,
+which the file named here extends or imports; a setting of this
+repository's own goes in that file.
+
 ## Continuous Granular Commits
 
-Continuously granularly commit as you work. Compose single-line commit messages
-whenever appropriate. If the granular commit does indeed warrant further
-context, include such within the commit message body.
+Continuously granularly commit as you work. Compose single-line commit
+messages whenever appropriate. If the granular commit does indeed warrant
+further context, include such within the commit message body.
 
 Commit messages are Conventional Commits, checked by commitlint against
-`.commitlintrc.mts`, which lists the scopes this repository allows.
+`.commitlintrc.mts`, which lists the scopes this repository allows. Keep
+the header within 50 characters and body lines within 72. Release Please
+proposes each release from them.
 
-## Tasks and Hooks
+## Hooks and CI
 
-mise runs every task: `mise run check` runs what CI runs, `mise run format`
-applies the formatters, and `mise tasks` lists the rest. The tasks extend the
-templates of `@chewygumxx/mise-tasks-config`, and lint and format run the
-steps of `@chewygumxx/hk-config` through hk, by `.config/hk.pkl`. With no
-flag a task selects the changed files; `--staged` the staged files; `--all`
-every file.
+`mise install` installs the Git hooks. The pre-commit hook lints the
+staged files; the commit-msg hook runs commitlint. The steps that check
+the whole project, and the tests, are left to CI, so run
+`mise run check --all` before pushing a change that may affect them. Fix
+what a hook reports; never skip it.
 
-`mise install` installs the tools, the packages and the git hooks. The
-pre-commit hook runs `mise run check --staged`, and the commit-msg hook runs
-commitlint. Fix what they report; never skip them.
+## Skills and Sources
 
-## Skills
+The packages ship agent skills, which every install links into
+`.agents/skills/` and `.claude/skills/` and `skills-lock.json` records.
+Read the skill that covers a task before starting it: committing, the
+mise tasks, hk's steps, spelling, vendored sources, creating
+repositories. After a package bump changes them, run `mise run skills`
+and commit the lock.
 
-`.agents/skills/` and `.claude/skills/` link the agent skills that
-`package.json`'s devDependencies provide, such as
-`@chewygumxx/skill-creating-bun-repositories`, which explains this
-repository's setup. Every install relinks them, and `skills-lock.json`
-records them: add a skill as an exact devDependency, then run `mise run
-skills`, and commit the lock it updates.
+`vendor/` holds the source of the tools this repository pins, at the
+pinned versions. Read it rather than guessing at a tool's behaviour.
 
 ## Repository Metadata
 
-`.repo-metadata.jsonc` holds the GitHub repository's description, topics and
-licence. CI applies it on every push to `main`, so edit those settings there,
-never in GitHub's web interface: nothing rejects a web edit, and the next push
-silently reverts it.
+`.repo-metadata.jsonc` holds the GitHub repository's description, topics
+and licence. CI applies it on every push to `main`, so edit those
+settings there, never in GitHub's web interface: nothing rejects a web
+edit, and the next push silently reverts it.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

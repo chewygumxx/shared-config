@@ -4,8 +4,8 @@ mtime: 2026-11-29
 spdx: GPL-3.0-only
 title: "@chewygumxx/build-config"
 description: >-
-  Development environment tooling for chewygumxx repositories: tasks, commits,
-  worktrees, vendored sources and releases
+  The development environment of chewygumxx repositories in one
+  devDependency: the mise tasks, commits, worktrees and vendored sources.
 tags:
   - npm
   - config
@@ -22,7 +22,29 @@ tags:
 
 # @chewygumxx/build-config
 
-Development environment tooling for chewygumxx repositories: tasks, commits,
-worktrees, vendored sources and releases.
+The development environment of chewygumxx repositories in one devDependency,
+each member pinned exactly:
+
+- [`@chewygumxx/mise-tasks-config`](../mise-tasks-config), the standard
+  tasks and their templates
+- [`@chewygumxx/vendir-config`](../vendir-config), which vendors the
+  source of dependencies for agents
+- [`@chewygumxx/worktrunk-config`](../worktrunk-config), which provisions
+  each new worktree
+- the commit tooling: [`@chewygumxx/commitlint-config`](../commitlint-config)
+  for its prompt, [`@chewygumxx/cz-commitlint`](../cz-commitlint),
+  commitizen and cz-git
+
+## Usage
+
+```sh
+bun add --dev --exact @chewygumxx/build-config
+```
+
+Bun installs each member at the top of `node_modules`, so each configuration,
+CLI and skill is where it would be as a dependency of the repository's own. The
+members' versions move with the collection: a release of a member releases the
+collection with its new pin. Its `skills` field lists the members that ship
+agent skills, which the skills CLI follows.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

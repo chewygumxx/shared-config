@@ -12,27 +12,53 @@
 #
 # https://mise.jdx.dev/tasks/task-configuration.html
 #
-# Templates for standard development tasks. Link this file into
-# .config/mise/conf.d/ to make the templates available to mise.
+# The standard development tasks, and the cgxx: templates they extend. Link
+# this file into .config/mise/conf.d/ to have mise load both. A repository's
+# own task of the same name replaces the shipped one; extending the template
+# keeps what the repository does not set itself.
 #
 
+min_version = "2026.11.6"
+
+[settings]
+# The act task is a git:: remote file task.
+experimental = true
+
+# mise's own task argument parser, as a CLI for scripts and completions.
+[tools]
+usage = "7.4.1"
+
+# -----------
+# Templates
+# -----------
 
 [task_templates."cgxx:install"]
-description = "Install the locked dependency tree"
-run         = "bun ci"
-alias       = "i"
+description  = "Install the locked dependency tree, then provision the repository"
+run          = "bun ci"
+alias        = "i"
+depends_post = [ "setup" ]
 
-[task_templates."cgxx:install:vendir"]
-description = "Sync vendor sources via vendir"
-run         = """
-repo_path="$(git rev-parse --show-toplevel)"
-vendir sync \
-    --chdir "$repo_path" \
-    --file "$repo_path"/.config/vendir.yml \
-    --lock-file "$repo_path"/.config/vendir.lock.yml \
-    --yes
-"""
-alias       = "vendir"
+# Each package contributes its own setup:<name> steps.
+[task_templates."cgxx:setup"]
+description = "Provision the repository after its packages install"
+depends     = [ "setup:*" ]
+
+# Tools pinned by the configuration packages' conf.d links load only once
+# the packages are installed. Hooks are off so this cannot recurse into the
+# postinstall hook that runs setup.
+[task_templates."cgxx:setup:tools"]
+description = "Install the tools the configuration packages pin"
+run         = "MISE_NO_HOOKS=1 mise install --quiet"
+
+[task_templates."cgxx:setup:hk"]
+description = "Install hk's Git hooks"
+run         = "hk install --mise"
+depends     = [ "setup:tools" ]
+
+[task_templates."cgxx:skills"]
+description = "Link the agent skills the packages ship into the agents' directories"
+run         = "bun run cgxx-skills"
+usage       = 'flag "-v --verbose" help="Show the skills CLI output" bool_value=#true'
 
 [task_templates."cgxx:commit"]
 description = "Compose a commit with cz-git"
@@ -47,3 +73,56 @@ usage       = 'arg "<file>" help="The commit message file"'
 [task_templates."cgxx:act"]
 description = "Run CI locally with act"
 file        = "git::https://github.com/chewygumxx/.github.git//tasks/act?ref=v1"
+
+[task_templates."cgxx:release:as"]
+description = "Set the version Release Please proposes next"
+run         = 'bun run cgxx-release as "$usage_version" ${usage_path:+"$usage_path"}'
+usage       = '''
+arg "<version>" help="The version to propose, such as 1.0.0"
+arg "[path]" help="A package's directory, whose staged changes the commit holds"
+flag "-m --message <header>" help="The commit's header, for a package's commit"
+'''
+
+# For a repository without Release Please; not a task until one extends it.
+[task_templates."cgxx:release:tag"]
+description = "Bump the version, commit, tag and push"
+run         = 'bun run cgxx-release tag "$usage_version" ${usage_package:+"$usage_package"}'
+usage       = '''
+arg "<version>" help="The new version, such as 1.0.0"
+arg "[package]" help="A package's directory under packages/; the root package by default"
+'''
+
+# -------
+# Tasks
+# -------
+
+[tasks.install]
+extends = "cgxx:install"
+
+[tasks.setup]
+extends = "cgxx:setup"
+
+[tasks."setup:tools"]
+extends = "cgxx:setup:tools"
+hide    = true
+
+[tasks."setup:hk"]
+extends = "cgxx:setup:hk"
+hide    = true
+
+[tasks.skills]
+extends = "cgxx:skills"
+
+[tasks.commit]
+extends = "cgxx:commit"
+
+[tasks."commit:lint"]
+extends = "cgxx:commit:lint"
+alias   = "lint:commit"
+
+[tasks.act]
+extends = "cgxx:act"
+alias   = [ "exec-ci", "exec-gh-act", "exec-gh-actions" ]
+
+[tasks."release:as"]
+extends = "cgxx:release:as"

@@ -21,7 +21,9 @@
         "./validate.task.toml": "./validate.task.toml"
     },
     "bin": {
-        "cgxx-hk": "bin/cgxx-hk"
+        "cgxx-hk": "bin/cgxx-hk",
+        "cgxx-release": "bin/cgxx-release",
+        "cgxx-skills": "bin/cgxx-skills"
     },
     "files": [
         "bin",
@@ -31,5 +33,19 @@
     "publishConfig": {
         "access": "public",
         "provenance": true
-    }
+    },
+    "vendir": [
+        {
+            "path": "mise",
+            "git": "https://github.com/jdx/mise",
+            "ref": "v{version}",
+            "from": "mise"
+        },
+        {
+            "path": "usage",
+            "git": "https://github.com/jdx/usage",
+            "ref": "v{version}",
+            "from": "mise:usage"
+        }
+    ]
 }

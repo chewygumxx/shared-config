@@ -27,7 +27,7 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import {
     copyTemplate,
-    TASKS_LINKS,
+    LINKS,
     TargetExistsError,
     TEMPLATES_DIR,
     TemplateError,
@@ -71,13 +71,14 @@ test("copies every file, restoring .gitignore", () =>
         );
     }));
 
-// npm drops a symlink from a package, so no layer can hold the link to the
-// cgxx: task templates; the copy makes it, outside the files init reads.
-test("the copy links the mise task templates, and lists only files", () =>
+// npm drops a symlink from a package, so no layer can hold the links to the
+// configuration packages' files; the copy makes them, outside the files
+// init reads.
+test("the copy links the packages' mise and worktrunk files, and lists only files", () =>
     inTemp((root) => {
         const files = copyTemplate(join(root, "x"), LAYERS);
-        assert.equal(TASKS_LINKS.length, 2);
-        for (const { path, target } of TASKS_LINKS) {
+        assert.equal(LINKS.length, 6);
+        for (const { path, target } of LINKS) {
             assert.equal(readlinkSync(join(root, "x", path)), target);
             assert.ok(!files.includes(path));
         }

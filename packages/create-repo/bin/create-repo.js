@@ -230,7 +230,9 @@ async function main(argv) {
     const template = TEMPLATES[answers.template];
     const chosen = label(answers.template, answers.features);
     const slug = `${answers.owner}/${answers.name}`;
-    const local = { cwd: dir, env: children };
+    // A new repository records the skills its packages ship, in CI too.
+    const created = { CGXX_SKILLS_UPDATE: "1" };
+    const local = { cwd: dir, env: { ...children, ...created } };
 
     try {
         step(`Copying the ${chosen} template`);
@@ -259,6 +261,7 @@ async function main(argv) {
         local.env = childEnv({
             ...children,
             ...JSON.parse(pinned.stdout),
+            ...created,
             GITHUB_REPOSITORY: slug,
         });
         for (const command of STEPS.setup) {

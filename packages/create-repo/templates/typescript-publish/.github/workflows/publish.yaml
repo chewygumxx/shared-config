@@ -8,18 +8,17 @@
 #
 #
 
-#
-# Publishes the package for a semver tag, e.g. `1.0.0`, checks if package.json
-# has that version.
-#
+# Publishes the package to npm when Release Please publishes a release,
+# once the check passes on the released commit. The release's tag, such as
+# 1.0.0, must be package.json's version. npm trusts this workflow by
+# trusted publishing, so no NPM_TOKEN exists.
 
 name: Publish
 
 on:
-    push:
-        tags:
-            # A version, such as 1.0.0 or 1.0.0-rc.1: filters are globs.
-            - "[0-9]+.[0-9]+.[0-9]+*"
+    release:
+        types:
+            - published
 
 permissions:
     contents: read

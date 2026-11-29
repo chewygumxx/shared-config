@@ -45,4 +45,12 @@ Without `scopes`, any scope is accepted, and
 `types` to `defineConfig` to replace the shared types in the lint rules and
 commit choices. The shared `types` list is exported for reuse.
 
+The configuration's `prompt` serves both commitlint's own prompt and the
+cz-git adapter for commitizen: its choices list each type and scope by
+title and description, and allow a breaking change on any type.
+
+The `writing-conventional-commits` skill, under `skills/`, gives an agent
+the rules, how releases follow from the messages, and the `Release-As`
+footer.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

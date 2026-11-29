@@ -90,6 +90,11 @@
             "component": "validate-config",
             "initial-version": "0.1.0"
         },
+        "packages/vendir-config": {
+            "bump-minor-pre-major": true,
+            "component": "vendir-config",
+            "initial-version": "0.1.0"
+        },
         "packages/yamllint-config": {
             "component": "yamllint-config"
         }

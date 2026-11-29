@@ -1,0 +1,19 @@
+{
+    "name": "@chewygumxx/vendir-config",
+    "version": "0.0.0",
+    "description": "Shared vendir tasks that vendor the source of dependencies for agents",
+    "keywords": [
+        "vendir"
+    ],
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/vendir-config#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/chewygumxx/shared-config.git",
+        "directory": "packages/vendir-config"
+    },
+    "license": "GPL-3.0-only",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}

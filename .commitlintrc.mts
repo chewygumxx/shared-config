@@ -129,6 +129,11 @@ const config = defineConfig({
             fullName: "Monorepository collection",
             description: "@chewygumxx/monorepo-config",
         },
+        {
+            name: "vendir",
+            fullName: "vendir",
+            description: "@chewygumxx/vendir-config",
+        },
     ],
 });
 

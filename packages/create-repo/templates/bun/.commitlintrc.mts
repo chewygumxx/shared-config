@@ -3,8 +3,8 @@
 
 //
 //
-// ~chewygumxx/repo-tmpl.git
-// ::: :/.commitlintrc.mts
+// ~chewygumxx/shared-config.git
+// ::: :/packages/create-repo/templates/bun/.commitlintrc.mts
 //
 //
 
@@ -16,9 +16,9 @@ import type { UserConfig } from "cz-git";
 const config = defineConfig({
     scopes: [
         {
-            name: "agents",
-            fullName: "Agents",
-            description: "Agent instructions and skills",
+            name: "agent",
+            fullName: "Agentic",
+            description: "Agent assets eg. instructions, skills, mcp",
         },
     ],
 });

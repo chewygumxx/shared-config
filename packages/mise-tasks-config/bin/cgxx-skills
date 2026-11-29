@@ -1,0 +1,42 @@
+#!/usr/bin/env sh
+# vim:set expandtab shiftwidth=4 filetype=sh:
+# SPDX-License-Identifier: GPL-3.0-only
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/packages/mise-tasks-config/bin/cgxx-skills
+#
+#
+
+set -euf
+
+usage() {
+    cat >&2 <<'EOF'
+Usage: cgxx-skills
+
+Links the agent skills that the installed packages ship into each agent's
+skills directory with the skills CLI, recording them in skills-lock.json. In
+CI the lock must already match. Does nothing when the skills CLI is not
+installed. $CGXX_SKILLS_AGENTS names the agents, by default claude-code and
+codex. Prints only a failure's output, unless $usage_verbose is true.
+EOF
+    exit 2
+}
+
+[ $# -eq 0 ] || usage
+[ -x node_modules/.bin/skills ] || exit 0
+
+agents=${CGXX_SKILLS_AGENTS-claude-code codex}
+# Word splitting gives each agent its own argument; globbing is off.
+# shellcheck disable=SC2086
+set -- experimental_sync --yes --agent $agents
+
+export DO_NOT_TRACK=1
+if [ "${usage_verbose:-false}" = true ]; then
+    exec bun run skills "$@"
+fi
+if ! output=$(bun run skills "$@" 2>&1); then
+    printf '%s\n' "$output" >&2
+    exit 1
+fi

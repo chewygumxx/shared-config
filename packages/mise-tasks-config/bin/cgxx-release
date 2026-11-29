@@ -1,0 +1,97 @@
+#!/usr/bin/env sh
+# vim:set expandtab shiftwidth=4 filetype=sh:
+# SPDX-License-Identifier: GPL-3.0-only
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/packages/mise-tasks-config/bin/cgxx-release
+#
+#
+
+set -euf
+
+usage() {
+    cat >&2 <<'EOF'
+Usage: cgxx-release as <version> [<path>]
+       cgxx-release tag <version> [<package>]
+
+as  commits a Release-As footer, which sets the version Release Please
+    proposes next. Release Please gives a commit to the packages whose files
+    it touches, and an empty commit to every package: so for the repository's
+    root package it commits nothing, and for a package at <path> it commits
+    the staged changes under <path>, with $usage_message as the header.
+
+tag bumps the version of the root package.json, or of the package's under
+    $CGXX_PACKAGES_DIR (packages by default), refreshes bun.lock, commits,
+    tags and pushes, for a repository without Release Please. A package's
+    tag is <directory>@<version>, the root's <version>, both after
+    $CGXX_TAG_PREFIX.
+EOF
+    exit 2
+}
+
+[ $# -ge 2 ] && [ $# -le 3 ] || usage
+command=$1
+version=$2
+target=${3-}
+
+case $version in
+[0-9]*.[0-9]*.[0-9]*) ;;
+*)
+    echo "cgxx-release: $version is not a version such as 1.2.3" >&2
+    exit 2
+    ;;
+esac
+
+release_as() {
+    if [ -z "$target" ] || [ "$target" = . ]; then
+        git commit --quiet --allow-empty \
+            -m "chore: Release $version" -m "Release-As: $version"
+        return
+    fi
+    if git diff --cached --quiet -- "$target"; then
+        echo "cgxx-release: Release Please gives a commit to the packages it touches: stage a change under $target first" >&2
+        exit 1
+    fi
+    if [ -z "${usage_message-}" ]; then
+        echo "cgxx-release: give the commit's header with --message" >&2
+        exit 2
+    fi
+    git commit --quiet -m "$usage_message" -m "Release-As: $version"
+}
+
+release_tag() {
+    if [ -n "$target" ]; then
+        dir=${CGXX_PACKAGES_DIR:-packages}/$target
+        tag=$target@$version
+    else
+        dir=.
+        tag=$version
+    fi
+    tag=${CGXX_TAG_PREFIX-}$tag
+    if [ ! -f "$dir/package.json" ]; then
+        echo "cgxx-release: no package.json in $dir" >&2
+        exit 1
+    fi
+    if ! git diff --quiet || ! git diff --cached --quiet; then
+        echo "cgxx-release: commit or stash your changes first" >&2
+        exit 1
+    fi
+    (cd "$dir" && bun pm version "$version" --no-git-tag-version >/dev/null)
+    if [ -f bun.lock ]; then
+        bun install --lockfile-only --ignore-scripts --silent
+    fi
+    git add -- "$dir/package.json"
+    [ ! -f bun.lock ] || git add -- bun.lock
+    git commit --quiet -m "chore: Release $tag"
+    git tag -- "$tag"
+    git push --quiet --atomic origin HEAD "refs/tags/$tag"
+    echo "Released $tag"
+}
+
+case $command in
+as) release_as ;;
+tag) release_tag ;;
+*) usage ;;
+esac

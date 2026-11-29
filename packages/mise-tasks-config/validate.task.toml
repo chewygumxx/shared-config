@@ -9,11 +9,23 @@
 #
 #
 
+#
+# https://mise.jdx.dev/tasks/task-configuration.html
+#
+# The validation tasks, which hand linting and formatting to hk, and the
+# cgxx: templates they extend. Link this file into .config/mise/conf.d/
+# beside std.task.toml.
+#
+
 [env]
 # hk's Git hooks run through mise without going through cgxx-hk.
 CLX_NO_PROGRESS = '{{ env.CLX_NO_PROGRESS | default(value="1") }}'
 CLX_TEXT_MODE   = '{{ env.CLX_TEXT_MODE | default(value="1") }}'
 HK_LOG          = '{{ env.HK_LOG | default(value="warn") }}'
+# A change to the shared configuration can change the result for any file,
+# so it widens lint and format to every file. A repository's own [env]
+# replaces the list.
+CGXX_WIDEN_ON   = "bun.lock .config .biome.json .editorconfig .knip.jsonc .markdownlint-cli2.jsonc .secretlintrc.json"
 
 [vars]
 cgxx_usage_file_git_status = """
@@ -35,6 +47,10 @@ flag "-v --verbose" \
     bool_value=#true
 """
 
+# -----------
+# Templates
+# -----------
+
 [task_templates."cgxx:lint"]
 description = "Run every linter and format check through hk"
 run         = "bun run cgxx-hk check"
@@ -55,7 +71,7 @@ usage       = """
 
 [task_templates."cgxx:test"]
 description = "Run the tests"
-run         = "bun test"
+run         = "bun test --pass-with-no-tests"
 alias       = "t"
 
 [task_templates."cgxx:check"]
@@ -68,3 +84,33 @@ depends     = [
     "lint {% if usage.staged %}--staged{% elif usage.all %}--all{% endif %}",
     "test",
 ]
+
+[task_templates."cgxx:words:add"]
+description = "Add words to the spell check's dictionary"
+run         = '''
+bun run cgxx-cspell-words add {% if usage.commit %}--commit{% endif %} \
+    {% for word in usage.word %}{{ word | quote }} {% endfor %}
+'''
+usage       = '''
+arg "<word>..." help="The words, in any case"
+flag "-c --commit" help="Commit the dictionary alone" bool_value=#true
+'''
+
+# -------
+# Tasks
+# -------
+
+[tasks.lint]
+extends = "cgxx:lint"
+
+[tasks.format]
+extends = "cgxx:format"
+
+[tasks.test]
+extends = "cgxx:test"
+
+[tasks.check]
+extends = "cgxx:check"
+
+[tasks."words:add"]
+extends = "cgxx:words:add"

@@ -12,43 +12,25 @@
 #
 # https://mise.jdx.dev/tasks/task-configuration.html
 #
-
-
-[install]
-extends      = "cgxx:install"
-depends_post = [ "install:vendir" ]
-
-["install:vendir"]
-extends      = "cgxx:install:vendir"
-depends_post = [ "format:vendir" ]
-hide         = true
-
-["format:vendir"]
-run  = "bun run prettier --config .config/prettierrc.json --write .config/vendir.lock.yml"
-hide = true
-
-[commit]
-extends = "cgxx:commit"
-
-["commit:lint"]
-extends = "cgxx:commit:lint"
-alias   = "lint:commit"
-
-[format]
-extends = "cgxx:format"
-
-[lint]
-extends = "cgxx:lint"
+#
+# The standard tasks ship with @chewygumxx/mise-tasks-config and the other
+# configuration packages, linked into conf.d/. These replace or add to them.
+#
 
 [test]
 extends = "cgxx:test"
 run     = "bun test ./scripts/*.test.mjs ./packages/*/test.js ./packages/create-repo/test/"
 
-[check]
-extends = "cgxx:check"
-
-[act]
-extends = "cgxx:act"
+# Every repository's spell check imports the house word list.
+["words:add"]
+extends     = "cgxx:words:add"
+description = "Add words to the house word list of @chewygumxx/cspell-config, and commit"
+usage       = 'arg "<word>..." help="The words, in any case"'
+run         = '''
+bun run cgxx-cspell-words add --commit \
+    --file packages/cspell-config/en.utf-8.add --type "fix(cspell)" \
+    {% for word in usage.word %}{{ word | quote }} {% endfor %}
+'''
 
 ["templates:materialize"]
 description = "Write every repository template under .templates"

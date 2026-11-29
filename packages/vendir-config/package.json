@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/vendir-config",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Shared vendir tasks that vendor the source of dependencies for agents",
     "keywords": [
         "vendir"

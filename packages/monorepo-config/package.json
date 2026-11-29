@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/monorepo-config",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Monorepository tooling for chewygumxx repositories, reserved for later",
     "keywords": [
         "collection",

@@ -1,0 +1,24 @@
+# vim:set expandtab shiftwidth=4 filetype=toml:
+# SPDX-License-Identifier: GPL-3.0-only
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/packages/worktrunk-config/wt.toml
+#
+#
+
+#
+# https://worktrunk.dev/hook/
+#
+# Provisions each new worktree before anyone enters it, so an agent or a
+# shell can commit straight away. A repository links this file as its
+# .config/wt.toml, which worktrunk reads from the worktree a command runs
+# in. Project commands need one-time approval: `wt config approvals add`.
+#
+
+# mise installs the tools, and its postinstall hook installs the packages,
+# which links the agent skills, then runs `mise run setup`: the tools the
+# packages pin, hk's Git hooks and the vendored sources.
+[pre-start]
+install = "mise install"

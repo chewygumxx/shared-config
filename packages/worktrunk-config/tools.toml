@@ -1,0 +1,20 @@
+# vim:set expandtab shiftwidth=4 filetype=toml:
+# SPDX-License-Identifier: GPL-3.0-only
+#:schema https://mise.jdx.dev/schema/mise.json
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/packages/worktrunk-config/tools.toml
+#
+#
+
+#
+# https://mise.jdx.dev/configuration.html
+#
+# worktrunk, at the version wt.toml is written for. Link this file into
+# .config/mise/conf.d/; a repository's own [tools] replace the pin.
+#
+
+[tools]
+worktrunk = "0.83.0"

@@ -87,3 +87,20 @@ test("an empty type list uses the shared types", () => {
         names,
     ]);
 });
+
+test("the prompt carries cz-git's choices", () => {
+    const config = defineConfig({
+        scopes: [{ name: "hk", fullName: "hk", description: "@o/hk-config" }],
+    });
+    /** @type {any} */
+    const prompt = config.prompt;
+    assert.deepEqual(prompt.scopes, [
+        { value: "hk", name: "hk    @o/hk-config" },
+    ]);
+    assert.deepEqual(prompt.types[0], {
+        value: "feat",
+        name: "Feature    New functionality implementation",
+    });
+    assert.equal(prompt.scopeEnumSeparator, "/");
+    assert.equal(prompt.allowBreakingChanges.length, types.length);
+});

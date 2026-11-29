@@ -11,10 +11,9 @@
 //
 // https://hk.jdx.dev/configuration
 //
-// The git hooks, and the check and fix hooks that `mise run lint` and
-// `mise run format` run. The steps come from @chewygumxx/hk-config, the
-// package check amended for a package published from dist/. `mise
-// install` installs the hooks; see [hooks] in .config/mise/config.toml.
+// The Git hooks, and the check and fix hooks that `mise run lint` and
+// `mise run format` run, as @chewygumxx/hk-config defines them, with the
+// package check amended for a package published from dist/.
 //
 
 amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
@@ -23,7 +22,7 @@ import "../node_modules/@chewygumxx/hk-config/steps.pkl" as shared
 
 local cgxx = (shared) {}
 
-hooks {
+hooks = (cgxx.hooks) {
     ["check"] {
         steps = (cgxx.lint) {
             // The package's exports and types are in dist/, so build it
@@ -37,27 +36,6 @@ hooks {
                         bun run attw package.tgz --profile esm-only &&
                         rm package.tgz
                     """
-            }
-        }
-    }
-    ["fix"] {
-        stage = false
-        steps = cgxx.format
-    }
-    ["pre-commit"] {
-        stash = "git"
-        fix = false
-        stage = false
-        steps {
-            ["check"] {
-                check = "mise run check --staged"
-            }
-        }
-    }
-    ["commit-msg"] {
-        steps {
-            ["commitlint"] {
-                check = "mise run commit:lint \"{{ commit_msg_file }}\""
             }
         }
     }

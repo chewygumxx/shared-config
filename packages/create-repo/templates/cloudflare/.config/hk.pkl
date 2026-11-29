@@ -11,17 +11,19 @@
 //
 // https://hk.jdx.dev/configuration
 //
-// The git hooks, and the check and fix hooks that `mise run lint` and
-// `mise run format` run. The steps come from @chewygumxx/hk-config, with a
-// step of this repository's own for the Worker's generated types. `mise
-// install` installs the hooks; see [hooks] in .config/mise/config.toml.
+// The Git hooks, and the check and fix hooks that `mise run lint` and
+// `mise run format` run, as @chewygumxx/hk-config defines them, with a step
+// of this repository's own for the Worker's generated types.
 //
 
 amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
 
 import "../node_modules/@chewygumxx/hk-config/steps.pkl" as shared
 
-local cgxx = (shared) {}
+local cgxx = (shared) {
+    // A whole-project check, for CI.
+    extraPreCommitSkip = List("types")
+}
 
 // worker-configuration.d.ts as wrangler.jsonc implies: `mise run types`
 // regenerates it. Wrangler's own bump can change it too.
@@ -36,32 +38,10 @@ local types = new Step {
     )
 }
 
-hooks {
+hooks = (cgxx.hooks) {
     ["check"] {
-        // A private package publishes nothing for publint to check.
-        steps = (cgxx.lint.toMap().remove("packages").toMapping()) {
+        steps = (cgxx.lint) {
             ["types"] = types
-        }
-    }
-    ["fix"] {
-        stage = false
-        steps = cgxx.format
-    }
-    ["pre-commit"] {
-        stash = "git"
-        fix = false
-        stage = false
-        steps {
-            ["check"] {
-                check = "mise run check --staged"
-            }
-        }
-    }
-    ["commit-msg"] {
-        steps {
-            ["commitlint"] {
-                check = "mise run commit:lint \"{{ commit_msg_file }}\""
-            }
         }
     }
 }

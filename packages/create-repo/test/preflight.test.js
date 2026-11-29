@@ -54,6 +54,8 @@ const loggedIn = { ...present, "gh api user --jq .login": "someone\n" };
 const clientId = {
     [`gh variable get METADATA_APP_CLIENT_ID --repo ${METADATA_REPO}`]:
         "Iv1.abc\n",
+    [`gh variable get RELEASE_APP_CLIENT_ID --repo ${METADATA_REPO}`]:
+        "Iv1.rel\n",
 };
 
 test("a missing tool is named", async () => {
@@ -71,15 +73,32 @@ test("gh must be logged in unless dry running", async () => {
     );
     assert.deepEqual(
         await checkTools(parseOptions(["--dry-run"]), tools(present)),
-        { login: undefined, clientId: undefined },
+        { login: undefined, clientId: undefined, releaseClientId: undefined },
     );
 });
 
-test("the client ID comes from shared-config's variable", async () => {
+test("the client IDs come from shared-config's variables", async () => {
     assert.equal(METADATA_REPO, "chewygumxx/shared-config");
     assert.deepEqual(
         await checkTools(parseOptions([]), tools({ ...loggedIn, ...clientId })),
-        { login: "someone", clientId: "Iv1.abc" },
+        { login: "someone", clientId: "Iv1.abc", releaseClientId: "Iv1.rel" },
+    );
+});
+
+test("an empty release client ID stops it, naming --no-release", async () => {
+    await assert.rejects(
+        checkTools(
+            parseOptions([]),
+            tools({
+                ...loggedIn,
+                ...clientId,
+                [Object.keys(clientId)[1]]: "\n",
+            }),
+        ),
+        (error) =>
+            error instanceof UsageError &&
+            /RELEASE_APP_CLIENT_ID/.test(error.message) &&
+            /--no-release/.test(error.message),
     );
 });
 
@@ -99,12 +118,12 @@ test("an empty client ID stops it, naming --no-metadata", async () => {
     );
 });
 
-test("--no-metadata does not read the client ID", async () => {
+test("--no-metadata and --no-release read no client ID", async () => {
     const fake = tools(loggedIn);
-    assert.deepEqual(await checkTools(parseOptions(["--no-metadata"]), fake), {
-        login: "someone",
-        clientId: undefined,
-    });
+    assert.deepEqual(
+        await checkTools(parseOptions(["--no-metadata", "--no-release"]), fake),
+        { login: "someone", clientId: undefined, releaseClientId: undefined },
+    );
     assert.ok(!fake.calls.some((call) => call.includes("variable")));
 });
 

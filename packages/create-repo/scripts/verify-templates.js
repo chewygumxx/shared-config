@@ -145,6 +145,7 @@ try {
                     "--dir",
                     dir,
                     "--no-metadata",
+                    "--no-release",
                     "--dry-run",
                     "--yes",
                 ],

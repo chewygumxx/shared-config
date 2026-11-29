@@ -287,10 +287,11 @@ export async function completeAnswers(options, context) {
 
 /**
  * @param {Answers} answers
- * @param {{ dryRun: boolean, keySource?: string }} flags `keySource` is
- *     undefined with --no-metadata
+ * @param {{ dryRun: boolean, keySource?: string, releaseKeySource?: string }} flags
+ *     `keySource` is undefined with --no-metadata, `releaseKeySource` with
+ *     --no-release
  */
-export function summary(answers, { dryRun, keySource }) {
+export function summary(answers, { dryRun, keySource, releaseKeySource }) {
     const rows = [
         [
             "Repository",
@@ -311,6 +312,12 @@ export function summary(answers, { dryRun, keySource }) {
             keySource
                 ? `App key from ${keySource}`
                 : "skipped; the metadata sync fails until METADATA_APP_CLIENT_ID and METADATA_APP_PRIVATE_KEY are set",
+        ],
+        [
+            "Releases",
+            releaseKeySource
+                ? `App key from ${releaseKeySource}`
+                : "skipped; Release Please stays off until RELEASE_APP_CLIENT_ID and RELEASE_APP_PRIVATE_KEY are set",
         ],
     ];
     if (dryRun) rows.push(["Dry run", "nothing is created on GitHub"]);

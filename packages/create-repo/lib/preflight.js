@@ -13,6 +13,7 @@
 // Checks made before anything is created, so a mistake costs nothing.
 
 import { UsageError } from "./args.js";
+import { APPS } from "./key.js";
 import { CommandError } from "./run.js";
 
 /** @typedef {import("./args.js").Options} Options */
@@ -29,11 +30,48 @@ export const METADATA_REPO = "chewygumxx/shared-config";
  */
 
 /**
- * Checks the tools and the gh login, and reads the client ID. A dry run
- * needs no login; without one it reads nothing from GitHub.
+ * Reads an App's client ID from this repository's variable. An empty one
+ * would leave the new repository's workflow skipped, which asking for the
+ * App must not do silently.
+ * @param {import("./key.js").App} app
+ * @param {Tools["run"]} run
+ */
+async function readClientId(app, run) {
+    /** @type {string} */
+    let clientId;
+    try {
+        clientId = (
+            await run(
+                "gh",
+                [
+                    "variable",
+                    "get",
+                    app.clientIdVariable,
+                    "--repo",
+                    METADATA_REPO,
+                ],
+                { capture: true },
+            )
+        ).stdout.trim();
+    } catch (error) {
+        throw new UsageError(
+            `Cannot read ${app.clientIdVariable} from ${METADATA_REPO}: ${error instanceof CommandError ? error.stderr.trim() : String(error)}`,
+        );
+    }
+    if (!clientId) {
+        throw new UsageError(
+            `${app.clientIdVariable} of ${METADATA_REPO} is empty: set it, or pass --no-${app.flag}.`,
+        );
+    }
+    return clientId;
+}
+
+/**
+ * Checks the tools and the gh login, and reads the Apps' client IDs. A dry
+ * run needs no login; without one it reads nothing from GitHub.
  * @param {Options} options
  * @param {Tools} tools
- * @returns {Promise<{ login?: string, clientId?: string }>}
+ * @returns {Promise<{ login?: string, clientId?: string, releaseClientId?: string }>}
  */
 export async function checkTools(options, { run }) {
     for (const tool of ["git", "mise", "bun"]) {
@@ -58,37 +96,15 @@ export async function checkTools(options, { run }) {
             );
         }
     }
-    /** @type {string | undefined} */
-    let clientId;
-    if (options.metadata && login) {
-        try {
-            clientId = (
-                await run(
-                    "gh",
-                    [
-                        "variable",
-                        "get",
-                        "METADATA_APP_CLIENT_ID",
-                        "--repo",
-                        METADATA_REPO,
-                    ],
-                    { capture: true },
-                )
-            ).stdout.trim();
-        } catch (error) {
-            throw new UsageError(
-                `Cannot read METADATA_APP_CLIENT_ID from ${METADATA_REPO}: ${error instanceof CommandError ? error.stderr.trim() : String(error)}`,
-            );
-        }
-        // An empty variable would leave the new repository's sync skipped,
-        // which asking for metadata must not do silently.
-        if (!clientId) {
-            throw new UsageError(
-                `METADATA_APP_CLIENT_ID of ${METADATA_REPO} is empty: set it, or pass --no-metadata.`,
-            );
-        }
-    }
-    return { login, clientId };
+    const clientId =
+        options.metadata && login
+            ? await readClientId(APPS.metadata, run)
+            : undefined;
+    const releaseClientId =
+        options.release && login
+            ? await readClientId(APPS.release, run)
+            : undefined;
+    return { login, clientId, releaseClientId };
 }
 
 /**

@@ -10,8 +10,9 @@
 
 // @ts-check
 
-// The metadata App's private key: where it comes from, what it must look
-// like, and keeping it out of every child process that does not need it.
+// The GitHub Apps' private keys, the metadata App's and the Release Please
+// App's: where each comes from, what it must look like, and keeping it out
+// of every child process that does not need it.
 
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -35,12 +36,55 @@ export const DEFAULT_ENV_FILE = join(
     "create-repo.env",
 );
 
-/** Variables that carry the key or lead to it; never passed to children. */
-const KEY_VARIABLES = [
-    "METADATA_APP_PRIVATE_KEY",
-    "METADATA_APP_PRIVATE_KEY_FILE",
-    "CREATE_REPO_METADATA_KEY_COMMAND",
-];
+/**
+ * A GitHub App a new repository's workflows act as, by its client ID in a
+ * variable and its private key in a secret, both named as here.
+ * @typedef {object} App
+ * @property {string} title for messages
+ * @property {string} flag `--<flag>-key-file`, `--<flag>-key-command`,
+ *     `--no-<flag>`
+ * @property {"metadataKeyFile" | "releaseKeyFile"} fileOption
+ * @property {"metadataKeyCommand" | "releaseKeyCommand"} commandOption
+ * @property {"metadata" | "release"} enabledOption
+ * @property {string} clientIdVariable
+ * @property {string} keyVariable the secret, and the variable that may
+ *     carry the key itself
+ * @property {string} fileVariable
+ * @property {string} commandVariable
+ */
+
+/** @type {{ metadata: App, release: App }} */
+export const APPS = {
+    metadata: {
+        title: "metadata App",
+        flag: "metadata",
+        fileOption: "metadataKeyFile",
+        commandOption: "metadataKeyCommand",
+        enabledOption: "metadata",
+        clientIdVariable: "METADATA_APP_CLIENT_ID",
+        keyVariable: "METADATA_APP_PRIVATE_KEY",
+        fileVariable: "METADATA_APP_PRIVATE_KEY_FILE",
+        commandVariable: "CREATE_REPO_METADATA_KEY_COMMAND",
+    },
+    release: {
+        title: "Release Please App",
+        flag: "release",
+        fileOption: "releaseKeyFile",
+        commandOption: "releaseKeyCommand",
+        enabledOption: "release",
+        clientIdVariable: "RELEASE_APP_CLIENT_ID",
+        keyVariable: "RELEASE_APP_PRIVATE_KEY",
+        fileVariable: "RELEASE_APP_PRIVATE_KEY_FILE",
+        commandVariable: "CREATE_REPO_RELEASE_PLEASE_KEY_COMMAND",
+    },
+};
+
+/** Variables that carry a key or lead to it; never passed to children. */
+const KEY_VARIABLES = Object.values(APPS).flatMap((app) => [
+    app.keyVariable,
+    app.fileVariable,
+    app.commandVariable,
+]);
 
 const PEM =
     /-----BEGIN (?:RSA )?PRIVATE KEY-----[\s\S]+?-----END (?:RSA )?PRIVATE KEY-----/;
@@ -74,60 +118,60 @@ export function loadEnvFile(env, path, read = (p) => readFileSync(p, "utf8")) {
 }
 
 /**
+ * @param {App} app
  * @param {string} key
  * @param {string} source where the key came from, for the error only
  */
-function checkPem(key, source) {
+function checkPem(app, key, source) {
     if (!PEM.test(key)) {
         throw new UsageError(
-            `The metadata App private key from ${source} is not a PEM private key.`,
+            `The ${app.title} private key from ${source} is not a PEM private key.`,
         );
     }
 }
 
 /**
+ * @param {App} app
  * @param {KeySources} sources
  * @param {string} path
  */
-function readKeyFile(sources, path) {
+function readKeyFile(app, sources, path) {
     try {
         return sources.readFile(path);
     } catch (error) {
         throw new UsageError(
-            `Cannot read the metadata App private key from ${path}: ${/** @type {Error} */ (error).message}`,
+            `Cannot read the ${app.title} private key from ${path}: ${/** @type {Error} */ (error).message}`,
         );
     }
 }
 
 /**
- * Finds the key: `--metadata-key-file`, then `METADATA_APP_PRIVATE_KEY`, then
- * `METADATA_APP_PRIVATE_KEY_FILE`, then the key command.
+ * Finds an App's key: `--<flag>-key-file`, then the key variable, then the
+ * file variable, then the key command, by flag or variable. The metadata
+ * App's by default.
  * @param {Options} options
  * @param {NodeJS.ProcessEnv} env
  * @param {KeySources} sources
+ * @param {App} [app]
  * @returns {Promise<{ key: string, source: string }>}
  */
-export async function resolveKey(options, env, sources) {
+export async function resolveKey(options, env, sources, app = APPS.metadata) {
     /** @type {{ key: string, source: string } | undefined} */
     let found;
-    const command =
-        options.metadataKeyCommand ?? env.CREATE_REPO_METADATA_KEY_COMMAND;
-    if (options.metadataKeyFile === "-") {
+    const file = options[app.fileOption];
+    const command = options[app.commandOption] ?? env[app.commandVariable];
+    const fromVariable = env[app.keyVariable];
+    const fileVariable = env[app.fileVariable];
+    if (file === "-") {
         found = { key: await sources.readStdin(), source: "standard input" };
-    } else if (options.metadataKeyFile !== undefined) {
+    } else if (file !== undefined) {
+        found = { key: readKeyFile(app, sources, file), source: file };
+    } else if (fromVariable) {
+        found = { key: fromVariable, source: app.keyVariable };
+    } else if (fileVariable) {
         found = {
-            key: readKeyFile(sources, options.metadataKeyFile),
-            source: options.metadataKeyFile,
-        };
-    } else if (env.METADATA_APP_PRIVATE_KEY) {
-        found = {
-            key: env.METADATA_APP_PRIVATE_KEY,
-            source: "METADATA_APP_PRIVATE_KEY",
-        };
-    } else if (env.METADATA_APP_PRIVATE_KEY_FILE) {
-        found = {
-            key: readKeyFile(sources, env.METADATA_APP_PRIVATE_KEY_FILE),
-            source: env.METADATA_APP_PRIVATE_KEY_FILE,
+            key: readKeyFile(app, sources, fileVariable),
+            source: fileVariable,
         };
     } else if (command) {
         found = {
@@ -137,10 +181,10 @@ export async function resolveKey(options, env, sources) {
     }
     if (!found) {
         throw new UsageError(
-            "No metadata App private key. Pass --metadata-key-file, or set METADATA_APP_PRIVATE_KEY, METADATA_APP_PRIVATE_KEY_FILE or CREATE_REPO_METADATA_KEY_COMMAND (an env-file may set them), or pass --no-metadata.",
+            `No ${app.title} private key. Pass --${app.flag}-key-file, or set ${app.keyVariable}, ${app.fileVariable} or ${app.commandVariable} (an env-file may set them), or pass --no-${app.flag}.`,
         );
     }
-    checkPem(found.key, found.source);
+    checkPem(app, found.key, found.source);
     return found;
 }
 

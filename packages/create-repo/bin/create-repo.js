@@ -20,7 +20,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { text } from "node:stream/consumers";
 import { notTemplate, parseOptions, UsageError } from "../lib/args.js";
 import { disableMetadataSync, init, recordWords } from "../lib/init.js";
-import { childEnv, loadEnvFile, resolveKey } from "../lib/key.js";
+import { APPS, childEnv, loadEnvFile, resolveKey } from "../lib/key.js";
 import { checkTarget, checkTools, METADATA_REPO } from "../lib/preflight.js";
 import {
     completeAnswers,
@@ -75,12 +75,16 @@ const USAGE = `Usage: bun create @chewygumxx/repo [name] [flags]
   --metadata-key-file <path|->   The metadata App private key; - reads stdin
   --metadata-key-command <cmd>   Prints the key; or CREATE_REPO_METADATA_KEY_COMMAND
   --no-metadata                  Set neither the App variable nor its secret
+  --release-key-file <path|->    The Release Please App private key
+  --release-key-command <cmd>    Prints it; or CREATE_REPO_RELEASE_PLEASE_KEY_COMMAND
+  --no-release                   Set neither that App's variable nor its secret
   --dry-run                      Everything local; print the GitHub commands
   -y, --yes                      Do not ask for confirmation
   -h, --help                     Show this help
 
-The key may also come from METADATA_APP_PRIVATE_KEY or
-METADATA_APP_PRIVATE_KEY_FILE.`;
+The keys may also come from METADATA_APP_PRIVATE_KEY or
+METADATA_APP_PRIVATE_KEY_FILE, and RELEASE_APP_PRIVATE_KEY or
+RELEASE_APP_PRIVATE_KEY_FILE.`;
 
 /** USAGE, then each template and its features. */
 function usage() {
@@ -111,7 +115,10 @@ async function main(argv) {
         console.log(usage());
         return 0;
     }
-    const ask = options.metadataKeyFile === "-" ? undefined : terminalAsk();
+    const ask =
+        options.metadataKeyFile === "-" || options.releaseKeyFile === "-"
+            ? undefined
+            : terminalAsk();
     // The template and features, once the flags settle them, for what the
     // template refuses of an owner that only gh can name.
     /** @type {{ template: import("../lib/templates.js").Template, chosen: Set<string> } | undefined} */
@@ -167,7 +174,10 @@ async function main(argv) {
         exists: existsSync,
     };
 
-    const { login, clientId } = await checkTools(options, tools);
+    const { login, clientId, releaseClientId } = await checkTools(
+        options,
+        tools,
+    );
     const owner = options.owner ?? login;
     if (!owner) {
         throw new UsageError(
@@ -179,21 +189,30 @@ async function main(argv) {
         notTemplate(owner, "owner", "pass another with --owner");
         settled?.template.checkOwner?.(owner, settled.chosen);
     }
+    /** @type {import("../lib/key.js").KeySources} */
+    const keySources = {
+        readStdin: () => text(process.stdin),
+        readFile: (path) => readFileSync(path, "utf8"),
+        runCommand: async (command) =>
+            (await run(command, [], { shell: true, capture: true, env }))
+                .stdout,
+    };
     const key = options.metadata
-        ? await resolveKey(options, env, {
-              readStdin: () => text(process.stdin),
-              readFile: (path) => readFileSync(path, "utf8"),
-              runCommand: async (command) =>
-                  (await run(command, [], { shell: true, capture: true, env }))
-                      .stdout,
-          })
+        ? await resolveKey(options, env, keySources, APPS.metadata)
+        : undefined;
+    const releaseKey = options.release
+        ? await resolveKey(options, env, keySources, APPS.release)
         : undefined;
 
     const answers = await completeAnswers(options, { owner, ask });
     await checkTarget(answers, tools, { remote: login !== undefined });
 
     console.error(
-        `\n${summary(answers, { dryRun: options.dryRun, keySource: key?.source })}\n`,
+        `\n${summary(answers, {
+            dryRun: options.dryRun,
+            keySource: key?.source,
+            releaseKeySource: releaseKey?.source,
+        })}\n`,
     );
     if (!options.yes) {
         if (!ask) {
@@ -315,33 +334,31 @@ async function main(argv) {
             ],
         },
     ];
-    if (key) {
-        const id = clientId ?? `<METADATA_APP_CLIENT_ID of ${METADATA_REPO}>`;
+    for (const [app, found, id] of /** @type {const} */ ([
+        [APPS.metadata, key, clientId],
+        [APPS.release, releaseKey, releaseClientId],
+    ])) {
+        if (!found) continue;
+        const shown = id ?? `<${app.clientIdVariable} of ${METADATA_REPO}>`;
         remote.push(
             {
-                show: `gh variable set METADATA_APP_CLIENT_ID --repo ${slug} --body ${id}`,
+                show: `gh variable set ${app.clientIdVariable} --repo ${slug} --body ${shown}`,
                 file: "gh",
                 args: [
                     "variable",
                     "set",
-                    "METADATA_APP_CLIENT_ID",
+                    app.clientIdVariable,
                     "--repo",
                     slug,
                     "--body",
-                    id,
+                    shown,
                 ],
             },
             {
-                show: `gh secret set METADATA_APP_PRIVATE_KEY --repo ${slug} < (the key from ${key.source})`,
+                show: `gh secret set ${app.keyVariable} --repo ${slug} < (the key from ${found.source})`,
                 file: "gh",
-                args: [
-                    "secret",
-                    "set",
-                    "METADATA_APP_PRIVATE_KEY",
-                    "--repo",
-                    slug,
-                ],
-                input: key.key,
+                args: ["secret", "set", app.keyVariable, "--repo", slug],
+                input: found.key,
             },
         );
     }

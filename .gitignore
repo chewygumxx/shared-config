@@ -16,3 +16,9 @@
 
 # Node
 node_modules/
+
+# Linked by `mise run skills` from this workspace's own packages, which
+# change with every edit, so neither the links nor their lock are kept.
+.agents/skills/
+.claude/skills/
+/skills-lock.json

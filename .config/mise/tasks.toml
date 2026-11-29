@@ -104,6 +104,11 @@ arg "<package>..." help="The npm names of the packages to remove"
 '''
 run         = "bun scripts/package.mjs remove {{ usage.collection | quote }} {% for name in usage.package %}{{ name | quote }} {% endfor %}"
 
+["package:bootstrap"]
+description = "Publish new packages by hand and trust publish.yaml for the rest"
+usage       = 'arg "[name]..." help="Directories under packages/, every public package by default"'
+run         = "bun scripts/package.mjs bootstrap {% for name in usage.name | default(value=[]) %}{{ name | quote }} {% endfor %}"
+
 ["templates:update-pins"]
 description = "Refresh bundled manifests and lockfiles from released packages"
 usage       = 'flag "--dry-run" help="Show planned shared package updates"'

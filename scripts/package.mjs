@@ -15,6 +15,7 @@
 //   package.mjs add <collection> <package>...
 //   package.mjs remove <collection> <package>...
 //   package.mjs check
+//   package.mjs bootstrap [<name>...]
 //
 // A new package starts at 0.0.0 and is registered with Release Please, the
 // commit scopes and the README's table. A collection pins each member
@@ -22,6 +23,12 @@
 // version bun.lock resolves, else npm's latest. Members that ship agent
 // skills are listed in the collection's `skills` field, which the skills
 // CLI follows to find them.
+//
+// bootstrap publishes the first version of each new package by hand, as
+// trusted publishing can only be set up for a package npm already has, then
+// trusts this repository's publish.yaml to publish the rest. npm asks for
+// the maintainer's 2FA, so run it in a terminal. It stops at the first
+// failure, so no package is trusted before it is published.
 
 import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -374,6 +381,65 @@ export async function checkCollections(root) {
     return problems;
 }
 
+/**
+ * Whether npm has any version of the package.
+ * @param {string} name
+ */
+async function published(name) {
+    try {
+        await run("npm", ["view", name, "version"], { capture: true });
+        return true;
+    } catch (error) {
+        if (/E404/.test(String(/** @type {Error} */ (error).message)))
+            return false;
+        throw error;
+    }
+}
+
+/**
+ * @param {string} root
+ * @param {string[]} dirs the packages to bootstrap, or every public one
+ */
+async function bootstrap(root, dirs) {
+    const { owner, repo } = await identity(root);
+    const members = [...(await workspaces(root)).values()].filter(
+        ({ dir, pkg }) => !pkg.private && (!dirs.length || dirs.includes(dir)),
+    );
+    for (const dir of dirs)
+        if (!members.some((member) => member.dir === dir))
+            throw new Error(`No public package in packages/${dir}`);
+    for (const { dir, pkg } of members) {
+        if (await published(pkg.name)) {
+            console.log(`${pkg.name} is on npm already`);
+            continue;
+        }
+        console.log(`Publishing ${pkg.name}@${pkg.version} by hand`);
+        await run(
+            "npm",
+            [
+                "publish",
+                "--access",
+                "public",
+                "--provenance=false",
+                "--ignore-scripts",
+            ],
+            { cwd: join(root, "packages", dir) },
+        );
+        console.log(`Trusting ${owner}/${repo} publish.yaml for ${pkg.name}`);
+        await run("npm", [
+            "trust",
+            "github",
+            pkg.name,
+            "--repo",
+            `${owner}/${repo}`,
+            "--file",
+            "publish.yaml",
+            "--allow-publish",
+            "--yes",
+        ]);
+    }
+}
+
 async function main() {
     const root = process.cwd();
     const { positionals, values } = parseArgs({
@@ -416,6 +482,8 @@ async function main() {
         await run("bun", ["install", "--lockfile-only", "--ignore-scripts"], {
             capture: true,
         });
+    } else if (command === "bootstrap") {
+        await bootstrap(root, positionals.slice(1));
     } else if (command === "check" && !target) {
         const problems = await checkCollections(root);
         for (const problem of problems) console.error(problem);
@@ -424,7 +492,8 @@ async function main() {
         console.error(
             "Usage: package.mjs new <name> --description <text> --scope <scope> [--title <title>] [--keyword <keyword>]...\n" +
                 "       package.mjs add|remove <collection> <package>...\n" +
-                "       package.mjs check",
+                "       package.mjs check\n" +
+                "       package.mjs bootstrap [<name>...]",
         );
         process.exitCode = 2;
     }

@@ -15,5 +15,6 @@
     "packages/shellcheck-config": "1.0.1",
     "packages/tombi-config": "0.0.2",
     "packages/tsconfig": "1.0.1",
+    "packages/validate-config": "0.0.0",
     "packages/yamllint-config": "1.0.1"
 }

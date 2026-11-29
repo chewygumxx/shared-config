@@ -198,6 +198,10 @@
         "typescript": "^7.0.2",
       },
     },
+    "packages/validate-config": {
+      "name": "@chewygumxx/validate-config",
+      "version": "0.0.0",
+    },
     "packages/yamllint-config": {
       "name": "@chewygumxx/yamllint-config",
       "version": "1.0.1",
@@ -269,6 +273,8 @@
     "@chewygumxx/tombi-config": ["@chewygumxx/tombi-config@workspace:packages/tombi-config"],
 
     "@chewygumxx/tsconfig": ["@chewygumxx/tsconfig@workspace:packages/tsconfig"],
+
+    "@chewygumxx/validate-config": ["@chewygumxx/validate-config@workspace:packages/validate-config"],
 
     "@chewygumxx/yamllint-config": ["@chewygumxx/yamllint-config@workspace:packages/yamllint-config"],
 

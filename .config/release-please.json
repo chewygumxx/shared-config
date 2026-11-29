@@ -60,6 +60,11 @@
         "packages/tsconfig": {
             "component": "tsconfig"
         },
+        "packages/validate-config": {
+            "bump-minor-pre-major": true,
+            "component": "validate-config",
+            "initial-version": "0.1.0"
+        },
         "packages/yamllint-config": {
             "component": "yamllint-config"
         }

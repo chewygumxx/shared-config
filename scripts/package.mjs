@@ -53,6 +53,26 @@ const sorted = (record) =>
     );
 
 /**
+ * Wraps words greedily to lines of at most `width` characters, each
+ * starting with `indent`.
+ * @param {string} text
+ * @param {number} width
+ * @param {string} [indent]
+ */
+export function wrap(text, width, indent = "") {
+    const lines = [];
+    let line = "";
+    for (const word of text.split(/\s+/).filter(Boolean)) {
+        if (line && indent.length + line.length + 1 + word.length > width) {
+            lines.push(indent + line);
+            line = word;
+        } else line = line ? `${line} ${word}` : word;
+    }
+    if (line) lines.push(indent + line);
+    return lines;
+}
+
+/**
  * The owner, repository and scope this repository publishes under, from the
  * root manifest's `github:owner/repo` repository.
  * @param {string} root
@@ -181,7 +201,7 @@ export async function createPackage(root, options) {
             `spdx: ${license}`,
             `title: "${npmName}"`,
             "description: >-",
-            `  ${description}`,
+            ...wrap(description, 80, "  "),
             "tags:",
             ...["npm", "config", ...keywords].map((tag) => `  - ${tag}`),
             "---",
@@ -195,7 +215,7 @@ export async function createPackage(root, options) {
             "",
             `# ${npmName}`,
             "",
-            `${description}.`,
+            ...wrap(`${description}.`, 80),
             "",
             "<!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->",
             "",

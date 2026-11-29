@@ -17,6 +17,7 @@ import {
     checkCollections,
     compose,
     createPackage,
+    wrap,
 } from "./package.mjs";
 
 /** @type {string} */
@@ -224,4 +225,9 @@ test("check reports stale pins and missing skills", async () => {
         "@o/set pins @o/a-config 1.0.0, but the workspace is at 1.2.3",
         "@o/set lacks the skills of npm:@o/a-config",
     ]);
+});
+
+test("wrap keeps lines within the width", () => {
+    assert.deepEqual(wrap("aa bb cc dd", 8, "  "), ["  aa bb", "  cc dd"]);
+    assert.deepEqual(wrap("word", 2), ["word"]);
 });

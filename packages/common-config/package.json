@@ -1,0 +1,19 @@
+{
+    "name": "@chewygumxx/common-config",
+    "version": "0.0.0",
+    "description": "Common tooling for chewygumxx repositories: secrets, file headers and repository scaffolding",
+    "keywords": [
+        "collection"
+    ],
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/common-config#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/chewygumxx/shared-config.git",
+        "directory": "packages/common-config"
+    },
+    "license": "GPL-3.0-only",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}

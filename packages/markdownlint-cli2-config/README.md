@@ -50,14 +50,13 @@ Extend it from the `config` property of a `.markdownlint-cli2.jsonc`:
 }
 ```
 
-Pass tracked files only, as with the other linters:
+In a chewygumxx repository, the validation collection,
+`@chewygumxx/validate-config`, installs this package, and the `markdownlint`
+step of [`@chewygumxx/hk-config`](../hk-config) runs markdownlint-cli2 by it on
+the files hk selects. Elsewhere, pass it the tracked files:
 
-```json
-{
-  "scripts": {
-    "lint:md": "git ls-files -z '*.md' | xargs -0 -r markdownlint-cli2"
-  }
-}
+```sh
+git ls-files -z '*.md' | xargs -0 -r markdownlint-cli2
 ```
 
 ## Extending

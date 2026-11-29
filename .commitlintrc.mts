@@ -9,9 +9,9 @@
 //
 
 import { defineConfig } from "@chewygumxx/commitlint-config";
-import type { UserConfig } from "cz-git";
 
-// One scope per published package.
+// One scope per published package. The types, the limits and the
+// commitizen prompt are shared.
 const config = defineConfig({
     scopes: [
         {
@@ -142,29 +142,4 @@ const config = defineConfig({
     ],
 });
 
-const typeChoices = Object.entries(config.prompt?.questions?.type?.enum ?? {});
-const scopeChoices = Object.entries(
-    config.prompt?.questions?.scope?.enum ?? {},
-);
-
-const { settings } = config.prompt ?? {};
-
-const prompt = {
-    types: typeChoices.map(([value, { title, description }]) => ({
-        value,
-        name: `${title ?? value}    ${description ?? ""}`.trimEnd(),
-    })),
-    scopes: scopeChoices.map(([value, { title, description }]) => ({
-        value,
-        name: `${title ?? value}    ${description ?? ""}`.trimEnd(),
-    })),
-    typesSearchValue: true,
-    scopesSearchValue: true,
-    enableMultipleScopes: settings?.enableMultipleScopes,
-    scopeEnumSeparator: settings?.scopeEnumSeparator,
-    upperCaseSubject: true,
-    markBreakingChangeMode: true,
-    allowBreakingChanges: typeChoices.map(([value]) => value),
-} satisfies NonNullable<UserConfig["prompt"]>;
-
-export default { ...config, prompt: { ...config.prompt, ...prompt } };
+export default config;

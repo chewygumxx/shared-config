@@ -330,7 +330,6 @@ test("the generated Commitizen prompt uses the workspace adapter", () => {
     const manifest = JSON.parse(
         readFileSync(join(ROOT, "package.json"), "utf8"),
     );
-    const rootConfig = readFileSync(join(ROOT, ".commitlintrc.mts"), "utf8");
     eachView(({ read }) => {
         const pkg = JSON.parse(read("package.json"));
         assert.deepEqual(pkg.config.commitizen, manifest.config.commitizen);
@@ -338,11 +337,9 @@ test("the generated Commitizen prompt uses the workspace adapter", () => {
             pkg.devDependencies["cz-git"],
             manifest.devDependencies["cz-git"],
         );
-        const boundary = "const typeChoices";
-        assert.ok(rootConfig.includes(boundary));
-        assert.equal(
-            read(".commitlintrc.mts").split(boundary)[1],
-            rootConfig.split(boundary)[1],
+        assert.match(
+            read(".commitlintrc.mts"),
+            /^import \{ defineConfig \} from "@chewygumxx\/commitlint-config";$/m,
         );
     });
 });

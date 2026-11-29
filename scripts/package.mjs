@@ -158,7 +158,13 @@ export function addTableRow(text, row) {
             .split(" | ")
             .map((cell) => cell.trim());
     const rows = lines.slice(start, end + 1).map(cells);
-    rows.push(row);
+    // A shorter row leaves the columns before its last cell empty.
+    const width = rows[0].length;
+    rows.push([
+        ...row.slice(0, -1),
+        ...Array(Math.max(0, width - row.length)).fill(""),
+        ...row.slice(-1),
+    ]);
     const widths = rows[0].map((_, i) =>
         Math.max(...rows.map((cells) => cells[i].length)),
     );
@@ -262,7 +268,7 @@ export async function createPackage(root, options) {
     await writeFile(
         readme,
         addTableRow(await readFile(readme, "utf8"), [
-            `[\`${npmName}\`](packages/${name})`,
+            `[\`${npmName}\`](https://www.npmjs.com/package/${npmName})`,
             description,
         ]),
     );

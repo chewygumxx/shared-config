@@ -28,7 +28,8 @@
 // trusted publishing can only be set up for a package npm already has, then
 // trusts this repository's publish.yaml to publish the rest. npm asks for
 // the maintainer's 2FA, so run it in a terminal. It stops at the first
-// failure, so no package is trusted before it is published.
+// failure, so no package is trusted before it is published, and a second
+// run picks up where the first stopped.
 
 import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -382,7 +383,8 @@ export async function checkCollections(root) {
 }
 
 /**
- * Whether npm has any version of the package.
+ * Whether npm has any version of the package. npm accepts a new package
+ * before the registry serves it, so a 404 can still mean published.
  * @param {string} name
  */
 async function published(name) {
@@ -397,23 +399,42 @@ async function published(name) {
 }
 
 /**
- * @param {string} root
- * @param {string[]} dirs the packages to bootstrap, or every public one
+ * Whether npm trusts the repository's publish.yaml for the package.
+ * @param {string} name
+ * @param {string} repository owner/repo
  */
-async function bootstrap(root, dirs) {
-    const { owner, repo } = await identity(root);
-    const members = [...(await workspaces(root)).values()].filter(
-        ({ dir, pkg }) => !pkg.private && (!dirs.length || dirs.includes(dir)),
-    );
-    for (const dir of dirs)
-        if (!members.some((member) => member.dir === dir))
-            throw new Error(`No public package in packages/${dir}`);
-    for (const { dir, pkg } of members) {
-        if (await published(pkg.name)) {
-            console.log(`${pkg.name} is on npm already`);
-            continue;
-        }
-        console.log(`Publishing ${pkg.name}@${pkg.version} by hand`);
+async function trusted(name, repository) {
+    const { stdout } = await run("npm", ["trust", "list", name], {
+        capture: true,
+    });
+    return trustListed(stdout, repository);
+}
+
+/**
+ * @param {string} list the output of `npm trust list`
+ * @param {string} repository owner/repo
+ */
+export function trustListed(list, repository) {
+    return list
+        .split(/\n\s*\n/)
+        .some(
+            (entry) =>
+                /^file: publish\.yaml$/m.test(entry) &&
+                entry
+                    .split("\n")
+                    .some(
+                        (line) => line.trim() === `repository: ${repository}`,
+                    ),
+        );
+}
+
+/**
+ * Publishes the package's first version, counting a version npm already
+ * holds, perhaps still processing, as published.
+ * @param {string} cwd
+ */
+async function publishFirst(cwd) {
+    try {
         await run(
             "npm",
             [
@@ -423,20 +444,53 @@ async function bootstrap(root, dirs) {
                 "--provenance=false",
                 "--ignore-scripts",
             ],
-            { cwd: join(root, "packages", dir) },
+            { cwd, capture: true },
         );
-        console.log(`Trusting ${owner}/${repo} publish.yaml for ${pkg.name}`);
-        await run("npm", [
-            "trust",
-            "github",
-            pkg.name,
-            "--repo",
-            `${owner}/${repo}`,
-            "--file",
-            "publish.yaml",
-            "--allow-publish",
-            "--yes",
-        ]);
+    } catch (error) {
+        const message = String(/** @type {Error} */ (error).message);
+        if (!/previously published|cannot publish over/i.test(message))
+            throw error;
+    }
+}
+
+/**
+ * @param {string} root
+ * @param {string[]} dirs the packages to bootstrap, or every public one
+ */
+async function bootstrap(root, dirs) {
+    const { owner, repo } = await identity(root);
+    const repository = `${owner}/${repo}`;
+    const members = [...(await workspaces(root)).values()].filter(
+        ({ dir, pkg }) => !pkg.private && (!dirs.length || dirs.includes(dir)),
+    );
+    for (const dir of dirs)
+        if (!members.some((member) => member.dir === dir))
+            throw new Error(`No public package in packages/${dir}`);
+    for (const { dir, pkg } of members) {
+        if (!(await published(pkg.name))) {
+            console.log(`Publishing ${pkg.name}@${pkg.version} by hand`);
+            await publishFirst(join(root, "packages", dir));
+        }
+        if (await trusted(pkg.name, repository)) {
+            console.log(`${pkg.name} is trusted already`);
+            continue;
+        }
+        console.log(`Trusting ${repository} publish.yaml for ${pkg.name}`);
+        await run(
+            "npm",
+            [
+                "trust",
+                "github",
+                pkg.name,
+                "--repo",
+                repository,
+                "--file",
+                "publish.yaml",
+                "--allow-publish",
+                "--yes",
+            ],
+            { capture: true },
+        );
     }
 }
 

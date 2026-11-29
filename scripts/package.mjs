@@ -14,6 +14,7 @@
 //   package.mjs new <name> --description <text> --scope <scope> [--title <t>]
 //   package.mjs add <collection> <package>...
 //   package.mjs remove <collection> <package>...
+//   package.mjs sync
 //   package.mjs check
 //   package.mjs bootstrap [<name>...]
 //
@@ -22,7 +23,8 @@
 // exactly: a workspace package at its workspace version, any other at the
 // version bun.lock resolves, else npm's latest. Members that ship agent
 // skills are listed in the collection's `skills` field, which the skills
-// CLI follows to find them.
+// CLI follows to find them; sync rewrites those fields after a member
+// gains or loses its skills.
 //
 // bootstrap publishes the first version of each new package by hand, as
 // trusted publishing can only be set up for a package npm already has, then
@@ -324,9 +326,14 @@ async function skillsField(root, dependencies, members) {
 /**
  * @param {string} root
  * @param {string} collection the collection's directory under packages/
- * @param {{ add?: string[], remove?: string[] }} change
+ * @param {{ add?: string[], remove?: string[], sync?: boolean }} change
+ *     sync re-pins the workspace members at their workspace versions
  */
-export async function compose(root, collection, { add = [], remove = [] }) {
+export async function compose(
+    root,
+    collection,
+    { add = [], remove = [], sync = false },
+) {
     const members = await workspaces(root);
     const entry = [...members.values()].find(({ dir }) => dir === collection);
     if (!entry) throw new Error(`No package in packages/${collection}`);
@@ -337,6 +344,11 @@ export async function compose(root, collection, { add = [], remove = [] }) {
             throw new Error(`${pkg.name} does not depend on ${name}`);
         delete dependencies[name];
     }
+    if (sync)
+        for (const name of Object.keys(dependencies)) {
+            const member = members.get(name);
+            if (member) dependencies[name] = member.pkg.version;
+        }
     for (const name of add) {
         if (name === pkg.name) throw new Error(`${name} cannot contain itself`);
         dependencies[name] = await pinFor(root, name, members);
@@ -541,6 +553,16 @@ async function main() {
         await run("bun", ["install", "--lockfile-only", "--ignore-scripts"], {
             capture: true,
         });
+    } else if (command === "sync" && !target) {
+        for (const { dir, pkg } of (await workspaces(root)).values())
+            if (pkg.dependencies) await compose(root, dir, { sync: true });
+        await run(
+            "bun",
+            ["run", "sort-package-json", "packages/*/package.json"],
+            {
+                capture: true,
+            },
+        );
     } else if (command === "bootstrap") {
         await bootstrap(root, positionals.slice(1));
     } else if (command === "check" && !target) {
@@ -551,6 +573,7 @@ async function main() {
         console.error(
             "Usage: package.mjs new <name> --description <text> --scope <scope> [--title <title>] [--keyword <keyword>]...\n" +
                 "       package.mjs add|remove <collection> <package>...\n" +
+                "       package.mjs sync\n" +
                 "       package.mjs check\n" +
                 "       package.mjs bootstrap [<name>...]",
         );

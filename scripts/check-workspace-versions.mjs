@@ -45,7 +45,11 @@ for (const [name, range] of Object.entries(hkConfig.peerDependencies ?? {})) {
 
 // A collection pins each workspace member at its workspace version, and
 // lists the members that ship skills for the skills CLI to follow.
-for (const problem of await checkCollections(".")) {
-    console.error(problem);
+const problems = await checkCollections(".");
+for (const problem of problems) console.error(problem);
+if (problems.length) {
+    console.error(
+        "Run `mise run package:sync` to bring the collections up to date.",
+    );
     process.exitCode = 1;
 }

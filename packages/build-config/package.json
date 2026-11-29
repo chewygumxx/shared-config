@@ -13,6 +13,15 @@
         "directory": "packages/build-config"
     },
     "license": "GPL-3.0-only",
+    "dependencies": {
+        "@chewygumxx/commitlint-config": "1.2.0",
+        "@chewygumxx/cz-commitlint": "1.0.2",
+        "@chewygumxx/mise-tasks-config": "0.3.2",
+        "@chewygumxx/vendir-config": "0.0.0",
+        "@chewygumxx/worktrunk-config": "0.0.0",
+        "commitizen": "4.3.2",
+        "cz-git": "1.14.1"
+    },
     "publishConfig": {
         "access": "public",
         "provenance": true

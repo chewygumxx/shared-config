@@ -7,6 +7,12 @@
     "tag-separator": "@",
     "separate-pull-requests": false,
     "skip-changelog": true,
+    "plugins": [
+        {
+            "type": "node-workspace",
+            "merge": false
+        }
+    ],
     "packages": {
         "packages/actionlint-config": {
             "component": "actionlint-config"

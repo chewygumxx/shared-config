@@ -131,64 +131,56 @@ test("package.json scripts are check and lifecycle scripts alone", () =>
         }
     }));
 
-test("husky is gone; hk installs the hooks from mise", () =>
+test("husky is gone; mise installs the packages, then sets up", () =>
     eachView(({ files, read }) => {
         const pkg = JSON.parse(read("package.json"));
         assert.equal(pkg.devDependencies.husky, undefined);
         assert.ok(!files.some((file) => file.startsWith(".husky/")));
         assert.match(
             read(".config/mise/config.toml"),
-            /^run = 'test -n "\$\{CI-\}" \|\| \{ bun ci && hk install --mise; \}'$/m,
+            /^run = 'test -n "\$\{CI-\}" \|\| \{ bun ci && mise run setup; \}'$/m,
         );
     }));
 
-// The 0.x shared packages and the Biome CLI are pinned for each template.
-test("the shared hk steps, mise tasks and Biome are pinned exactly", () =>
-    eachView(({ read }) => {
-        const { devDependencies: deps } = JSON.parse(read("package.json"));
-        for (const name of [
-            "@chewygumxx/hk-config",
-            "@chewygumxx/mise-tasks-config",
-            "@biomejs/biome",
-        ]) {
-            assert.match(deps[name] ?? "", /^\d+\.\d+\.\d+$/, name);
-        }
-    }));
+/** The collections every template depends on, at an exact version. */
+const COLLECTIONS = [
+    "@chewygumxx/agentic-library",
+    "@chewygumxx/build-config",
+    "@chewygumxx/common-config",
+    "@chewygumxx/doc-config",
+    "@chewygumxx/validate-config",
+];
 
-// What hk-config's steps run: each optional peer it names, publint and
-// attw only where the package check runs, and each configuration read.
-test("every package the shared steps run is a devDependency", () => {
-    const peers = Object.keys(
+// The collections bring every shared package and CLI, each pinned exactly,
+// so a template lists them and nothing they bring.
+test("the collections are pinned exactly, and bring the rest", () => {
+    const brought = new Set(
+        ["build-config", "common-config", "validate-config"].flatMap(
+            (collection) =>
+                Object.keys(
+                    JSON.parse(
+                        readFileSync(
+                            join(ROOT, "packages", collection, "package.json"),
+                            "utf8",
+                        ),
+                    ).dependencies,
+                ),
+        ),
+    );
+    for (const peer of Object.keys(
         JSON.parse(
             readFileSync(join(ROOT, "packages/hk-config/package.json"), "utf8"),
         ).peerDependencies,
-    );
+    )) {
+        assert.ok(brought.has(peer), peer);
+    }
     eachView(({ read }) => {
         const { devDependencies: deps } = JSON.parse(read("package.json"));
-        const hk = read(".config/hk.pkl");
-        const packages = !hk.includes('.remove("packages")');
-        for (const peer of peers) {
-            if (peer === "publint") assert.equal(peer in deps, packages);
-            else if (peer === "@arethetypeswrong/cli") {
-                assert.equal(peer in deps, hk.includes("attw"));
-            } else assert.ok(peer in deps, peer);
+        for (const name of COLLECTIONS) {
+            assert.match(deps[name] ?? "", /^\d+\.\d+\.\d+$/, name);
         }
-        for (const config of [
-            "actionlint-config",
-            "biome-config",
-            "commitlint-config",
-            "cspell-config",
-            "editorconfig-checker-config",
-            "markdownlint-cli2-config",
-            "prettier-config",
-            "remark-preset",
-            "secretlint-rule-preset",
-            "shellcheck-config",
-            "tombi-config",
-            "tsconfig",
-            "yamllint-config",
-        ]) {
-            assert.ok(`@chewygumxx/${config}` in deps, config);
+        for (const name of Object.keys(deps)) {
+            assert.ok(!brought.has(name), `${name} comes with a collection`);
         }
     });
 });
@@ -268,8 +260,9 @@ test("tasks extend only the shared cgxx: templates", () => {
                 assert.ok(shipped.has(template), template);
             }
         }
-        const standard = read(".config/mise/tasks/standard.task.toml");
-        assert.match(standard, /^run\s+= ".+"$/m);
+        // A task file a layer adds replaces a shipped task's run.
+        for (const file of tasks.filter((file) => file.endsWith(".task.toml")))
+            assert.match(read(file), /^run\s+= ".+"$/m, file);
     });
 });
 
@@ -301,8 +294,7 @@ test("hk's version agrees across mise, hk.pkl and the shared steps", () => {
             own,
             /^import "\.\.\/node_modules\/@chewygumxx\/hk-config\/steps\.pkl" as shared$/m,
         );
-        assert.match(own, /^ {16}check = "mise run check --staged"$/m);
-        assert.match(own, /mise run commit:lint/);
+        assert.match(own, /^hooks = (?:\(cgxx\.hooks\) \{|cgxx\.hooks)$/m);
     });
 });
 
@@ -353,23 +345,23 @@ test("the guidance for agents is AGENTS.md, not .claude/", () =>
 
 // A new repository's agents learn its setup from the skill, linked from
 // node_modules on every install, so the links are never committed.
-test("every template links the creating-bun-repositories skill", () =>
+// A new repository's agents learn its setup from the skills its packages
+// ship, linked from node_modules on every install, so the links are never
+// committed; create-repo writes skills-lock.json for the first commit.
+test("every template links the skills its packages ship", () =>
     eachView(({ files, read }) => {
         const pkg = JSON.parse(read("package.json"));
         assert.match(
             pkg.devDependencies["@chewygumxx/skill-creating-bun-repositories"],
             /^\d+\.\d+\.\d+$/,
         );
-        assert.ok("skills" in pkg.devDependencies);
-        assert.match(pkg.scripts.prepare, /skills experimental_sync /);
-        assert.ok(files.includes("skills-lock.json"));
-        const lock = JSON.parse(read("skills-lock.json"));
         assert.equal(
-            lock.skills["creating-bun-repositories"].version,
-            pkg.devDependencies["@chewygumxx/skill-creating-bun-repositories"],
+            pkg.scripts.prepare,
+            "! command -v mise > /dev/null || mise run --quiet skills",
         );
+        assert.ok(!files.includes("skills-lock.json"));
         const ignore = read(".gitignore").split("\n");
-        for (const dir of [".agents/skills/", ".claude/skills/"]) {
+        for (const dir of [".agents/skills/", ".claude/skills/", "vendor/"]) {
             assert.ok(ignore.includes(dir), dir);
         }
     }));

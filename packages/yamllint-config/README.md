@@ -39,12 +39,13 @@ Name the file in `YAMLLINT_CONFIG_FILE` rather than extending it from a
 `.yamllint`, so that no configuration file is needed in the repository. Pass
 tracked files only; yamllint would otherwise descend into `node_modules`.
 
-```json
-{
-  "scripts": {
-    "lint:yaml": "git ls-files -z '*.yaml' '*.yml' | YAMLLINT_CONFIG_FILE=node_modules/@chewygumxx/yamllint-config/config.yaml xargs -0 -r yamllint --strict"
-  }
-}
+In a chewygumxx repository, the validation collection,
+`@chewygumxx/validate-config`, installs this package, and the `yamllint` step of
+[`@chewygumxx/hk-config`](../hk-config) runs yamllint by it on the files hk
+selects. Elsewhere, pass it the tracked files:
+
+```sh
+git ls-files -z '*.yaml' '*.yml' | YAMLLINT_CONFIG_FILE=node_modules/@chewygumxx/yamllint-config/config.yaml xargs -0 -r yamllint --strict
 ```
 
 ## Extending

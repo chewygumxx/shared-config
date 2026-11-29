@@ -232,6 +232,7 @@ async function main(argv) {
     const slug = `${answers.owner}/${answers.name}`;
     // A new repository records the skills its packages ship, in CI too.
     const created = { CGXX_SKILLS_UPDATE: "1" };
+    /** @type {{ cwd: string, env: NodeJS.ProcessEnv }} */
     const local = { cwd: dir, env: { ...children, ...created } };
 
     try {

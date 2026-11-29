@@ -15,9 +15,12 @@ title: Shared Config Maintainer Runbook
 ## Work on a change
 
 On a fresh checkout, run `mise trust` and `mise install`. Outside CI, the
-postinstall hook runs `bun ci` and installs the hk Git hooks. In an
-environment with `CI` set, run `mise exec -- bun ci` after installing the
-tools. Run `mise run install` when the vendored sources are needed as well.
+postinstall hook runs `bun ci`, then `mise run setup`, which installs the
+tools the packages pin and the hk Git hooks, syncs the vendored sources
+into `vendor/` and links the packages' skills. In an environment with `CI`
+set, run `mise exec -- bun ci` after installing the tools. `mise tasks`
+lists every task; the standard ones come from the packages through the
+links in `.config/mise/conf.d/`, which point at this workspace's copies.
 
 | Command | When to use it |
 | --- | --- |
@@ -31,8 +34,9 @@ to run one hk step. Changes to shared configuration and the `packages/`
 tree can widen file selection. hk prints warnings and failures by default.
 Add `--verbose` to lint or format for hk debug output.
 
-The pre-commit hook runs staged lint and the workspace lockfile and peer
-checks. CI runs the tests, package checks and checks of materialised
+The pre-commit hook lints the staged files, skipping the whole-project
+steps and the template checks, and runs the workspace lockfile, collection
+and peer checks. CI runs the rest, the tests and checks of materialised
 templates. The commit-msg hook validates the Conventional Commit message.
 
 For a change to one scaffold, run
@@ -53,11 +57,32 @@ Update the shared config or peer range where the new CLI requires it.
 versions. After changing a workspace manifest, refresh the root lockfile
 with `bun install --lockfile-only --ignore-scripts`.
 
+## Add or compose a package
+
+`mise run package:new <name> --description <text> --scope <scope>` creates
+`packages/<name>` at 0.0.0 and registers it with Release Please, the
+commit scopes and the README. A new package needs its first version
+published by hand before CI can publish it: with npm logged in, run
+`mise run package:bootstrap <name>` in a terminal, which publishes it and
+trusts `publish.yaml`, stopping at the first failure. npm asks for 2FA, and
+a second run picks up where an interrupted one stopped.
+
+A collection pins each member exactly. `mise run package:add <collection>
+<package>...` adds members, a workspace package at its workspace version
+and any other at the version `bun.lock` resolves, and `package:remove`
+drops them. `mise run package:sync` re-pins every collection and rewrites
+its `skills` field, which lists the members that ship skills; the lockfile
+step fails until either is current.
+
+`mise run words:add <word>...` adds words to cspell-config's house list and
+commits them as a `fix(cspell)` change.
+
 ## Release shared packages
 
 Release Please prepares the package manifests, release manifest and root
 Bun lockfile together and proposes them in one commit. It refreshes the
-proposal when main advances.
+proposal when main advances. Its node-workspace plugin moves a
+collection's pin when a member releases, and releases the collection too.
 
 With `gh` authenticated, run `mise run release:status` to inspect the open
 release PR or the current versions on remote main. Add `--main` to inspect
@@ -70,7 +95,9 @@ and `release-preflight` jobs pass on its latest commit. The preflight
 checks the workspace versions, lockfile, remote Git tags and npm. If a tag
 or npm version already exists, use a fresh version. A Conventional Commit
 touching the affected package can set the proposed version with a
-`Release-As: <version>` footer. Check the resulting proposal before merging.
+`Release-As: <version>` footer: stage a change under the package and run
+`mise run release:as <version> packages/<name> -m "<header>"`. Check the
+resulting proposal before merging.
 
 On the merge commit, CI runs the repository checks. Its `release-artifacts`
 job packs each updated workspace once and checks its tarball with publint

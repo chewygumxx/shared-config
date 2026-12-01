@@ -21,7 +21,7 @@
         "index.js"
     ],
     "dependencies": {
-        "@secretlint/secretlint-rule-no-dotenv": "^13.0.7",
+        "@secretlint/secretlint-rule-no-dotenv": "^14.1.0",
         "@secretlint/secretlint-rule-no-homedir": "^13.0.7",
         "@secretlint/secretlint-rule-preset-recommend": "^13.0.7"
     },

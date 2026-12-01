@@ -24,7 +24,7 @@
         "@chewygumxx/build-config": "workspace:*",
         "@chewygumxx/common-config": "workspace:*",
         "@chewygumxx/validate-config": "workspace:*",
-        "release-please": "17.6.0",
+        "release-please": "17.11.2",
         "remark-stringify": "^11.0.0",
         "unified": "^11.0.5"
     }

@@ -67,12 +67,13 @@ local function preferOwn(own: List<String>, command: String, shared: String): St
 // -------------------
 
 actionlint: Config.Step = (Builtins.actionlint) {
-    check = withFileArguments(super.check as Config.CommandSpec, List(
-        "-config-file", "\(configs)/actionlint-config/config.yaml", "{{files}}",
-    ))
+    local own = List(".github/actionlint.yaml", ".github/actionlint.yml")
+    check = (super.check as Config.CommandSpec) {
+        command = preferOwn(own, "actionlint", "-config-file \(configs)/actionlint-config/config.yaml")
+    }
     tests = new {}
     cache = true
-    cache_inputs = inputs(List(".github/workflows/**"))
+    cache_inputs = inputs(List(".github/workflows/**") + own)
 }
 
 editorconfig: Config.Step = (Builtins.editorconfig_checker) {

@@ -63,6 +63,12 @@ git ls-files -z | xargs -0 -r shfmt -f | tr '\n' '\0' | xargs -0 -r shellcheck -
 
 ShellCheck reads one file, so a repository that wants the house style with
 changes copies this one to its own `.shellcheckrc` and edits it, or adds
-`# shellcheck disable=SC2034` directives in the scripts concerned.
+`# shellcheck disable=SC2034` directives in the scripts concerned. The
+`shellcheck` step then reads that `.shellcheckrc` in place of this file, as
+editors and the shared CI do, so one holding only the changes drops the house
+checks.
+
+actionlint tells ShellCheck to read no rc file for workflows' `run:` scripts,
+so neither file applies there; use a directive in the script.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

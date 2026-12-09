@@ -50,7 +50,17 @@ local function withMarkdownlintCli2(spec: Config.CommandSpec): Config.CommandSpe
     }
 }
 
-local shellcheckOpts = "--rcfile=\(configs)/shellcheck-config/config.shellcheckrc"
+// A shell command running `command` on the files with `shared`, the options
+// naming the shared configuration, unless the repository keeps its own in
+// one of `own`, where the tool finds it unprompted. As in the shared CI, a
+// repository's own file replaces the shared one.
+local function preferOwn(own: List<String>, command: String, shared: String): String = """
+    if \(own.map((path) -> "[ -e \(path) ]").join(" || ")); then
+        \(command) {{files}}
+    else
+        \(command) \(shared) {{files}}
+    fi
+    """
 
 // -------------------
 // Lint: file by file
@@ -99,10 +109,13 @@ secretlint: Config.Step = new {
 }
 
 shellcheck: Config.Step = (Builtins.shellcheck) {
+    check = (super.check as Config.CommandSpec) {
+        command = preferOwn(List(".shellcheckrc", "shellcheckrc"), "shellcheck",
+            "--rcfile=\(configs)/shellcheck-config/config.shellcheckrc")
+    }
     check_diff = null
     check_after_diff = false
     tests = super.tests.filter((_, test) -> test.run != "diff")
-    env { ["SHELLCHECK_OPTS"] = shellcheckOpts }
     cache = true
     cache_inputs = inputs(List("**/*"))
 }

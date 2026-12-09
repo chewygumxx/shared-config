@@ -61,7 +61,6 @@ actionlint: Config.Step = (Builtins.actionlint) {
         "-config-file", "\(configs)/actionlint-config/config.yaml", "{{files}}",
     ))
     tests = new {}
-    env { ["SHELLCHECK_OPTS"] = shellcheckOpts }
     cache = true
     cache_inputs = inputs(List(".github/workflows/**"))
 }

@@ -68,6 +68,13 @@ too; without it `mise run format` leaves the step out.
 When overriding a command that inherits the `bun run` prefix, start it
 with the CLI's name, or set `prefix = null` and write the whole command.
 
+To change what ShellCheck, actionlint, editorconfig-checker or yamllint
+enforce, keep the tool's own file rather than amending the step:
+`.shellcheckrc`, `.github/actionlint.yaml`, `.editorconfig-checker.json`
+or `.yamllint.yaml`. It replaces the shared file outright, so start from a
+copy of the shared one, or extend it where the tool can (yamllint's
+`extends`).
+
 ## Amend the module, not `super`
 
 hk evaluates Pkl itself, and `super` on the module's hidden properties

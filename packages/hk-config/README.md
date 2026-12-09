@@ -90,7 +90,9 @@ hooks = cgxx.hooks
 
 Steps read their configuration from the other `@chewygumxx` packages in
 `node_modules`, and from `.config/prettierrc.json` and
-`.config/remarkrc.json`.
+`.config/remarkrc.json`. As in the shared CI, a repository's own
+`.shellcheckrc`, `.github/actionlint.yaml`, `.editorconfig-checker.json` or
+`.yamllint.yaml` replaces the shared file for its tool.
 
 `hk.pkl` can load the shared steps only once the packages are installed, so
 hk's hooks are installed after `bun ci`: the `setup` task of the

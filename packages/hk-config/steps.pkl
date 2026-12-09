@@ -79,9 +79,10 @@ actionlint: Config.Step = (Builtins.actionlint) {
 editorconfig: Config.Step = (Builtins.editorconfig_checker) {
     types = null
     glob = "**/*"
-    check = withFileArguments(super.check as Config.CommandSpec, List(
-        "-config", "\(configs)/editorconfig-checker-config/config.json", "{{files}}",
-    ))
+    check = (super.check as Config.CommandSpec) {
+        command = preferOwn(List(".editorconfig-checker.json"), "editorconfig-checker",
+            "-config \(configs)/editorconfig-checker-config/config.json")
+    }
     fix = null
     tests = new Mapping<String, Config.StepTest> {}
     cache = true

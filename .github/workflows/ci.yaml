@@ -72,10 +72,12 @@ jobs:
         if: ${{ !cancelled() }}
         permissions:
             contents: read
-        uses: chewygumxx/.github/.github/workflows/lint.yaml@v1
+        uses: chewygumxx/.github/.github/workflows/lint.yaml@a4d850b7519ab9daa8afd8cbb6e650c54eec7342
         with:
             ref: ${{ needs.release-plan.outputs.changed == 'true' && github.sha || needs.standard.outputs.sha }}
             script: ${{ needs.release-plan.outputs.changed == 'true' && 'check:release' || 'check' }}
+            fetch-depth: 0
+            apt-packages: lua-check zsh
 
     release-artifacts:
         needs: [release-plan, check]

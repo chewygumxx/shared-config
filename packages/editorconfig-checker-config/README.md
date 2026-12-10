@@ -37,9 +37,12 @@ bun add --dev @chewygumxx/editorconfig-checker-config
 ```
 
 In a chewygumxx repository, the validation collection,
-`@chewygumxx/validate-config`, installs this package, and the `editorconfig`
-step of [`@chewygumxx/hk-config`](../hk-config) runs editorconfig-checker by it
-on the files hk selects. Elsewhere, pass it the tracked files:
+`@chewygumxx/validate-config`, installs this package, and
+[`@chewygumxx/compose-config`](../compose-config), from the build collection,
+writes it into the repository's own `.editorconfig-checker.json`, which
+editorconfig-checker finds by itself. The `editorconfig` step of
+[`@chewygumxx/hk-config`](../hk-config) names this file itself only without
+one. Elsewhere, pass it the tracked files:
 
 ```sh
 editorconfig-checker -config node_modules/@chewygumxx/editorconfig-checker-config/config.json
@@ -50,12 +53,15 @@ editorconfig-checker runs it.
 
 ## Extending
 
-editorconfig-checker reads one file, so a repository that needs more, such
-as an `Exclude` pattern, keeps its own `.editorconfig-checker.json` with
-`"Disable": { "IndentSize": true }` restated, or passes the flag beside it:
+editorconfig-checker reads one file, which cannot extend another. Put a
+repository's additions, such as an `Exclude` pattern, in
+`.config/overlay/editorconfig-checker.json`, which compose-config merges into
+this file, its arrays added to these, then run `mise run format`:
 
-```sh
-editorconfig-checker -config node_modules/@chewygumxx/editorconfig-checker-config/config.json -exclude '^vendor/'
+```json
+{ "Exclude": ["^vendor/"] }
 ```
+
+Never edit `.editorconfig-checker.json` itself.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

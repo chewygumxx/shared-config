@@ -50,4 +50,8 @@ members' versions move with the collection: a release of a member releases the
 collection with its new pin. Its `skills` field lists the members that ship
 agent skills, which the skills CLI follows.
 
+The collection's own skill, `managing-git-worktrees`, under `skills/`, makes
+git worktrees that come out whole, with the dependencies, hooks, skills and
+ignored files of the main checkout, whichever tool makes them.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

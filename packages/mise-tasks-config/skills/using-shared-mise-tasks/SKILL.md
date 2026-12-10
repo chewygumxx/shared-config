@@ -43,7 +43,7 @@ templates those extend, and the tool pins it owns:
 | `lint`, `format` | hk's check and fix hooks; changed files by default, `--staged`, `--all`, `--step <name>`, `--verbose` |
 | `test` | `bun test --pass-with-no-tests`, unless the repository says otherwise |
 | `install`, `setup` | `bun ci`, then every `setup:*` step: tools, hk's Git hooks, vendored sources |
-| `commit`, `commit:lint` | compose a commit with cz-git; lint a message file |
+| `commit`, `commit:lint`, `commit:rules` | compose a commit with cz-git; lint a message file; print the rules a message must meet |
 | `skills` | link the packages' agent skills into `.agents/` and `.claude/` |
 | `vendir` | sync the dependencies' source into `vendor/` |
 | `release:as` | set the version Release Please proposes next |

@@ -70,6 +70,12 @@ description = "Lint a commit message file with commitlint"
 run         = 'bun run commitlint --edit "$usage_file"'
 usage       = 'arg "<file>" help="The commit message file"'
 
+# For a tool writing commit messages, such as worktrunk's commit.generation
+# command, which appends this to its prompt.
+[task_templates."cgxx:commit:rules"]
+description = "Print the commit message rules commitlint enforces"
+run         = "bun run --silent cgxx-commit-rules"
+
 [task_templates."cgxx:act"]
 description = "Run CI locally with act"
 file        = "git::https://github.com/chewygumxx/.github.git//tasks/act?ref=v1"
@@ -119,6 +125,9 @@ extends = "cgxx:commit"
 [tasks."commit:lint"]
 extends = "cgxx:commit:lint"
 alias   = "lint:commit"
+
+[tasks."commit:rules"]
+extends = "cgxx:commit:rules"
 
 [tasks.act]
 extends = "cgxx:act"

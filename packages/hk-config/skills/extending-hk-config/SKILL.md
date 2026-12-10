@@ -71,11 +71,10 @@ with the CLI's name, or set `prefix = null` and write the whole command.
 To change what a linter enforces, change its configuration rather than
 amending the step. jactionlint and yamllint take the repository's own
 `.github/jactionlint.yaml` or `.yamllint.yaml`, which `extends` the
-shared file. ShellCheck, editorconfig-checker and worktrunk cannot extend
-one: compose-config writes `.shellcheckrc`, `.editorconfig-checker.json`
-and `.config/wt.toml` from the shared file and an overlay in
-`.config/overlay/`. Edit the overlay, never the written file, and run
-`mise run format`; the `overlaying-shared-configs` skill has the details.
+shared file. ShellCheck and editorconfig-checker cannot extend one, so
+`.shellcheckrc` and `.editorconfig-checker.json` are written from the
+shared file and the repository's own additions: never edit them, but
+consult the skill on overlaying shared configurations, if installed.
 
 ## Amend the module, not `super`
 

@@ -32,16 +32,15 @@ Take the first of these that applies:
    win over any general skill that says otherwise, such as one that
    makes a `.worktrees/` directory.
 2. The repository configures a tool, as `.config/wt.toml` does worktrunk:
-   use that tool.
-3. The user's own tooling is at hand, such as worktrunk's
-   `wt switch --create <branch>`, your client's worktree or your
-   multiplexer's: use it. Where such a tool puts worktrees is its own
-   setting; leave the path to it.
+   use that tool, consulting its skill, if installed, for its commands.
+3. The user's own tooling is at hand, such as a worktree manager, your
+   client's worktree or your multiplexer's: use it. Where such a tool
+   puts worktrees is its own setting; leave the path to it.
 4. None of these: run `git worktree add` at a path the user gives or
    agrees to.
 
-For a subagent, make its worktree first and name the path in its prompt,
-such as with `wt switch --create <branch> --no-cd`. Claude Code's Agent
+For a subagent, make its worktree first, without entering it, and name
+the path in its prompt. Claude Code's Agent
 tool with `isolation: "worktree"` makes a throwaway `agent-<id>` branch
 instead, for work you do not mean to keep on a named branch.
 
@@ -55,10 +54,9 @@ comes out whole:
   commit as its first argument, so it can install dependencies, which
   also brings back the git hooks and skills that install links.
 - `.worktreeinclude`, gitignore patterns of ignored files for Claude
-  Code to copy from the main checkout. Worktrunk reads it too, under
-  `wt step copy-ignored --require-include`.
-- Worktrunk's hooks, in `.config/wt.toml` and
-  `~/.config/worktrunk/config.toml`, which run only for its own commands
+  Code to copy from the main checkout, which worktree tools may read too.
+- A worktree tool's own hooks, such as worktrunk's in `.config/wt.toml`
+  and the user's configuration, which run only for that tool's commands
   and the clients it serves.
 
 Where none of these covers something the main checkout has, the worktree
@@ -81,9 +79,8 @@ the repository:
 ## Repairing one
 
 From inside the worktree, run the repository's install command, then
-whichever copy applies, such as
-`wt step copy-ignored --require-include`, which copies from the main
-checkout whichever branch it is on.
+whichever copy of ignored files applies, such as the worktree tool's
+own, which copies from the main checkout whichever branch it is on.
 
 ## What differs in a worktree
 
@@ -96,13 +93,13 @@ checkout whichever branch it is on.
 ## Probing
 
 To try a hook or a copy, add a throwaway worktree in a scratch directory
-with `git worktree add`, not `wt switch`, whose user hooks may have side
-effects, such as opening a pane. Remove it with `git worktree remove`;
+with `git worktree add`, not a worktree tool, whose user hooks may have
+side effects, such as opening a pane. Remove it with `git worktree remove`;
 `--force` only on a probe whose changes are your own.
 
 ## Removing one
 
 Once the branch is merged or abandoned, remove the worktree with the
-tool that made it, such as `wt remove <branch>`, or `wt merge` when
-merging locally; `git worktree remove` for one git made. Look for
+tool that made it, as its skill, if installed, says, and
+`git worktree remove` for one git made. Look for
 uncommitted work first, as a forced removal destroys it.

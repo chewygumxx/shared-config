@@ -1,7 +1,7 @@
 <!--
    -
    - ~chewygumxx/shared-config.git
-   - ::: :/packages/common-config/skills/creating-bun-repositories/references/troubleshooting.md
+   - ::: :/packages/common-config/skills/maintaining-bun-repositories/references/troubleshooting.md
    -
    -->
 
@@ -27,9 +27,9 @@ fails the same check in CI, which compares case: rewrite it with
 
 A repository other workflows call by `uses:` is unpacked by the runner
 without `node_modules`, so a committed symlink into `node_modules`, such
-as the conf.d link, dangles there and fails every caller. In such a
-repository, make the link in `package.json`'s `postinstall` and ignore
-it. Move a moving tag such as `v1` only after a caller's CI has passed
+as a `conf.d/` link, dangles there and fails every caller. In such a
+repository, make the links in `package.json`'s `postinstall` and ignore
+them. Move a moving tag such as `v1` only after a caller's CI has passed
 against the candidate commit.
 
 ## A check passes locally and fails in CI

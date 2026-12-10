@@ -56,7 +56,8 @@ jobs:
               id: pins
               run: |
                   bun scripts/update-template-pins.mjs
-                  echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+                  base=$(git rev-parse HEAD)
+                  echo "base=$base" >> "$GITHUB_OUTPUT"
                   if git diff --quiet -- packages/create-repo/templates; then
                       echo "changed=false" >> "$GITHUB_OUTPUT"
                   else
@@ -151,7 +152,8 @@ jobs:
                   if [[ -n $old ]] && ! git merge-base --is-ancestor "$old" HEAD; then
                       parents+=(-p "$old")
                   fi
-                  commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" \
+                  tree=$(git write-tree)
+                  commit=$(git commit-tree "$tree" "${parents[@]}" \
                       -m "fix(create-repo): Refresh the bundled config pins")
                   git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
                       push origin "$commit:$ref"

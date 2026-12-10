@@ -61,7 +61,7 @@ jobs:
                   manifest=.config/release-please-manifest.json
                   previous=$(git show "HEAD^:$manifest" | jq -cS .)
                   current=$(jq -cS . "$manifest")
-                  if [ "$previous" = "$current" ]; then
+                  if [[ $previous == "$current" ]]; then
                       echo "changed=false" >> "$GITHUB_OUTPUT"
                   else
                       echo "changed=true" >> "$GITHUB_OUTPUT"

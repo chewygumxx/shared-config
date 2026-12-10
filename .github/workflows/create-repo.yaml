@@ -48,7 +48,7 @@ jobs:
                   MISE_GITHUB_TOKEN: ${{ github.token }}
                   USE_REGISTRY: ${{ inputs.registry }}
               run: |
-                  if [ "$USE_REGISTRY" = true ]; then
+                  if [[ $USE_REGISTRY == true ]]; then
                       mise run templates:verify --registry
                   else
                       mise run templates:verify

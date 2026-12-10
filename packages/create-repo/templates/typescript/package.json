@@ -25,9 +25,9 @@
         }
     },
     "devDependencies": {
-        "@chewygumxx/agentic-library": "0.1.0",
-        "@chewygumxx/build-config": "0.2.0",
-        "@chewygumxx/common-config": "0.1.1",
+        "@chewygumxx/agentic-library": "0.2.0",
+        "@chewygumxx/build-config": "0.3.0",
+        "@chewygumxx/common-config": "0.2.0",
         "@chewygumxx/doc-config": "0.1.0",
         "@chewygumxx/validate-config": "0.2.0"
     },

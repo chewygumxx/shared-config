@@ -74,4 +74,8 @@ rules:
 A relative path in `extends` starts from the directory of the file that lists
 it. Keys merge by rule, glob and sub-key, the repository's file winning.
 
+A repository still on actionlint's `.github/actionlint.yaml` keeps it: the
+`jactionlint` step reads it with the `correctness` profile, as it sets none.
+Rename it to `.github/jactionlint.yaml` and extend this file to move on.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

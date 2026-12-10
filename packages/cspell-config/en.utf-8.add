@@ -74,6 +74,7 @@ rhysd
 rumdl
 runtimepath
 rustup
+sarif
 SCRIPTDIR
 setext
 shellcheck

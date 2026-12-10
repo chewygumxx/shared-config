@@ -24,9 +24,10 @@ tags:
 [worktrunk](https://worktrunk.dev) hooks that provision each new worktree
 before anyone enters it, so an agent or a shell can commit straight away.
 
-- `wt.toml`, linked as a repository's `.config/wt.toml`, runs
-  `mise install` as a `pre-start` hook, whose `postinstall` hook installs
-  the packages and runs `setup`.
+- `wt.toml`, which [`@chewygumxx/compose-config`](../compose-config)
+  writes into a repository's `.config/wt.toml`, runs `mise install` as a
+  `pre-start` hook, whose `postinstall` hook installs the packages and runs
+  `setup`.
 - `tools.toml` pins worktrunk; its `vendir` list declares worktrunk's
   source, for [`@chewygumxx/vendir-config`](../vendir-config).
 
@@ -34,12 +35,29 @@ before anyone enters it, so an agent or a shell can commit straight away.
 
 ```sh
 bun add --dev --exact @chewygumxx/worktrunk-config
-ln -s ../node_modules/@chewygumxx/worktrunk-config/wt.toml .config/wt.toml
 ln -s ../../../node_modules/@chewygumxx/worktrunk-config/tools.toml .config/mise/conf.d/70-cgxx-worktrunk.toml
 ```
 
-worktrunk reads `.config/wt.toml` from the worktree a command runs in,
-which has its packages installed. Project hooks need one-time approval:
-`wt config approvals add`.
+The build collection, `@chewygumxx/build-config`, installs this package and
+compose-config, whose `mise run format` writes `.config/wt.toml`. The file is
+committed, so a new worktree has its hooks before its packages are installed.
+Project hooks need one-time approval: `wt config approvals add`.
+
+## Extending
+
+worktrunk reads one project file, which cannot extend another. Put a
+repository's own hooks and settings in `.config/overlay/wt.toml`, which
+compose-config merges into this file by table, then run `mise run format`. A
+`[[pre-start]]` pipeline in the overlay runs after the shared `pre-start`
+hooks, for steps that need the tools installed first:
+
+```toml
+[[pre-start]]
+build = "mise run build"
+```
+
+Never edit `.config/wt.toml` itself. Commit messages need no
+`[commit.generation]` here: the user's generation command reads the
+repository's commitlint rules when it runs.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

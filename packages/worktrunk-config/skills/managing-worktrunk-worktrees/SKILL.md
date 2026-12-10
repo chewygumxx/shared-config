@@ -40,6 +40,11 @@ default `wt merge` can stage untracked files and remove the checkout.
 For pending project commands, inspect `wt config approvals list` and
 have the user review them with interactive `wt config approvals add`.
 
+A repository's `.config/wt.toml` may be generated: one whose header says
+cgxx-compose wrote it comes from shared hooks and
+`.config/overlay/wt.toml`. Change the overlay, then run
+`mise run format`, never the generated file.
+
 ## References by task
 
 - Read [Worktree operations](references/worktrees.md) to switch,

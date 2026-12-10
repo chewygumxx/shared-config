@@ -15,6 +15,7 @@ import assert from "node:assert/strict";
 import { defineConfig, types } from "@chewygumxx/commitlint-config";
 import lint from "@commitlint/lint";
 import load from "@commitlint/load";
+import { describe } from "./rules.js";
 
 /**
  * Lints `message` as commitlint's CLI would, under this package's config
@@ -103,4 +104,34 @@ test("the prompt carries cz-git's choices", () => {
     });
     assert.equal(prompt.scopeEnumSeparator, "/");
     assert.equal(prompt.allowBreakingChanges.length, types.length);
+});
+
+test("the rules are described for whoever writes a message", async () => {
+    const text = describe(
+        await load(
+            defineConfig({
+                scopes: [
+                    { name: "hk", fullName: "hk", description: "@o/hk-config" },
+                    {
+                        name: "cz",
+                        fullName: "commitizen",
+                        description: "@o/cz",
+                    },
+                ],
+            }),
+        ),
+    );
+    assert.match(text, /at most 50 characters/);
+    assert.match(text, /in start case or sentence case, not ending in `\.`/);
+    assert.match(text, /no line passes 72 characters/);
+    assert.match(text, /\n {2}- feat: New functionality implementation\n/);
+    assert.match(text, /several joined with `\/`:\n {2}- hk: @o\/hk-config\n/);
+    assert.match(text, /\n {2}- cz: commitizen, @o\/cz$/);
+});
+
+test("with no scope list, any scope is described", () => {
+    assert.match(
+        describe(defineConfig()),
+        /- Scope: optional, naming the area changed, several joined with `\/`\.$/,
+    );
 });

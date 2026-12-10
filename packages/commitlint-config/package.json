@@ -21,19 +21,24 @@
             "default": "./index.js"
         }
     },
+    "bin": {
+        "cgxx-commit-rules": "bin/cgxx-commit-rules.js"
+    },
     "files": [
+        "bin",
         "index.d.ts",
         "index.js",
+        "rules.js",
         "skills"
     ],
     "dependencies": {
         "@commitlint/config-conventional": "^21.2.2",
+        "@commitlint/load": "^21.2.3",
         "@commitlint/types": "^21.2.2",
         "conventional-changelog-conventionalcommits": "^10.4.0"
     },
     "devDependencies": {
-        "@commitlint/lint": "^21.2.3",
-        "@commitlint/load": "^21.2.3"
+        "@commitlint/lint": "^21.2.3"
     },
     "peerDependencies": {
         "@commitlint/cli": "^21.2.2"

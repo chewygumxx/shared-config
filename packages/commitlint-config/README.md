@@ -49,6 +49,17 @@ The configuration's `prompt` serves both commitlint's own prompt and the
 cz-git adapter for commitizen: its choices list each type and scope by
 title and description, and allow a breaking change on any type.
 
+`cgxx-commit-rules` prints the rules of the repository's resolved
+configuration, its types and scopes with their descriptions and the length
+limits, as instructions for whoever writes a message. The shared mise task
+`commit:rules` runs it, so a tool generating messages, such as worktrunk's
+`commit.generation` command, can add the current rules to its prompt instead
+of keeping a copy of them:
+
+```sh
+rules=$(mise run commit:rules 2>/dev/null </dev/null) || rules=
+```
+
 The `writing-conventional-commits` skill, under `skills/`, gives an agent
 the rules, how releases follow from the messages, and the `Release-As`
 footer.

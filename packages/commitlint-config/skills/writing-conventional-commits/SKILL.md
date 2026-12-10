@@ -22,7 +22,8 @@ license: GPL-3.0-only
 Commit granularly, as you work: one change per commit, with a single-line
 message unless the change needs explaining. The commit-msg hook runs
 `mise run commit:lint` on every message; `mise run commit` composes one
-interactively.
+interactively, and `mise run commit:rules` prints this repository's types,
+scopes and limits.
 
 ```text
 type(scope): Subject in sentence case

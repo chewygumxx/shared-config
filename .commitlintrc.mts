@@ -139,6 +139,11 @@ const config = defineConfig({
             fullName: "worktrunk",
             description: "@chewygumxx/worktrunk-config",
         },
+        {
+            name: "jactionlint",
+            fullName: "jactionlint",
+            description: "@chewygumxx/jactionlint-config",
+        },
     ],
 });
 

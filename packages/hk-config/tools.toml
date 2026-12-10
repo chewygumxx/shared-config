@@ -19,8 +19,8 @@
 
 [tools]
 hk                   = "2.14.0"
-actionlint           = "1.7.12"
 editorconfig-checker = "4.0.2"
+jactionlint          = "2.7.1"
 shellcheck           = "0.11.0"
 shfmt                = "3.14.1"
 tombi                = "1.11.3"

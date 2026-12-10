@@ -50,12 +50,15 @@ local function withMarkdownlintCli2(spec: Config.CommandSpec): Config.CommandSpe
     }
 }
 
+// A shell test for whether the repository keeps one of `paths`.
+local function keeps(paths: List<String>): String = paths.map((path) -> "[ -e \(path) ]").join(" || ")
+
 // A shell command running `command` on the files with `shared`, the options
 // naming the shared configuration, unless the repository keeps its own in
 // one of `own`, where the tool finds it unprompted. As in the shared CI, a
 // repository's own file replaces the shared one.
 local function preferOwn(own: List<String>, command: String, shared: String): String = """
-    if \(own.map((path) -> "[ -e \(path) ]").join(" || ")); then
+    if \(keeps(own)); then
         \(command) {{files}}
     else
         \(command) \(shared) {{files}}
@@ -66,14 +69,35 @@ local function preferOwn(own: List<String>, command: String, shared: String): St
 // Lint: file by file
 // -------------------
 
-actionlint: Config.Step = (Builtins.actionlint) {
-    local own = List(".github/actionlint.yaml", ".github/actionlint.yml")
+// jactionlint finds the repository's own config file, which extends the
+// shared one, and is otherwise named the shared one. It runs ShellCheck on
+// run: scripts with no rc file unless named one: the repository's, as the
+// shellcheck step reads it, or else the shared one.
+local jactionlintArgs: String = """
+    set --
+    if ! { \(keeps(List(".github/jactionlint.yaml", ".github/jactionlint.yml", ".github/actionlint.yaml", ".github/actionlint.yml"))); }; then
+        set -- --config-file=\(configs)/jactionlint-config/config.yaml
+    fi
+    for rc in .shellcheckrc shellcheckrc \(configs)/shellcheck-config/config.shellcheckrc; do
+        if [ -e "$rc" ]; then set -- "$@" --shellcheck-rcfile="$rc"; break; fi
+    done
+    """
+
+jactionlint: Config.Step = (Builtins.jactionlint) {
+    // Composite actions anywhere, as jactionlint finds them itself.
+    glob = List(".github/workflows/*.y*ml", "**/action.y*ml", ".github/dependabot.y*ml")
     check = (super.check as Config.CommandSpec) {
-        command = preferOwn(own, "actionlint", "-config-file \(configs)/actionlint-config/config.yaml")
+        command = "\(jactionlintArgs)\njactionlint \"$@\" --format gcc {{files}}"
+    }
+    check_diff = (super.check_diff as Config.CommandSpec) {
+        command = "\(jactionlintArgs)\nhk util sarif-diff -- jactionlint \"$@\" --format sarif {{files}}"
+    }
+    fix = (super.fix as Config.CommandSpec) {
+        command = "\(jactionlintArgs)\njactionlint \"$@\" --fix {{files}}"
     }
     tests = new {}
     cache = true
-    cache_inputs = inputs(List(".github/workflows/**") + own)
+    cache_inputs = inputs(List(".github/**", "**/action.y*ml", ".shellcheckrc", "shellcheckrc"))
 }
 
 editorconfig: Config.Step = (Builtins.editorconfig_checker) {
@@ -272,12 +296,12 @@ vendir: Config.Step = new {
 
 /// Every step, for the check hook.
 lint: Mapping<String, Config.Step> = new {
-    ["actionlint"] = actionlint
     ["biome"] = biome
     ["cspell"] = cspell
     ["editorconfig"] = editorconfig
     ["emdash"] = emdash
     ["headers"] = headers
+    ["jactionlint"] = jactionlint
     ["knip"] = knip
     ["markdownlint"] = markdownlint
     ["packages"] = packages
@@ -298,6 +322,7 @@ lint: Mapping<String, Config.Step> = new {
 format: Mapping<String, Config.Step> = new {
     ["biome"] = biome
     ["headers"] = headers
+    ["jactionlint"] = jactionlint
     ["markdownlint"] = markdownlint
     ["prettier"] = prettier
     ["shfmt"] = shfmt

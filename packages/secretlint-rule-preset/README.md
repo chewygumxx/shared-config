@@ -29,6 +29,9 @@ with two rules for what a repository should never track:
 - [`no-homedir`](https://github.com/secretlint/secretlint/tree/master/packages/%40secretlint/secretlint-rule-no-homedir):
   a path into the home directory of whoever runs the check.
 
+It needs secretlint 14 or later, which builds the recommended preset in; the
+two rules are packages of their own, which this one installs.
+
 ## Usage
 
 ```sh

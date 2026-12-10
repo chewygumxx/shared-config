@@ -80,6 +80,7 @@ setext
 shellcheck
 shfmt
 shiftwidth
+smol
 spellfile
 spellfiles
 startswith

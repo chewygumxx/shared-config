@@ -70,12 +70,17 @@ local function preferOwn(own: List<String>, command: String, shared: String): St
 // -------------------
 
 // jactionlint finds the repository's own config file, which extends the
-// shared one, and is otherwise named the shared one. It runs ShellCheck on
-// run: scripts with no rc file unless named one: the repository's, as the
-// shellcheck step reads it, or else the shared one.
+// shared one, and is otherwise named the shared one. A config file named for
+// actionlint sets no profile, so it gets actionlint's checks. jactionlint
+// runs ShellCheck on run: scripts with no rc file unless named one: the
+// repository's, as the shellcheck step reads it, or else the shared one.
 local jactionlintArgs: String = """
     set --
-    if ! { \(keeps(List(".github/jactionlint.yaml", ".github/jactionlint.yml", ".github/actionlint.yaml", ".github/actionlint.yml"))); }; then
+    if \(keeps(List(".github/jactionlint.yaml", ".github/jactionlint.yml"))); then
+        :
+    elif \(keeps(List(".github/actionlint.yaml", ".github/actionlint.yml"))); then
+        set -- --profile=correctness
+    else
         set -- --config-file=\(configs)/jactionlint-config/config.yaml
     fi
     for rc in .shellcheckrc shellcheckrc \(configs)/shellcheck-config/config.shellcheckrc; do

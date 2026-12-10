@@ -40,6 +40,11 @@ configuration, CLI and skill is where it would be as a dependency of the
 repository's own. The members' versions move with the collection: a
 release of a member releases the collection with its new pin.
 
+The collection's own skill, `creating-bun-repositories`, under `skills/`,
+tells an agent how a repository the scaffolder created is set up and kept
+working: its templates, flags, checks and first CI run, and bumping the
+collections.
+
 The repository scaffolder, [`@chewygumxx/create-repo`](../create-repo),
 joins once it ships checks of a repository's conformity. Its templates
 depend on this collection, so until then each would release the other in

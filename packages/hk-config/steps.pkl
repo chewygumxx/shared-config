@@ -295,6 +295,16 @@ vendir: Config.Step = new {
     cache_inputs = inputs(List(".config/vendir.yml", "**/package.json", ".config/mise/**"))
 }
 
+/// The files compose-config writes from the shared files and the
+/// repository's overlays. A repository without compose-config passes.
+compose: Config.Step = new {
+    check = "test ! -e node_modules/.bin/cgxx-compose || bun run cgxx-compose check"
+    fix = "test ! -e node_modules/.bin/cgxx-compose || bun run cgxx-compose generate"
+    exclusive = true
+    cache = true
+    cache_inputs = inputs(List("**/*"))
+}
+
 // ------------
 // Collections
 // ------------
@@ -302,6 +312,7 @@ vendir: Config.Step = new {
 /// Every step, for the check hook.
 lint: Mapping<String, Config.Step> = new {
     ["biome"] = biome
+    ["compose"] = compose
     ["cspell"] = cspell
     ["editorconfig"] = editorconfig
     ["emdash"] = emdash
@@ -326,6 +337,7 @@ lint: Mapping<String, Config.Step> = new {
 /// checks of the steps that cannot.
 format: Mapping<String, Config.Step> = new {
     ["biome"] = biome
+    ["compose"] = compose
     ["headers"] = headers
     ["jactionlint"] = jactionlint
     ["markdownlint"] = markdownlint
@@ -342,7 +354,7 @@ format: Mapping<String, Config.Step> = new {
 
 /// The steps the pre-commit hook skips: those that check the whole project
 /// rather than the staged files. CI runs them, with the tests.
-hidden preCommitSkip: List<String> = List("headers", "knip", "packages", "sort_package_json", "tsc", "vendir")
+hidden preCommitSkip: List<String> = List("compose", "headers", "knip", "packages", "sort_package_json", "tsc", "vendir")
 
 /// Further steps for the pre-commit hook to skip, such as a repository's
 /// own slow ones.

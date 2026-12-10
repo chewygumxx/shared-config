@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/validate-config",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Validation tooling for chewygumxx repositories: lint, format, test and type checks",
     "keywords": [
         "collection",
@@ -21,7 +21,7 @@
         "@chewygumxx/commitlint-config": "1.4.0",
         "@chewygumxx/cspell-config": "1.1.1",
         "@chewygumxx/editorconfig-checker-config": "1.1.0",
-        "@chewygumxx/hk-config": "0.6.0",
+        "@chewygumxx/hk-config": "0.6.1",
         "@chewygumxx/jactionlint-config": "0.1.0",
         "@chewygumxx/markdownlint-cli2-config": "1.1.0",
         "@chewygumxx/prettier-config": "1.0.1",

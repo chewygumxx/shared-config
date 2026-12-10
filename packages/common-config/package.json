@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/common-config",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "Common tooling for chewygumxx repositories: secrets, file headers and repository scaffolding",
     "keywords": [
         "collection"

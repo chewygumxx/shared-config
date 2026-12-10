@@ -351,7 +351,7 @@ test("the guidance for agents is AGENTS.md, not .claude/", () =>
 test("every template links the skills its packages ship", () =>
     eachView(({ files, read }) => {
         const pkg = JSON.parse(read("package.json"));
-        // common-config ships creating-bun-repositories; no skill is a
+        // common-config ships maintaining-bun-repositories; no skill is a
         // package of its own any more.
         assert.match(
             pkg.devDependencies["@chewygumxx/common-config"],

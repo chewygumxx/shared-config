@@ -38,6 +38,7 @@ with the steps of [`@chewygumxx/hk-config`](../hk-config).
 | `check` | `c` | `lint` and `test` |
 | `commit` | `cm`, `cz`, `czg` | Commitizen with the cz-git adapter |
 | `commit:lint` | `lint:commit` | commitlint on a commit message file |
+| `commit:rules` | | `cgxx-commit-rules`, from commitlint-config: the rules a message must meet |
 | `skills` | | the skills CLI's sync of the packages' agent skills, quietly |
 | `release:as` | | a commit with a `Release-As:` footer |
 | `words:add` | | `cgxx-cspell-words add`, from cspell-config |

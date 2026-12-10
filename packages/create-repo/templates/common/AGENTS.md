@@ -40,11 +40,15 @@ not a script elsewhere, to change what a task does.
 | Spelling | `words:add` | CSpell | `.config/cspell.json` |
 | Agent skills | `skills` | the skills CLI | `skills-lock.json` |
 | Dependency source | `vendir` | vendir, into `vendor/` | `.config/vendir.yml` |
-| Worktrees | | worktrunk, running `mise install` in each | `.config/wt.toml` |
+| Worktrees | | worktrunk, running `mise install` in each | `.config/overlay/wt.toml` |
 
 Each tool reads a shared configuration from its `@chewygumxx` package,
 which the file named here extends or imports; a setting of this
-repository's own goes in that file.
+repository's own goes in that file. ShellCheck, editorconfig-checker and
+worktrunk cannot extend one, so `mise run format` writes `.shellcheckrc`,
+`.editorconfig-checker.json` and `.config/wt.toml` from the shared file
+and this repository's overlay of the same name in `.config/overlay/`:
+edit the overlay, never the written file.
 
 ## Continuous Granular Commits
 

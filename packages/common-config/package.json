@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/common-config",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Common tooling for chewygumxx repositories: secrets, file headers and repository scaffolding",
     "keywords": [
         "collection"
@@ -13,7 +13,7 @@
     },
     "license": "GPL-3.0-only",
     "dependencies": {
-        "@chewygumxx/secretlint-rule-preset": "1.0.2",
+        "@chewygumxx/secretlint-rule-preset": "2.0.0",
         "secretlint": "14.1.0",
         "skills": "1.9.1",
         "sync-header-metadata": "2.4.3"

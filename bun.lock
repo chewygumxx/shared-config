@@ -63,9 +63,9 @@
     },
     "packages/common-config": {
       "name": "@chewygumxx/common-config",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
-        "@chewygumxx/secretlint-rule-preset": "1.0.2",
+        "@chewygumxx/secretlint-rule-preset": "2.0.0",
         "secretlint": "14.1.0",
         "skills": "1.9.1",
         "sync-header-metadata": "2.4.3",
@@ -211,7 +211,7 @@
     },
     "packages/secretlint-rule-preset": {
       "name": "@chewygumxx/secretlint-rule-preset",
-      "version": "1.0.2",
+      "version": "2.0.0",
       "dependencies": {
         "@secretlint/core": "^14.1.0",
         "@secretlint/secretlint-rule-no-dotenv": "^14.1.0",

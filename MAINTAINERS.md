@@ -74,6 +74,16 @@ drops them. `mise run package:sync` re-pins every collection and rewrites
 its `skills` field, which lists the members that ship skills; the lockfile
 step fails until either is current.
 
+A skill lives in the package of the tool it is about, as
+`packages/<package>/skills/<name>/`, and releases with it; a collection's
+own `skills/` holds one that spans its members. Add `skills` to a package's
+`files` when it gains its first. `scripts/skills.test.mts` holds every
+skill to standing alone: named for its directory, linking only inside
+itself. Skills that serve the maintainer's machine rather than a package
+live in chewygumxx/dotfiles. The `skill` commit scope belongs to the
+history imported from chewygumxx/agentic-library; new commits take the
+package's scope.
+
 `mise run words:add <word>...` adds words to cspell-config's house list and
 commits them as a `fix(cspell)` change.
 
@@ -113,6 +123,16 @@ before npm Trusted Publishing. The publish job records npm acceptance.
 The registry job waits for the tarball and checks both the registry
 integrity value and the downloaded bytes against the digest from CI.
 
+### The Release Please anchor
+
+`.config/release-please.json` sets `last-release-sha`, where Release
+Please stops reading history. It skips two kinds of commit that would
+otherwise read as unreleased changes to many packages: the squash of
+template pins PR #67, whose stale base listed every file changed since
+the release before, and agentic-library's imported history, before #79's
+merge. Keep it. Before moving it later, check that nothing between the
+old and the new anchor is unreleased.
+
 ### Recover a release
 
 - If release approval is waiting on CI, check the CI run for the commit
@@ -147,6 +167,13 @@ verifies the resolutions and tests the packed scaffolder against npm. If
 there are changes, it opens or updates one PR from
 `automation/template-pins`. Merging that PR starts a separate `create-repo`
 release. Existing versions keep the pins they shipped with.
+
+Before squash-merging it, check that its files are the templates' alone:
+`gh api repos/chewygumxx/shared-config/pulls/<n>/files --jq '.[].filename'`.
+Release Please takes a squash merge's files from its pull request, and an
+automation PR updated after `main` moved keeps its first base, so it can
+list every file changed since and release every package. Close such a PR
+and rerun the workflow, which opens a fresh one.
 
 To preview the changes locally, run
 `mise run templates:update-pins --dry-run`. To prepare them locally, fetch

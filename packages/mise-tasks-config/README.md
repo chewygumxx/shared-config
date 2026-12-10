@@ -126,8 +126,12 @@ applies to the root package. In a monorepo a commit belongs to the packages
 whose files it touches, so stage a change under the package and pass its
 directory and the header: `release:as 2.0.0 packages/x -m "feat(x): ..."`.
 
-The `using-shared-mise-tasks` skill, under `skills/`, explains the tasks
-to an agent. This package's `vendir` list declares the sources of mise and
-usage, for [`@chewygumxx/vendir-config`](../vendir-config).
+Its skills, under `skills/`, explain to an agent the tasks it ships
+(`using-shared-mise-tasks`), how a repository's tasks are designed and
+named (`configuring-mise-tasks`), the usage specs that describe their
+arguments and flags (`writing-usage-specs`), and how test files are
+mapped to tasks (`mapping-tests`). This package's `vendir` list declares
+the sources of mise and usage, for
+[`@chewygumxx/vendir-config`](../vendir-config).
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

@@ -31,10 +31,10 @@
         "@chewygumxx/doc-config": "0.1.0",
         "@chewygumxx/skill-creating-bun-repositories": "0.0.2",
         "@chewygumxx/validate-config": "0.2.0",
-        "@cloudflare/vitest-plugin": "^1.9.0",
-        "@cloudflare/workers-types": "^5.20261121.1",
-        "vitest": "^5.1.1",
-        "wrangler": "^4.166.0"
+        "@cloudflare/vitest-plugin": "^1.10.3",
+        "@cloudflare/workers-types": "^5.20261203.1",
+        "vitest": "^5.1.2",
+        "wrangler": "^4.171.0"
     },
     "engines": {
         "bun": ">=1.4"

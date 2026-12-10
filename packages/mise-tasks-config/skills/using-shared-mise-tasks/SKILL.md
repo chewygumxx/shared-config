@@ -50,6 +50,23 @@ templates those extend, and the tool pins it owns:
 | `words:add` | add words to the spell check |
 | `act` | run CI locally |
 
+## Selecting files
+
+`lint`, `format` and `check` hand file selection to hk, through
+`cgxx-hk`:
+
+| Flag       | Files                                                   |
+| ---------- | ------------------------------------------------------- |
+| None       | The changed files: staged, unstaged and untracked       |
+| `--staged` | The staged files alone                                  |
+| `--all`    | Every file git does not ignore, untracked ones included |
+
+`check` passes its flag on to `lint`. A change to a path in
+`$CGXX_WIDEN_ON`, the lockfile, `.config` and the root configuration files
+by default, selects every file, or with `--staged` the whole index, as it
+can change the result for any of them. Every step runs, however many
+fail, and `format` leaves its fixes unstaged for review.
+
 ## A fresh clone or worktree
 
 Run `mise install`. It installs the tools `config.toml` pins, and its
@@ -73,8 +90,9 @@ extends = "cgxx:test"
 run     = "bun run vitest run"
 ```
 
-Give a repository its own tasks the same way, under its own names. Do
-not put scripts in `package.json` beyond `check` and lifecycle scripts.
+Give a repository its own tasks the same way, under its own names. For
+how to name, place and write them, consult the skill on designing a
+repository's mise tasks, if installed.
 
 A package contributes provisioning by shipping a `setup:<name>` task;
 `setup` runs every one. Order one after the tools with

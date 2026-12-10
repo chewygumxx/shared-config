@@ -19,9 +19,9 @@ The map lives beside the tests, not in a family's file under
 copied from [`tasks.toml`](../assets/tasks.toml). `test` itself stays
 with `install` and `check`, in `standard.task.toml`.
 
-`.config/mise/config.toml` includes them by glob, beside the task files
-the configuring-mise-tasks skill lays out, one per family, so a new
-directory registers itself:
+`.config/mise/config.toml` includes them by glob, beside the
+repository's task files, one per family, so a new directory registers
+itself:
 
 ```toml
 [task_config]

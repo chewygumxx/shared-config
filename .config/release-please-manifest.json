@@ -1,12 +1,12 @@
 {
     "packages/actionlint-config": "1.0.2",
-    "packages/agentic-library": "0.1.0",
+    "packages/agentic-library": "0.2.0",
     "packages/biome-config": "1.4.0",
-    "packages/build-config": "0.2.0",
+    "packages/build-config": "0.3.0",
     "packages/commitlint-config": "1.4.0",
-    "packages/common-config": "0.1.1",
+    "packages/common-config": "0.2.0",
     "packages/compose-config": "0.1.0",
-    "packages/create-repo": "4.4.2",
+    "packages/create-repo": "4.4.3",
     "packages/cspell-config": "1.1.1",
     "packages/cz-commitlint": "1.0.2",
     "packages/doc-config": "0.1.0",
@@ -14,7 +14,7 @@
     "packages/hk-config": "0.6.0",
     "packages/jactionlint-config": "0.1.0",
     "packages/markdownlint-cli2-config": "1.1.0",
-    "packages/mise-tasks-config": "0.5.0",
+    "packages/mise-tasks-config": "0.6.0",
     "packages/monorepo-config": "0.1.0",
     "packages/prettier-config": "1.0.1",
     "packages/remark-preset": "1.1.0",
@@ -24,6 +24,6 @@
     "packages/tsconfig": "1.0.1",
     "packages/validate-config": "0.2.0",
     "packages/vendir-config": "0.1.0",
-    "packages/worktrunk-config": "0.2.0",
+    "packages/worktrunk-config": "0.3.0",
     "packages/yamllint-config": "1.0.1"
 }

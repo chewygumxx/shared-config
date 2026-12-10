@@ -6,7 +6,7 @@
     "packages/commitlint-config": "1.4.0",
     "packages/common-config": "0.2.0",
     "packages/compose-config": "0.1.0",
-    "packages/create-repo": "4.4.3",
+    "packages/create-repo": "4.4.4",
     "packages/cspell-config": "1.1.1",
     "packages/cz-commitlint": "1.0.2",
     "packages/doc-config": "0.1.0",

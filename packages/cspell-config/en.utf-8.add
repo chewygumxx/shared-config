@@ -12,6 +12,7 @@
 # neither cspell's en-GB and en dictionaries nor its software dictionaries
 # know. Vim reads the same format, and the name, `en.utf-8.add`, is what a
 # Neovim `spellfile` requires, so Neovim can check against it too.
+actionlint
 biomejs
 bufferline
 bunfig

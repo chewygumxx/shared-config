@@ -46,7 +46,7 @@ holds and how to use it; most also ship an agent skill.
 | [`@chewygumxx/cspell-config`](https://www.npmjs.com/package/@chewygumxx/cspell-config)                             | validate        | CSpell settings, the house word list and `words:add`                           |
 | [`@chewygumxx/shellcheck-config`](https://www.npmjs.com/package/@chewygumxx/shellcheck-config)                     | validate        | ShellCheck's optional checks that catch mistakes                               |
 | [`@chewygumxx/editorconfig-checker-config`](https://www.npmjs.com/package/@chewygumxx/editorconfig-checker-config) | validate        | editorconfig-checker without the indent size check                             |
-| [`@chewygumxx/actionlint-config`](https://www.npmjs.com/package/@chewygumxx/actionlint-config)                     | validate        | actionlint without create-github-app-token's false reports                     |
+| [`@chewygumxx/jactionlint-config`](https://www.npmjs.com/package/@chewygumxx/jactionlint-config)                   | validate        | jactionlint's correctness checks for workflows                                 |
 | [`@chewygumxx/tombi-config`](https://www.npmjs.com/package/@chewygumxx/tombi-config)                               | validate        | Tombi formatting and linting for TOML                                          |
 | [`@chewygumxx/tsconfig`](https://www.npmjs.com/package/@chewygumxx/tsconfig)                                       | validate        | strict, type-check-only TypeScript base                                        |
 | [`@chewygumxx/commitlint-config`](https://www.npmjs.com/package/@chewygumxx/commitlint-config)                     | validate, build | commitlint rules and the commit prompt                                         |
@@ -55,8 +55,8 @@ holds and how to use it; most also ship an agent skill.
 | [`@chewygumxx/worktrunk-config`](https://www.npmjs.com/package/@chewygumxx/worktrunk-config)                       | build           | worktrunk hooks that provision each new worktree                               |
 | [`@chewygumxx/cz-commitlint`](https://www.npmjs.com/package/@chewygumxx/cz-commitlint)                             | build           | commitizen adapter labelling choices by title                                  |
 | [`@chewygumxx/secretlint-rule-preset`](https://www.npmjs.com/package/@chewygumxx/secretlint-rule-preset)           | common          | secretlint rules for credentials, `.env`, home paths                           |
-| [`@chewygumxx/jactionlint-config`](https://www.npmjs.com/package/@chewygumxx/jactionlint-config)                   |                 | jactionlint's correctness checks for workflows                                 |
 | [`@chewygumxx/compose-config`](https://www.npmjs.com/package/@chewygumxx/compose-config)                           |                 | Config files composed from shared files and overlays                           |
+| [`@chewygumxx/actionlint-config`](https://www.npmjs.com/package/@chewygumxx/actionlint-config)                     | mothballed      | actionlint, superseded by jactionlint-config                                   |
 
 `bun create @chewygumxx/repo` is the
 [repository scaffolder](packages/create-repo). Its templates depend on the

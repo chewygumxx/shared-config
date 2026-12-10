@@ -23,5 +23,13 @@
     "publishConfig": {
         "access": "public",
         "provenance": true
-    }
+    },
+    "compose": [
+        {
+            "target": ".editorconfig-checker.json",
+            "source": "config.json",
+            "overlay": "editorconfig-checker.json",
+            "format": "json"
+        }
+    ]
 }

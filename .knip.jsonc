@@ -17,7 +17,7 @@
             ]
         },
         "packages/commitlint-config": {
-            "entry": ["test.js"]
+            "entry": ["test.js", "bin/*.js"]
         },
         // A collection only depends on its members.
         "packages/build-config": {

@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/worktrunk-config",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Shared worktrunk hooks and pin that provision each new worktree",
     "keywords": [
         "worktrunk"

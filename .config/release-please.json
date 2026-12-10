@@ -3,6 +3,7 @@
     "release-type": "node",
     "include-component-in-tag": true,
     "include-v-in-tag": false,
+    "last-release-sha": "978edb33b6ee6eb4dd25d92ab96a5e367209916d",
     "include-v-in-release-name": false,
     "tag-separator": "@",
     "separate-pull-requests": false,

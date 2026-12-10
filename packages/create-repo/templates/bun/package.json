@@ -28,7 +28,6 @@
         "@chewygumxx/build-config": "0.2.0",
         "@chewygumxx/common-config": "0.1.1",
         "@chewygumxx/doc-config": "0.1.0",
-        "@chewygumxx/skill-creating-bun-repositories": "0.0.2",
         "@chewygumxx/validate-config": "0.2.0"
     },
     "engines": {

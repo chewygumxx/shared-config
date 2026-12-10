@@ -9,7 +9,6 @@
         "@chewygumxx/build-config": "0.2.0",
         "@chewygumxx/common-config": "0.1.1",
         "@chewygumxx/doc-config": "0.1.0",
-        "@chewygumxx/skill-creating-bun-repositories": "0.0.2",
         "@chewygumxx/validate-config": "0.2.0",
         "@cloudflare/vitest-plugin": "^1.10.3",
         "@cloudflare/workers-types": "^5.20261203.1",
@@ -88,8 +87,6 @@
     "@chewygumxx/secretlint-rule-preset": ["@chewygumxx/secretlint-rule-preset@2.0.0", "", { "dependencies": { "@secretlint/core": "^14.1.0", "@secretlint/secretlint-rule-no-dotenv": "^14.1.0", "@secretlint/secretlint-rule-no-homedir": "^14.1.0" }, "peerDependencies": { "secretlint": "^14.1.0" } }, "sha512-82YGSmhuroEKnTOVBALIiOgFJnaCGNbn/Bko3QDjb8+Ho8eZkaCVQQFMYPRaHA6TqjS0DQlWjJXQ+J5uCcJ5ZA=="],
 
     "@chewygumxx/shellcheck-config": ["@chewygumxx/shellcheck-config@1.1.0", "", {}, "sha512-YgVIIAemKjuQ5D3DayNM7F0gBVtULNdJ7w0g7x2LuiRK561D1A7UKYX5dF7aUjdt6MkYplTxuoJMumKs8xm7UQ=="],
-
-    "@chewygumxx/skill-creating-bun-repositories": ["@chewygumxx/skill-creating-bun-repositories@0.0.2", "", {}, "sha512-X7dZcH3KDkKcKOGxnoKeBq4iJp8J9/we/kkHZt0ZC4CX/rtI46q44EQJORY32gh5KKfNgSVAoV9QZ7k/FYQE4Q=="],
 
     "@chewygumxx/tombi-config": ["@chewygumxx/tombi-config@0.0.2", "", {}, "sha512-x/tdnetza8w39IgAN45YLOoRIKo9/jeEozZpuO6Y6U/+PxwV0JRyhXz03qlCUCal26Rvp87J1g84DPk+YWmKGw=="],
 

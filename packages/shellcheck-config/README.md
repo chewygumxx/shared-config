@@ -68,7 +68,7 @@ changes copies this one to its own `.shellcheckrc` and edits it, or adds
 editors and the shared CI do, so one holding only the changes drops the house
 checks.
 
-actionlint tells ShellCheck to read no rc file for workflows' `run:` scripts,
-so neither file applies there; use a directive in the script.
+hk-config's `jactionlint` step gives ShellCheck the same file for workflows'
+`run:` scripts, which jactionlint would otherwise check with no rc file.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

@@ -33,11 +33,11 @@ available and apply the repository's tool options and cache inputs.
 
 | Step                | Checks                                     | Fixes |
 | ------------------- | ------------------------------------------ | ----- |
-| `actionlint`        | GitHub workflows                           |       |
 | `biome`             | Biome's languages, formatting included     | yes   |
 | `cspell`            | Spelling                                   |       |
 | `editorconfig`      | `.editorconfig`                            |       |
 | `emdash`            | No em dash (U+2014)                        |       |
+| `jactionlint`       | Workflows, actions and Dependabot's config | yes   |
 | `markdownlint`      | Markdown                                   | yes   |
 | `prettier`          | YAML formatting                            | yes   |
 | `remark`            | Markdown, with the remark preset           |       |
@@ -91,8 +91,10 @@ hooks = cgxx.hooks
 Steps read their configuration from the other `@chewygumxx` packages in
 `node_modules`, and from `.config/prettierrc.json` and
 `.config/remarkrc.json`. As in the shared CI, a repository's own
-`.shellcheckrc`, `.github/actionlint.yaml`, `.editorconfig-checker.json` or
-`.yamllint.yaml` replaces the shared file for its tool.
+`.shellcheckrc`, `.editorconfig-checker.json` or `.yamllint.yaml` replaces
+the shared file for its tool, and its own `.github/jactionlint.yaml` extends
+the shared one. jactionlint gives ShellCheck the repository's `.shellcheckrc`
+for `run:` scripts, else the shared file.
 
 `hk.pkl` can load the shared steps only once the packages are installed, so
 hk's hooks are installed after `bun ci`: the `setup` task of the

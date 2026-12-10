@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/compose-config",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Generates the configuration files a tool cannot extend, from shared files and a repository's overlays",
     "keywords": [
         "compose",

@@ -30,21 +30,21 @@
     },
     "packages/build-config": {
       "name": "@chewygumxx/build-config",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
-        "@chewygumxx/commitlint-config": "1.3.0",
-        "@chewygumxx/compose-config": "0.0.0",
+        "@chewygumxx/commitlint-config": "1.4.0",
+        "@chewygumxx/compose-config": "0.1.0",
         "@chewygumxx/cz-commitlint": "1.0.2",
-        "@chewygumxx/mise-tasks-config": "0.4.0",
+        "@chewygumxx/mise-tasks-config": "0.5.0",
         "@chewygumxx/vendir-config": "0.1.0",
-        "@chewygumxx/worktrunk-config": "0.1.0",
+        "@chewygumxx/worktrunk-config": "0.2.0",
         "commitizen": "4.3.2",
         "cz-git": "1.14.1",
       },
     },
     "packages/commitlint-config": {
       "name": "@chewygumxx/commitlint-config",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "bin": {
         "cgxx-commit-rules": "bin/cgxx-commit-rules.js",
       },
@@ -73,7 +73,7 @@
     },
     "packages/compose-config": {
       "name": "@chewygumxx/compose-config",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "bin": {
         "cgxx-compose": "bin/cgxx-compose.js",
       },
@@ -83,7 +83,7 @@
     },
     "packages/create-repo": {
       "name": "@chewygumxx/create-repo",
-      "version": "4.3.0",
+      "version": "4.4.0",
       "bin": {
         "create-repo": "bin/create-repo.js",
       },
@@ -93,7 +93,7 @@
     },
     "packages/cspell-config": {
       "name": "@chewygumxx/cspell-config",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "bin": {
         "cgxx-cspell-words": "bin/cgxx-cspell-words.js",
       },
@@ -120,11 +120,11 @@
     },
     "packages/editorconfig-checker-config": {
       "name": "@chewygumxx/editorconfig-checker-config",
-      "version": "1.0.1",
+      "version": "1.1.0",
     },
     "packages/hk-config": {
       "name": "@chewygumxx/hk-config",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "bin": {
         "cgxx-lint-emdash": "bin/cgxx-lint-emdash",
         "cgxx-lint-packages": "bin/cgxx-lint-packages",
@@ -160,7 +160,7 @@
     },
     "packages/jactionlint-config": {
       "name": "@chewygumxx/jactionlint-config",
-      "version": "0.0.0",
+      "version": "0.1.0",
     },
     "packages/markdownlint-cli2-config": {
       "name": "@chewygumxx/markdownlint-cli2-config",
@@ -171,7 +171,7 @@
     },
     "packages/mise-tasks-config": {
       "name": "@chewygumxx/mise-tasks-config",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "bin": {
         "cgxx-hk": "bin/cgxx-hk",
         "cgxx-release": "bin/cgxx-release",
@@ -227,7 +227,7 @@
     },
     "packages/shellcheck-config": {
       "name": "@chewygumxx/shellcheck-config",
-      "version": "1.0.1",
+      "version": "1.1.0",
     },
     "packages/tombi-config": {
       "name": "@chewygumxx/tombi-config",
@@ -242,20 +242,20 @@
     },
     "packages/validate-config": {
       "name": "@chewygumxx/validate-config",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "dependencies": {
         "@arethetypeswrong/cli": "0.18.5",
         "@biomejs/biome": "2.6.9",
         "@chewygumxx/biome-config": "1.4.0",
-        "@chewygumxx/commitlint-config": "1.3.0",
-        "@chewygumxx/cspell-config": "1.1.0",
-        "@chewygumxx/editorconfig-checker-config": "1.0.1",
-        "@chewygumxx/hk-config": "0.5.0",
-        "@chewygumxx/jactionlint-config": "0.0.0",
+        "@chewygumxx/commitlint-config": "1.4.0",
+        "@chewygumxx/cspell-config": "1.1.1",
+        "@chewygumxx/editorconfig-checker-config": "1.1.0",
+        "@chewygumxx/hk-config": "0.6.0",
+        "@chewygumxx/jactionlint-config": "0.1.0",
         "@chewygumxx/markdownlint-cli2-config": "1.1.0",
         "@chewygumxx/prettier-config": "1.0.1",
         "@chewygumxx/remark-preset": "1.1.0",
-        "@chewygumxx/shellcheck-config": "1.0.1",
+        "@chewygumxx/shellcheck-config": "1.1.0",
         "@chewygumxx/tombi-config": "0.0.2",
         "@chewygumxx/tsconfig": "1.0.1",
         "@chewygumxx/yamllint-config": "1.0.1",
@@ -280,7 +280,7 @@
     },
     "packages/worktrunk-config": {
       "name": "@chewygumxx/worktrunk-config",
-      "version": "0.1.0",
+      "version": "0.2.0",
     },
     "packages/yamllint-config": {
       "name": "@chewygumxx/yamllint-config",

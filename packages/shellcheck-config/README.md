@@ -46,29 +46,31 @@ bun add --dev @chewygumxx/shellcheck-config
 ```
 
 In a chewygumxx repository, the validation collection,
-`@chewygumxx/validate-config`, installs this package, and the `shellcheck` step
-of [`@chewygumxx/hk-config`](../hk-config) runs ShellCheck by it on the files hk
-selects. Elsewhere, pass it the tracked files:
+`@chewygumxx/validate-config`, installs this package, and
+[`@chewygumxx/compose-config`](../compose-config), from the build collection,
+writes it into the repository's own `.shellcheckrc`. ShellCheck finds that
+file by itself, so editors, the `shellcheck` step of
+[`@chewygumxx/hk-config`](../hk-config) and the shared CI's shell job all apply
+the house checks. hk-config's `jactionlint` step gives ShellCheck the same file
+for workflows' `run:` scripts. Without `.shellcheckrc`, the `shellcheck` step
+names this file itself. Elsewhere, pass it the tracked files:
 
 ```sh
 git ls-files -z | xargs -0 -r shfmt -f | tr '\n' '\0' | xargs -0 -r shellcheck --rcfile node_modules/@chewygumxx/shellcheck-config/config.shellcheckrc
 ```
 
-> [!NOTE]
-> The shared CI's shell job runs ShellCheck without installing the
-> repository's packages, so it applies only the default checks unless the
-> repository keeps a `.shellcheckrc` of its own.
-
 ## Extending
 
-ShellCheck reads one file, so a repository that wants the house style with
-changes copies this one to its own `.shellcheckrc` and edits it, or adds
-`# shellcheck disable=SC2034` directives in the scripts concerned. The
-`shellcheck` step then reads that `.shellcheckrc` in place of this file, as
-editors and the shared CI do, so one holding only the changes drops the house
-checks.
+ShellCheck reads one file, which cannot extend another. Put a repository's own
+directives in `.config/overlay/shellcheckrc`, which compose-config adds after
+these, with the comments that explain them, then run `mise run format`:
 
-hk-config's `jactionlint` step gives ShellCheck the same file for workflows'
-`run:` scripts, which jactionlint would otherwise check with no rc file.
+```sh
+# Sourced files such as ~/.profile are not in the repository to follow.
+disable=SC1091
+```
+
+Never edit `.shellcheckrc` itself. A suppression that concerns one script
+belongs in the script, as a `# shellcheck disable=SC2034` directive.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

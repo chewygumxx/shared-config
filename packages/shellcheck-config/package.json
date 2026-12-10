@@ -24,5 +24,13 @@
     "publishConfig": {
         "access": "public",
         "provenance": true
-    }
+    },
+    "compose": [
+        {
+            "target": ".shellcheckrc",
+            "source": "config.shellcheckrc",
+            "overlay": "shellcheckrc",
+            "format": "lines"
+        }
+    ]
 }

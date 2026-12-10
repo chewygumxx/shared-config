@@ -68,12 +68,12 @@ too; without it `mise run format` leaves the step out.
 When overriding a command that inherits the `bun run` prefix, start it
 with the CLI's name, or set `prefix = null` and write the whole command.
 
-To change what ShellCheck, actionlint, editorconfig-checker or yamllint
+To change what ShellCheck, jactionlint, editorconfig-checker or yamllint
 enforce, keep the tool's own file rather than amending the step:
-`.shellcheckrc`, `.github/actionlint.yaml`, `.editorconfig-checker.json`
-or `.yamllint.yaml`. It replaces the shared file outright, so start from a
-copy of the shared one, or extend it where the tool can (yamllint's
-`extends`).
+`.shellcheckrc`, `.github/jactionlint.yaml`, `.editorconfig-checker.json`
+or `.yamllint.yaml`. Where the tool can, the file extends the shared one
+(jactionlint's and yamllint's `extends`); otherwise it replaces it
+outright, so start from a copy of the shared one.
 
 ## Amend the module, not `super`
 

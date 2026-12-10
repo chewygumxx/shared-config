@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/build-config",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "Development environment tooling for chewygumxx repositories: tasks, commits, worktrees, vendored sources and releases",
     "keywords": [
         "collection",
@@ -17,9 +17,9 @@
         "@chewygumxx/commitlint-config": "1.4.0",
         "@chewygumxx/compose-config": "0.1.0",
         "@chewygumxx/cz-commitlint": "1.0.2",
-        "@chewygumxx/mise-tasks-config": "0.5.0",
+        "@chewygumxx/mise-tasks-config": "0.6.0",
         "@chewygumxx/vendir-config": "0.1.0",
-        "@chewygumxx/worktrunk-config": "0.2.0",
+        "@chewygumxx/worktrunk-config": "0.3.0",
         "commitizen": "4.3.2",
         "cz-git": "1.14.1"
     },

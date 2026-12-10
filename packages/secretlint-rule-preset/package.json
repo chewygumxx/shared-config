@@ -21,16 +21,15 @@
         "index.js"
     ],
     "dependencies": {
-        "@secretlint/secretlint-rule-no-dotenv": "^13.0.7",
-        "@secretlint/secretlint-rule-no-homedir": "^13.0.7",
-        "@secretlint/secretlint-rule-preset-recommend": "^13.0.7"
+        "@secretlint/core": "^14.1.0",
+        "@secretlint/secretlint-rule-no-dotenv": "^14.1.0",
+        "@secretlint/secretlint-rule-no-homedir": "^14.1.0"
     },
     "devDependencies": {
-        "@secretlint/core": "^13.0.7",
-        "@secretlint/types": "^13.0.7"
+        "@secretlint/types": "^14.1.0"
     },
     "peerDependencies": {
-        "secretlint": "^13.0.7 || ^14.1.0"
+        "secretlint": "^14.1.0"
     },
     "engines": {
         "node": ">=24"

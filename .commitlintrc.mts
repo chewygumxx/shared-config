@@ -145,6 +145,11 @@ const config = defineConfig({
             description: "@chewygumxx/jactionlint-config",
         },
         {
+            name: "skill",
+            fullName: "skill",
+            description: "agentic-library's skills, before their move here",
+        },
+        {
             name: "compose",
             fullName: "compose",
             description: "@chewygumxx/compose-config",

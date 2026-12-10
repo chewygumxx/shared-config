@@ -19,7 +19,7 @@
 
 [test]
 extends = "cgxx:test"
-run     = "bun test ./scripts/*.test.mjs ./packages/*/test.js ./packages/create-repo/test/"
+run     = "bun test ./scripts/ ./packages/*/test.js ./packages/*/test/"
 
 # The skills this workspace's packages ship, linked on every install.
 ["setup:skills"]

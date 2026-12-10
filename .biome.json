@@ -1,4 +1,7 @@
 {
     "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-    "extends": ["@chewygumxx/biome-config/configs/recommended"]
+    "extends": ["@chewygumxx/biome-config/configs/recommended"],
+    "files": {
+        "includes": ["!!packages/*/skills/*/scripts/vendor"]
+    }
 }

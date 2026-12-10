@@ -31,6 +31,7 @@
         "npm:@chewygumxx/commitlint-config",
         "npm:@chewygumxx/compose-config",
         "npm:@chewygumxx/mise-tasks-config",
-        "npm:@chewygumxx/vendir-config"
+        "npm:@chewygumxx/vendir-config",
+        "npm:@chewygumxx/worktrunk-config"
     ]
 }

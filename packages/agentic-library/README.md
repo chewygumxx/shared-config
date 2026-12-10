@@ -21,11 +21,14 @@ tags:
 
 # @chewygumxx/agentic-library
 
-Agent assets beyond those the configuration packages ship for chewygumxx
-repositories. It is reserved and empty for now, and published so that
-repositories can depend on it already: a later release brings the agent assets
-of chewygumxx/agentic-library, and each repository receives it with the
-collection's next version.
+Agent assets for chewygumxx repositories beyond those the configuration
+packages ship with the tools they are about: for now, the
+`authoring-agent-skills` skill, under `skills/`, which writes, checks,
+evaluates, reviews and releases agent skills, with its checker script and a
+miner of past sessions' corrections.
+
+A skill about a package's tool ships in that package's own `skills/`; this
+collection keeps those that span the agents themselves.
 
 ```sh
 bun add --dev --exact @chewygumxx/agentic-library

@@ -1,0 +1,24 @@
+# vim:set expandtab shiftwidth=4 filetype=yaml foldlevel=3:
+# SPDX-License-Identifier: GPL-3.0-only
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/packages/jactionlint-config/config.yaml
+#
+#
+
+# https://jactionlint.jdx.dev/config
+#
+# The house configuration: the `correctness` profile, which holds
+# actionlint's checks and jactionlint's own bug detectors. The default
+# profile's security and policy rules, such as pinning actions to a commit
+# SHA, are turned on here one at a time, once the repositories pass them.
+#
+# Name this file with `--config-file`, or extend it from a repository's own
+# .github/jactionlint.yaml, where a relative path starts from .github/:
+#
+#   extends:
+#       - ../node_modules/@chewygumxx/jactionlint-config/config.yaml
+
+profile: correctness

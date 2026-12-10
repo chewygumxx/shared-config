@@ -46,6 +46,7 @@ available and apply the repository's tool options and cache inputs.
 | `shfmt`             | Shell formatting                           | yes   |
 | `tombi`             | TOML, formatting included                  | yes   |
 | `yamllint`          | YAML                                       |       |
+| `compose`           | Files compose-config writes are current    | yes   |
 | `headers`           | Each file's repository and path header     | yes   |
 | `knip`              | Unused files and dependencies              |       |
 | `packages`          | publint, and attw for typed packages       |       |
@@ -53,10 +54,11 @@ available and apply the repository's tool options and cache inputs.
 | `tsc`               | Types                                      |       |
 | `vendir`            | `.config/vendir.yml` is current            | yes   |
 
-The last six check the whole project on every run. The rest take the
+The last seven check the whole project on every run. The rest take the
 selected files. `lint` maps every step and `format` every step that fixes.
-`packages` skips a private package, and `vendir` passes without
-`.config/vendir.yml`.
+`packages` skips a private package, `vendir` passes without
+`.config/vendir.yml`, and `compose` without
+[`@chewygumxx/compose-config`](../compose-config).
 
 `hooks` holds the hooks a repository's `hk.pkl` takes whole: `check` and
 `fix`, which `mise run lint` and `mise run format` run; `pre-commit`, which
@@ -90,11 +92,12 @@ hooks = cgxx.hooks
 
 Steps read their configuration from the other `@chewygumxx` packages in
 `node_modules`, and from `.config/prettierrc.json` and
-`.config/remarkrc.json`. As in the shared CI, a repository's own
-`.shellcheckrc`, `.editorconfig-checker.json` or `.yamllint.yaml` replaces
-the shared file for its tool, and its own `.github/jactionlint.yaml` extends
-the shared one. jactionlint gives ShellCheck the repository's `.shellcheckrc`
-for `run:` scripts, else the shared file.
+`.config/remarkrc.json`. A repository's own `.github/jactionlint.yaml` or
+`.yamllint.yaml` extends the shared file. ShellCheck and editorconfig-checker
+read `.shellcheckrc` and `.editorconfig-checker.json`, which
+[`@chewygumxx/compose-config`](../compose-config) writes from the shared files
+and the repository's overlays; without them, the steps name the shared files.
+jactionlint gives ShellCheck the same rc file for `run:` scripts.
 
 `hk.pkl` can load the shared steps only once the packages are installed, so
 hk's hooks are installed after `bun ci`: the `setup` task of the

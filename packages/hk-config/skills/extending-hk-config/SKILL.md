@@ -38,9 +38,9 @@ hooks = cgxx.hooks
 `mise run lint` runs the `check` hook and `mise run format` the `fix`
 hook, through `cgxx-hk`, which picks the files. The pre-commit hook lints
 the staged files and skips the steps that check the whole project
-(`headers`, `knip`, `packages`, `sort_package_json`, `tsc`, `vendir`):
-CI runs those, with the tests, as `mise run check --all`. The commit-msg
-hook runs commitlint.
+(`compose`, `headers`, `knip`, `packages`, `sort_package_json`, `tsc`,
+`vendir`): CI runs those, with the tests, as `mise run check --all`. The
+commit-msg hook runs commitlint.
 
 ## Change a step or add one
 
@@ -68,12 +68,14 @@ too; without it `mise run format` leaves the step out.
 When overriding a command that inherits the `bun run` prefix, start it
 with the CLI's name, or set `prefix = null` and write the whole command.
 
-To change what ShellCheck, jactionlint, editorconfig-checker or yamllint
-enforce, keep the tool's own file rather than amending the step:
-`.shellcheckrc`, `.github/jactionlint.yaml`, `.editorconfig-checker.json`
-or `.yamllint.yaml`. Where the tool can, the file extends the shared one
-(jactionlint's and yamllint's `extends`); otherwise it replaces it
-outright, so start from a copy of the shared one.
+To change what a linter enforces, change its configuration rather than
+amending the step. jactionlint and yamllint take the repository's own
+`.github/jactionlint.yaml` or `.yamllint.yaml`, which `extends` the
+shared file. ShellCheck, editorconfig-checker and worktrunk cannot extend
+one: compose-config writes `.shellcheckrc`, `.editorconfig-checker.json`
+and `.config/wt.toml` from the shared file and an overlay in
+`.config/overlay/`. Edit the overlay, never the written file, and run
+`mise run format`; the `overlaying-shared-configs` skill has the details.
 
 ## Amend the module, not `super`
 

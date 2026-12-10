@@ -60,4 +60,7 @@ Never edit `.config/wt.toml` itself. Commit messages need no
 `[commit.generation]` here: the user's generation command reads the
 repository's commitlint rules when it runs.
 
+The `managing-worktrunk-worktrees` skill, under `skills/`, explains `wt` and
+`.config/wt.toml`'s hooks, approvals and aliases to an agent.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

@@ -17,6 +17,7 @@
         "./wt.toml": "./wt.toml"
     },
     "files": [
+        "skills",
         "tools.toml",
         "wt.toml"
     ],

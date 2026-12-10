@@ -28,7 +28,7 @@ member pinned exactly: what lints, formats, tests and type-checks.
 
 - [`@chewygumxx/hk-config`](../hk-config), the steps and hooks, with the
   configurations they read: Biome, prettier, remark, markdownlint,
-  yamllint, CSpell, ShellCheck, editorconfig-checker, actionlint, tombi,
+  yamllint, CSpell, ShellCheck, editorconfig-checker, jactionlint, tombi,
   TypeScript and commitlint
 - the CLIs the steps run, at the versions hk-config's peer ranges allow:
   Biome, prettier, remark, markdownlint-cli2, CSpell, knip, TypeScript,

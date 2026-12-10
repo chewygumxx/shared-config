@@ -32,7 +32,7 @@ holds and how to use it; most also ship an agent skill.
 | Package                                                                                                            | In              | Provides                                                                       |
 | ------------------------------------------------------------------------------------------------------------------ | --------------- | ------------------------------------------------------------------------------ |
 | [`@chewygumxx/validate-config`](https://www.npmjs.com/package/@chewygumxx/validate-config)                         | collection      | lint, format, test and type checks: hk-config, the configurations and the CLIs |
-| [`@chewygumxx/build-config`](https://www.npmjs.com/package/@chewygumxx/build-config)                               | collection      | the mise tasks, vendir, worktrunk and the commit tooling                       |
+| [`@chewygumxx/build-config`](https://www.npmjs.com/package/@chewygumxx/build-config)                               | collection      | the mise tasks, vendir, worktrunk, compose and the commit tooling              |
 | [`@chewygumxx/common-config`](https://www.npmjs.com/package/@chewygumxx/common-config)                             | collection      | secretlint, file headers and the skills CLI                                    |
 | [`@chewygumxx/doc-config`](https://www.npmjs.com/package/@chewygumxx/doc-config)                                   | collection      | documentation tooling, reserved                                                |
 | [`@chewygumxx/agentic-library`](https://www.npmjs.com/package/@chewygumxx/agentic-library)                         | collection      | agent assets, reserved                                                         |
@@ -53,9 +53,9 @@ holds and how to use it; most also ship an agent skill.
 | [`@chewygumxx/mise-tasks-config`](https://www.npmjs.com/package/@chewygumxx/mise-tasks-config)                     | build           | the standard mise tasks and their `cgxx:` templates                            |
 | [`@chewygumxx/vendir-config`](https://www.npmjs.com/package/@chewygumxx/vendir-config)                             | build           | vendir tasks that vendor dependency source for agents                          |
 | [`@chewygumxx/worktrunk-config`](https://www.npmjs.com/package/@chewygumxx/worktrunk-config)                       | build           | worktrunk hooks that provision each new worktree                               |
+| [`@chewygumxx/compose-config`](https://www.npmjs.com/package/@chewygumxx/compose-config)                           | build           | configs a tool cannot extend, from shared files and overlays                   |
 | [`@chewygumxx/cz-commitlint`](https://www.npmjs.com/package/@chewygumxx/cz-commitlint)                             | build           | commitizen adapter labelling choices by title                                  |
 | [`@chewygumxx/secretlint-rule-preset`](https://www.npmjs.com/package/@chewygumxx/secretlint-rule-preset)           | common          | secretlint rules for credentials, `.env`, home paths                           |
-| [`@chewygumxx/compose-config`](https://www.npmjs.com/package/@chewygumxx/compose-config)                           |                 | Config files composed from shared files and overlays                           |
 | [`@chewygumxx/actionlint-config`](https://www.npmjs.com/package/@chewygumxx/actionlint-config)                     | mothballed      | actionlint, superseded by jactionlint-config                                   |
 
 `bun create @chewygumxx/repo` is the

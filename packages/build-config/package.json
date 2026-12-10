@@ -15,6 +15,7 @@
     "license": "GPL-3.0-only",
     "dependencies": {
         "@chewygumxx/commitlint-config": "1.3.0",
+        "@chewygumxx/compose-config": "0.0.0",
         "@chewygumxx/cz-commitlint": "1.0.2",
         "@chewygumxx/mise-tasks-config": "0.4.0",
         "@chewygumxx/vendir-config": "0.1.0",
@@ -28,6 +29,7 @@
     },
     "skills": [
         "npm:@chewygumxx/commitlint-config",
+        "npm:@chewygumxx/compose-config",
         "npm:@chewygumxx/mise-tasks-config",
         "npm:@chewygumxx/vendir-config"
     ]

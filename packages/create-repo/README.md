@@ -67,7 +67,8 @@ shared configuration packages:
 - **The collections** in `devDependencies`, each pinned exactly:
   `@chewygumxx/validate-config`, `build-config` and `common-config` bring
   every configuration, the hk steps, the mise tasks and the CLIs they
-  run; `doc-config` and `agentic-library` are reserved for what follows.
+  run; `agentic-library` brings the skill for writing agent skills, and
+  `doc-config` is reserved for what follows.
 - **mise** is the switchboard. `.config/mise/config.toml` pins Bun and
   holds the `postinstall` hook, which runs `bun ci` and then
   `mise run setup` outside CI. `conf.d/` links the files the packages ship:

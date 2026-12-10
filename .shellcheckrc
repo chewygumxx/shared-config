@@ -1,0 +1,34 @@
+# vim:set expandtab shiftwidth=4 filetype=conf:
+# SPDX-License-Identifier: GPL-3.0-only
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/.shellcheckrc
+#
+#
+
+#
+# Written by cgxx-compose from @chewygumxx/shellcheck-config's
+# config.shellcheckrc. Add to it in .config/overlay/shellcheckrc, then run
+# `mise run format`.
+#
+
+#
+# https://github.com/koalaman/shellcheck/wiki/Directive
+#
+# The house style: every check shellcheck runs by default, plus the optional
+# checks that catch mistakes rather than enforce a style. Brace and `set -e`
+# suppression checks are left off: both flag idiomatic hook scripts.
+#
+
+enable=add-default-case
+enable=avoid-nullary-conditions
+enable=check-extra-masked-returns
+enable=check-unassigned-uppercase
+enable=deprecate-which
+enable=quote-safe-variables
+enable=require-double-brackets
+
+external-sources=true
+source-path=SCRIPTDIR

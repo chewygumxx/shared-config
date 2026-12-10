@@ -27,7 +27,8 @@ npm such that updates cascade predictably.
 A repository depends on the collections, which pin every other package and
 the CLIs they configure, so a release cascades through one bump of each. Each
 package's README, linked from its directory under `packages/`, says what it
-holds and how to use it; most also ship an agent skill.
+holds and how to use it. A package ships the agent skills about its own tool
+under `skills/`, which installing it links for a repository's agents.
 
 | Package                                                                                                            | In              | Provides                                                                       |
 | ------------------------------------------------------------------------------------------------------------------ | --------------- | ------------------------------------------------------------------------------ |
@@ -79,6 +80,10 @@ mise run lint
 changed files and `mise run format` applies fixes without staging them.
 `mise run package:new` creates a package, `package:add` and `package:remove`
 compose a collection, and `words:add` adds to the house word list.
+
+`.shellcheckrc`, `.editorconfig-checker.json` and `.config/wt.toml` are
+generated from the shared files; add to them in `.config/overlay/` and run
+`mise run format`, never by hand.
 
 Pre-commit lints staged changes. CI runs the whole-project steps, the tests,
 package checks and checks on the composed templates. Run

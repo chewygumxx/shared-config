@@ -1,6 +1,6 @@
 ---
 ctime: 2026-10-05
-mtime: 2026-10-05
+mtime: 2026-12-10
 spdx: GPL-3.0-only
 title: "@chewygumxx/actionlint-config"
 description: >-
@@ -23,17 +23,17 @@ tags:
 
 > [!NOTE]
 > Mothballed: superseded by
-> [`@chewygumxx/jactionlint-config`](../jactionlint-config), as actionlint is by
-> jactionlint. This package still works, but gets no further changes.
+> [`@chewygumxx/jactionlint-config`](./../jactionlint-config/README.md),
+> This package still works, but gets no further changes.
 
-actionlint's defaults, without the two false reports its bundled metadata
+`actionlint`'s defaults, without the two false reports its bundled metadata
 makes for `actions/create-github-app-token@v3`: a missing `app-id`, and an
 undefined `client-id`, which v3 added in place of `app-id`. Every other
 message, for that action too, is still reported.
 
 ## Usage
 
-actionlint is pinned with mise, as CI pins it; it runs shellcheck on each
+`actionlint` is pinned with mise, as CI pins it; it runs shellcheck on each
 `run:` script when shellcheck is installed too:
 
 ```sh

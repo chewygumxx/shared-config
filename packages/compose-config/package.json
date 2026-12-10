@@ -3,7 +3,9 @@
     "version": "0.0.0",
     "description": "Generates the configuration files a tool cannot extend, from shared files and a repository's overlays",
     "keywords": [
-        "compose"
+        "compose",
+        "overlay",
+        "config"
     ],
     "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/compose-config#readme",
     "repository": {
@@ -12,6 +14,18 @@
         "directory": "packages/compose-config"
     },
     "license": "GPL-3.0-only",
+    "type": "module",
+    "bin": {
+        "cgxx-compose": "bin/cgxx-compose.js"
+    },
+    "files": [
+        "bin",
+        "compose.js",
+        "skills"
+    ],
+    "dependencies": {
+        "smol-toml": "^1.9.1"
+    },
     "publishConfig": {
         "access": "public",
         "provenance": true

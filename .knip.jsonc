@@ -50,6 +50,9 @@
         },
         "packages/vendir-config": {
             "entry": ["test.js", "bin/*.js"]
+        },
+        "packages/compose-config": {
+            "entry": ["test.js", "bin/*.js"]
         }
     },
     "ignoreDependencies": [

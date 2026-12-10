@@ -73,6 +73,12 @@
     "packages/compose-config": {
       "name": "@chewygumxx/compose-config",
       "version": "0.0.0",
+      "bin": {
+        "cgxx-compose": "bin/cgxx-compose.js",
+      },
+      "dependencies": {
+        "smol-toml": "^1.9.1",
+      },
     },
     "packages/create-repo": {
       "name": "@chewygumxx/create-repo",

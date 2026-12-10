@@ -56,6 +56,7 @@ holds and how to use it; most also ship an agent skill.
 | [`@chewygumxx/cz-commitlint`](https://www.npmjs.com/package/@chewygumxx/cz-commitlint)                             | build           | commitizen adapter labelling choices by title                                  |
 | [`@chewygumxx/secretlint-rule-preset`](https://www.npmjs.com/package/@chewygumxx/secretlint-rule-preset)           | common          | secretlint rules for credentials, `.env`, home paths                           |
 | [`@chewygumxx/jactionlint-config`](https://www.npmjs.com/package/@chewygumxx/jactionlint-config)                   |                 | jactionlint's correctness checks for workflows                                 |
+| [`@chewygumxx/compose-config`](https://www.npmjs.com/package/@chewygumxx/compose-config)                           |                 | Config files composed from shared files and overlays                           |
 
 `bun create @chewygumxx/repo` is the
 [repository scaffolder](packages/create-repo). Its templates depend on the

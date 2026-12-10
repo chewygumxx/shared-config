@@ -22,7 +22,8 @@
 // Layers hold only regular files: npm drops a symlink from a package. So
 // copyTemplate() itself links the configuration packages' mise files into
 // the copy's .config/mise/conf.d/, where mise ignores a link until Bun
-// installs its target, and worktrunk's hooks as its .config/wt.toml.
+// installs its target. The first format writes .config/wt.toml and the other
+// files compose-config composes.
 
 import {
     cpSync,
@@ -57,7 +58,7 @@ const confD = (file) => `../../../node_modules/@chewygumxx/${file}`;
 /**
  * Links into the configuration packages, relative to the generated
  * repository: each package's mise file in conf.d/, by the order mise loads
- * them, and worktrunk's project hooks.
+ * them.
  */
 export const LINKS = [
     {
@@ -79,10 +80,6 @@ export const LINKS = [
     {
         path: ".config/mise/conf.d/70-cgxx-worktrunk.toml",
         target: confD("worktrunk-config/tools.toml"),
-    },
-    {
-        path: ".config/wt.toml",
-        target: "../node_modules/@chewygumxx/worktrunk-config/wt.toml",
     },
 ];
 

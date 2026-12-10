@@ -83,7 +83,10 @@ shared configuration packages:
   the skills the packages ship are linked on every install and recorded
   in `skills-lock.json`, which the first install writes; `vendor/` holds
   the source of the pinned tools, which setup syncs; and `.config/wt.toml`
-  links worktrunk's hooks, which provision each new worktree.
+  holds worktrunk's hooks, which provision each new worktree.
+- **Composed configuration**: `.shellcheckrc`, `.editorconfig-checker.json`
+  and `.config/wt.toml` are written from the shared files and any overlays
+  in `.config/overlay/`, which is where a repository's own additions go.
 
 `--template` chooses one, `standard` by default, and `--with` turns on its
 optional features; `--help` lists both. A package version always creates

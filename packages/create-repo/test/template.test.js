@@ -74,10 +74,10 @@ test("copies every file, restoring .gitignore", () =>
 // npm drops a symlink from a package, so no layer can hold the links to the
 // configuration packages' files; the copy makes them, outside the files
 // init reads.
-test("the copy links the packages' mise and worktrunk files, and lists only files", () =>
+test("the copy links the packages' mise files, and lists only files", () =>
     inTemp((root) => {
         const files = copyTemplate(join(root, "x"), LAYERS);
-        assert.equal(LINKS.length, 6);
+        assert.equal(LINKS.length, 5);
         for (const { path, target } of LINKS) {
             assert.equal(readlinkSync(join(root, "x", path)), target);
             assert.ok(!files.includes(path));

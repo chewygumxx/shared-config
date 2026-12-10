@@ -21,6 +21,11 @@ tags:
 
 # @chewygumxx/actionlint-config
 
+> [!NOTE]
+> Mothballed: superseded by
+> [`@chewygumxx/jactionlint-config`](../jactionlint-config), as actionlint is by
+> jactionlint. This package still works, but gets no further changes.
+
 actionlint's defaults, without the two false reports its bundled metadata
 makes for `actions/create-github-app-token@v3`: a missing `app-id`, and an
 undefined `client-id`, which v3 added in place of `app-id`. Every other

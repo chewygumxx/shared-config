@@ -4,8 +4,8 @@
 
 #
 #
-# ~chewygumxx/agentic-library.git
-# ::: :/skills/writing-usage-specs/scripts/greet.sh
+# ~chewygumxx/shared-config.git
+# ::: :/packages/mise-tasks-config/skills/writing-usage-specs/scripts/greet.sh
 #
 #
 

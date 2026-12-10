@@ -4,8 +4,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/skills/authoring-agent-skills/scripts/blind-grades.mjs
+// ~chewygumxx/shared-config.git
+// ::: :/packages/agentic-library/skills/authoring-agent-skills/scripts/blind-grades.mjs
 //
 //
 

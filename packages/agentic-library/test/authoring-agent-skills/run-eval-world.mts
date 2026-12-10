@@ -3,8 +3,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/tests/authoring-agent-skills/run-eval-world.mts
+// ~chewygumxx/shared-config.git
+// ::: :/packages/agentic-library/test/authoring-agent-skills/run-eval-world.mts
 //
 //
 

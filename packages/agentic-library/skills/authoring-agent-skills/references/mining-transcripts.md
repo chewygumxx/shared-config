@@ -1,7 +1,7 @@
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/authoring-agent-skills/references/mining-transcripts.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/agentic-library/skills/authoring-agent-skills/references/mining-transcripts.md
    -
    -->
 

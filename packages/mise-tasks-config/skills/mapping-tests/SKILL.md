@@ -13,8 +13,8 @@ license: GPL-3.0-only
 
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/mapping-tests/SKILL.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/mise-tasks-config/skills/mapping-tests/SKILL.md
    -
    -->
 

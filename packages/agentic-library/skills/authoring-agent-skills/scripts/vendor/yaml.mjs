@@ -2,8 +2,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/skills/authoring-agent-skills/scripts/vendor/yaml.mjs
+// ~chewygumxx/shared-config.git
+// ::: :/packages/agentic-library/skills/authoring-agent-skills/scripts/vendor/yaml.mjs
 //
 //
 

@@ -3,8 +3,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/skills/configuring-mise-tasks/assets/hk.pkl
+// ~chewygumxx/shared-config.git
+// ::: :/packages/mise-tasks-config/skills/configuring-mise-tasks/assets/hk.pkl
 //
 //
 

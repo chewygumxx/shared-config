@@ -4,8 +4,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/skills/authoring-agent-skills/scripts/extract-user-turns.mjs
+// ~chewygumxx/shared-config.git
+// ::: :/packages/agentic-library/skills/authoring-agent-skills/scripts/extract-user-turns.mjs
 //
 //
 

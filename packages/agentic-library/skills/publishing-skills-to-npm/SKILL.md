@@ -17,8 +17,8 @@ license: GPL-3.0-only
 
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/publishing-skills-to-npm/SKILL.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/agentic-library/skills/publishing-skills-to-npm/SKILL.md
    -
    -->
 

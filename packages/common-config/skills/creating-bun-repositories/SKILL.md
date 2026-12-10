@@ -18,8 +18,8 @@ license: GPL-3.0-only
 
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/creating-bun-repositories/SKILL.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/common-config/skills/creating-bun-repositories/SKILL.md
    -
    -->
 

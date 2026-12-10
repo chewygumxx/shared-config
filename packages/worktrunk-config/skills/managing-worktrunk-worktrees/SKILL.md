@@ -15,8 +15,8 @@ license: GPL-3.0-only
 
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/managing-worktrunk-worktrees/SKILL.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/worktrunk-config/skills/managing-worktrunk-worktrees/SKILL.md
    -
    -->
 

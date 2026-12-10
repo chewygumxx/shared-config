@@ -4,8 +4,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/skills/authoring-agent-skills/scripts/run-eval.mjs
+// ~chewygumxx/shared-config.git
+// ::: :/packages/agentic-library/skills/authoring-agent-skills/scripts/run-eval.mjs
 //
 //
 

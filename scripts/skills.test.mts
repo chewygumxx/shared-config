@@ -3,22 +3,30 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/tests/skills.test.mts
+// ~chewygumxx/shared-config.git
+// ::: :/scripts/skills.test.mts
 //
 //
 
-// What keeps a skill here installable anywhere: `skills add` copies its
-// directory alone, so nothing in it may lean on this repository, or on the
-// project a skill was imported from.
+// What keeps every package's skills installable anywhere: `skills add`
+// copies a skill's directory alone, and `skills experimental_sync` links it
+// into other repositories, so nothing in it may lean on this repository, or
+// on the project a skill was imported from.
 
 import { describe, expect, it } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 
-const root = join(import.meta.dir, "..", "skills");
-const skills = readdirSync(root);
+const root = join(import.meta.dir, "..", "packages");
+// Each skill as packages/<package>/skills/<skill>, relative to packages/.
+const skills = readdirSync(root).flatMap((pkg) => {
+    const dir = join(root, pkg, "skills");
+    return existsSync(dir)
+        ? readdirSync(dir).map((skill) => join(pkg, "skills", skill))
+        : [];
+});
 // The project these skills were imported from, and its users' accounts.
+// cspell:ignore vtracey
 const imported = /dorothy|cgumxx|vtracey/i;
 // Sample data records what was said, and may name the project; it leans
 // on nothing, so only a private account is kept out of it.
@@ -45,7 +53,7 @@ const linkTargets = (file: string) =>
 
 describe.each(skills)("%s", (skill) => {
     it("is named for its directory", () => {
-        expect(frontmatter(skill).name).toBe(skill);
+        expect(frontmatter(skill).name).toBe(basename(skill));
     });
 
     // Anthropic's authoring guidance: what the skill does, in the third

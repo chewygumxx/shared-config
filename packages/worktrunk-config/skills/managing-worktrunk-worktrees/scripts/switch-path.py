@@ -4,8 +4,8 @@
 
 #
 #
-# ~chewygumxx/agentic-library.git
-# ::: :/skills/managing-worktrunk-worktrees/scripts/switch-path.py
+# ~chewygumxx/shared-config.git
+# ::: :/packages/worktrunk-config/skills/managing-worktrunk-worktrees/scripts/switch-path.py
 #
 #
 

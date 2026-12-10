@@ -3,8 +3,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/tests/publishing-skills-to-npm/write.test.mts
+// ~chewygumxx/shared-config.git
+// ::: :/packages/agentic-library/test/publishing-skills-to-npm/write.test.mts
 //
 //
 

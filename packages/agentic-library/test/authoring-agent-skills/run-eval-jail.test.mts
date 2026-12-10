@@ -3,8 +3,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/tests/authoring-agent-skills/run-eval-jail.test.mts
+// ~chewygumxx/shared-config.git
+// ::: :/packages/agentic-library/test/authoring-agent-skills/run-eval-jail.test.mts
 //
 //
 

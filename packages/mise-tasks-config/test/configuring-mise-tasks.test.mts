@@ -3,8 +3,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/tests/configuring-mise-tasks.test.mts
+// ~chewygumxx/shared-config.git
+// ::: :/packages/mise-tasks-config/test/configuring-mise-tasks.test.mts
 //
 //
 
@@ -67,7 +67,7 @@ describe("configuring-mise-tasks", () => {
 
     it("its template files each name their own path", () => {
         for (const file of readdirSync(templates)) {
-            const path = `skills/configuring-mise-tasks/assets/tasks/${file}`;
+            const path = `packages/mise-tasks-config/skills/configuring-mise-tasks/assets/tasks/${file}`;
             const text = readFileSync(join(templates, file), "utf8");
             expect(text).toContain(`# ::: :/${path}\n`);
             expect(text).toContain(`.config/mise/tasks/${file}`);
@@ -100,6 +100,7 @@ describe("configuring-mise-tasks", () => {
             task_config?: { includes?: string[] };
         };
         expect(config.hooks?.postinstall).toBe(
+            // biome-ignore lint/suspicious/noTemplateCurlyInString: shell, not a template
             'test -n "${CI-}" || { bun ci && hk install --mise; }',
         );
         expect(config.task_config?.includes).toEqual([

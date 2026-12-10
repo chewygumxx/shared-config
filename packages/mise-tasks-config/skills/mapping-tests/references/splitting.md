@@ -1,7 +1,7 @@
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/mapping-tests/references/splitting.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/mise-tasks-config/skills/mapping-tests/references/splitting.md
    -
    -->
 

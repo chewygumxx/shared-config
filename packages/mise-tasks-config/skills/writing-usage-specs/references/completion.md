@@ -1,7 +1,7 @@
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/writing-usage-specs/references/completion.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/mise-tasks-config/skills/writing-usage-specs/references/completion.md
    -
    -->
 

@@ -1,7 +1,7 @@
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/creating-bun-repositories/references/troubleshooting.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/common-config/skills/creating-bun-repositories/references/troubleshooting.md
    -
    -->
 

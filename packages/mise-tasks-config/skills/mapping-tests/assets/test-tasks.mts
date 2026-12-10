@@ -3,8 +3,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/skills/mapping-tests/assets/test-tasks.mts
+// ~chewygumxx/shared-config.git
+// ::: :/packages/mise-tasks-config/skills/mapping-tests/assets/test-tasks.mts
 //
 //
 

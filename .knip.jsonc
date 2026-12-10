@@ -13,6 +13,7 @@
         ".": {
             "entry": [
                 "scripts/*.test.mjs",
+                "scripts/*.test.mts",
                 "scripts/check-workspace-versions.mjs"
             ]
         },
@@ -40,7 +41,13 @@
             "entry": ["test.js"]
         },
         "packages/mise-tasks-config": {
-            "entry": ["test.js"]
+            "entry": ["test.js", "test/*.test.mts"],
+            "ignore": ["skills/*/assets/**"]
+        },
+        "packages/agentic-library": {
+            "entry": ["skills/*/scripts/*.mjs", "test/**/*.test.mts"],
+            "ignore": ["skills/*/scripts/vendor/**"],
+            "ignoreBinaries": ["bwrap"]
         },
         "packages/remark-preset": {
             "entry": ["test.js"]

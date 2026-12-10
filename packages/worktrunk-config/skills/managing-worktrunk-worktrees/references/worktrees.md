@@ -1,7 +1,7 @@
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/managing-worktrunk-worktrees/references/worktrees.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/worktrunk-config/skills/managing-worktrunk-worktrees/references/worktrees.md
    -
    -->
 

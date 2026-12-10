@@ -1,7 +1,7 @@
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/mapping-tests/references/adopting.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/mise-tasks-config/skills/mapping-tests/references/adopting.md
    -
    -->
 

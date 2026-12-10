@@ -20,8 +20,8 @@ license: GPL-3.0-only
 
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/authoring-agent-skills/SKILL.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/agentic-library/skills/authoring-agent-skills/SKILL.md
    -
    -->
 

@@ -1,7 +1,7 @@
 <!--
    -
-   - ~chewygumxx/agentic-library.git
-   - ::: :/skills/publishing-skills-to-npm/references/release-please.md
+   - ~chewygumxx/shared-config.git
+   - ::: :/packages/agentic-library/skills/publishing-skills-to-npm/references/release-please.md
    -
    -->
 

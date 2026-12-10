@@ -4,8 +4,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/skills/publishing-skills-to-npm/scripts/skill-packages.mjs
+// ~chewygumxx/shared-config.git
+// ::: :/packages/agentic-library/skills/publishing-skills-to-npm/scripts/skill-packages.mjs
 //
 //
 

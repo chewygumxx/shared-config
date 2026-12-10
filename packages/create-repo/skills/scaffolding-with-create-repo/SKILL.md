@@ -74,4 +74,7 @@ print a key or pass it on a command line.
   release, once its first version is on npm and npm trusts its
   `publish.yaml`: see its README.
 
+Keeping the new repository working afterwards, its pins, hooks and CI,
+is for the skills its own packages ship; consult them, if installed.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

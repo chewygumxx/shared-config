@@ -16,7 +16,7 @@ channel its users install from.
 | Users install it from | A release is | Read |
 | --- | --- | --- |
 | A git repository, by the `skills` CLI | A commit or tag on its default branch; consumers pin a ref | This page |
-| npm, one package per skill | A published version | This page, then `publishing-skills-to-npm` if installed |
+| npm, in the package of the tool it serves | A version of that package | This page, then [Shipping with a package](#shipping-with-a-package) |
 | claude.ai | An uploaded ZIP, enabled per person or provisioned for an organisation | [Clients](clients.md) |
 | The Claude API | A new version of the skill, uploaded whole | [Clients](clients.md) |
 | A Claude Code or Codex plugin | A plugin version in its marketplace | Each client's plugin documentation |
@@ -82,8 +82,28 @@ nothing. In such a repository, add the changeset with the change.
 - **Correct, never remove:** deprecate a broken version and release a
   fix, as consumers may already pin it.
 
-For skills released to npm with release-please, the
-`publishing-skills-to-npm` skill, where installed, derives each package
-from its frontmatter and prints each release's next commands.
+## Shipping with a package
+
+A skill about one package's tool, its configuration or its commands,
+belongs in that package, not in a package of its own: it then changes,
+versions and releases with what it describes, and its users already
+depend on it.
+
+- **Keep it in the package's `skills/<name>/`,** and add `skills` to the
+  package's published `files`.
+- **Consumers link it with `skills experimental_sync`,** which finds the
+  skills of every installed dependency and records them in
+  `skills-lock.json`; run it on every install, as a `prepare` script or a
+  setup task, so the lockfile pins the skill with the package.
+- **A package that only collects others** can list them in a `skills`
+  field of its `package.json`, as `npm:<package>`, so that installing the
+  collection links its members' skills too. Its own `skills/` suits a
+  skill that spans its members.
+- **Type and scope its commits as the package's own,** since a release of
+  the package is the skill's release.
+
+A skill that serves no package, such as one about the user's own
+machine or agents, belongs with whatever configures that instead, such
+as a dotfiles repository.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

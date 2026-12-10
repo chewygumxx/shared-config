@@ -4,7 +4,8 @@ mtime: 2026-11-29
 spdx: GPL-3.0-only
 title: "@chewygumxx/agentic-library"
 description: >-
-  Agent assets beyond those the configuration packages ship for chewygumxx repositories, reserved and empty for now.
+  Agent assets for chewygumxx repositories beyond those the configuration
+  packages ship with their tools: the skill for writing agent skills.
 tags:
   - npm
   - config

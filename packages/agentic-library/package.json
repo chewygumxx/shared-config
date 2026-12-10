@@ -1,7 +1,7 @@
 {
     "name": "@chewygumxx/agentic-library",
     "version": "0.2.0",
-    "description": "Agent assets for chewygumxx repositories, reserved for later",
+    "description": "Agent assets for chewygumxx repositories: the skill for writing agent skills",
     "keywords": [
         "collection",
         "agents"

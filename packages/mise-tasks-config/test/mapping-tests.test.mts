@@ -3,8 +3,8 @@
 
 //
 //
-// ~chewygumxx/agentic-library.git
-// ::: :/tests/mapping-tests.test.mts
+// ~chewygumxx/shared-config.git
+// ::: :/packages/mise-tasks-config/test/mapping-tests.test.mts
 //
 //
 
@@ -39,20 +39,7 @@ type Task = {
     outputs?: unknown;
 };
 
-// A file without its breadcrumb, the one line that names its own path.
-const body = (path: string) =>
-    readFileSync(path, "utf8")
-        .split("\n")
-        .filter((line) => !/^(\/\/|#) ::: :\//.test(line))
-        .join("\n");
-
 describe("mapping-tests", () => {
-    it("bundles the guard as this repository runs it", () => {
-        expect(body(join(assets, "test-tasks.mts"))).toBe(
-            body(join(root, "tests", "test-tasks.test.mts")),
-        );
-    });
-
     it("bundles no file that Bun would run as a test", () => {
         const marked = [...new Bun.Glob("**/*").scanSync(assets)].filter(
             (file) => /[._](test|spec)[._]/.test(file),

@@ -67,6 +67,10 @@
         "sync-header-metadata": "2.4.3",
       },
     },
+    "packages/compose-config": {
+      "name": "@chewygumxx/compose-config",
+      "version": "0.0.0",
+    },
     "packages/create-repo": {
       "name": "@chewygumxx/create-repo",
       "version": "4.3.0",
@@ -319,6 +323,8 @@
     "@chewygumxx/commitlint-config": ["@chewygumxx/commitlint-config@workspace:packages/commitlint-config"],
 
     "@chewygumxx/common-config": ["@chewygumxx/common-config@workspace:packages/common-config"],
+
+    "@chewygumxx/compose-config": ["@chewygumxx/compose-config@workspace:packages/compose-config"],
 
     "@chewygumxx/create-repo": ["@chewygumxx/create-repo@workspace:packages/create-repo"],
 

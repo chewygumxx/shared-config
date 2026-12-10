@@ -144,6 +144,11 @@ const config = defineConfig({
             fullName: "jactionlint",
             description: "@chewygumxx/jactionlint-config",
         },
+        {
+            name: "compose",
+            fullName: "compose",
+            description: "@chewygumxx/compose-config",
+        },
     ],
 });
 

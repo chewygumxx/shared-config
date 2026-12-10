@@ -1,0 +1,19 @@
+{
+    "name": "@chewygumxx/compose-config",
+    "version": "0.0.0",
+    "description": "Generates the configuration files a tool cannot extend, from shared files and a repository's overlays",
+    "keywords": [
+        "compose"
+    ],
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/compose-config#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/chewygumxx/shared-config.git",
+        "directory": "packages/compose-config"
+    },
+    "license": "GPL-3.0-only",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}

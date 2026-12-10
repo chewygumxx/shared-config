@@ -1,0 +1,20 @@
+{
+    "name": "@chewygumxx/jactionlint-config",
+    "version": "0.0.0",
+    "description": "Shared jactionlint configuration for chewygumxx repositories",
+    "keywords": [
+        "jactionlint",
+        "github-actions"
+    ],
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/jactionlint-config#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/chewygumxx/shared-config.git",
+        "directory": "packages/jactionlint-config"
+    },
+    "license": "GPL-3.0-only",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    }
+}

@@ -60,6 +60,11 @@
             "component": "hk-config",
             "initial-version": "0.1.0"
         },
+        "packages/jactionlint-config": {
+            "bump-minor-pre-major": true,
+            "component": "jactionlint-config",
+            "initial-version": "0.1.0"
+        },
         "packages/markdownlint-cli2-config": {
             "component": "markdownlint-cli2-config"
         },

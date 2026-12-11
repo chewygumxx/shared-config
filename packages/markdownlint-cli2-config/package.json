@@ -23,7 +23,7 @@
         "config.jsonc"
     ],
     "peerDependencies": {
-        "markdownlint-cli2": "^0.23.3"
+        "markdownlint-cli2": ">=0.23.3 <0.25.0"
     },
     "publishConfig": {
         "access": "public",

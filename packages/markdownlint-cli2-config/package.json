@@ -15,13 +15,21 @@
         "directory": "packages/markdownlint-cli2-config"
     },
     "license": "GPL-3.0-only",
+    "type": "module",
     "exports": {
         ".": "./config.jsonc",
-        "./config.jsonc": "./config.jsonc"
+        "./base.markdownlint-cli2.jsonc": "./base.markdownlint-cli2.jsonc",
+        "./config.jsonc": "./config.jsonc",
+        "./relative-link-prefix.js": "./relative-link-prefix.js"
     },
     "files": [
-        "config.jsonc"
+        "base.markdownlint-cli2.jsonc",
+        "config.jsonc",
+        "relative-link-prefix.js"
     ],
+    "devDependencies": {
+        "markdownlint": "^0.42.2"
+    },
     "peerDependencies": {
         "markdownlint-cli2": ">=0.23.3 <0.25.0"
     },

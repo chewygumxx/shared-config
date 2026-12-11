@@ -25,21 +25,32 @@ for await (const path of manifests.scan()) {
     }
 }
 
-// hk-config runs the root's linter CLIs as its optional peers: each version
-// bun.lock resolves for the root must fall within the peer range consumers
-// are told, so a bump here prompts the range to follow.
-const hkConfig = await Bun.file("packages/hk-config/package.json").json();
-for (const [name, range] of Object.entries(hkConfig.peerDependencies ?? {})) {
-    const resolved = lockfile.packages[name]?.[0];
-    const version = resolved?.slice(resolved.lastIndexOf("@") + 1);
-    if (!version) {
-        console.error(`bun.lock resolves no ${name}, an hk-config peer.`);
-        process.exitCode = 1;
-    } else if (!Bun.semver.satisfies(version, range)) {
-        console.error(
-            `bun.lock resolves ${name} ${version}, outside hk-config's peer range ${range}.`,
-        );
-        process.exitCode = 1;
+// Each package is tested against the versions bun.lock resolves here, so
+// every version it resolves for a package's peer must fall within the peer
+// range consumers are told: a bump here prompts the range to follow. A peer
+// that is itself a workspace package is resolved at its workspace version.
+const workspaceVersions = new Map(
+    Object.values(lockfile.workspaces).map(({ name, version }) => [
+        name,
+        version,
+    ]),
+);
+for await (const path of manifests.scan()) {
+    const { name: owner, peerDependencies } = await Bun.file(path).json();
+    for (const [name, range] of Object.entries(peerDependencies ?? {})) {
+        const resolved = lockfile.packages[name]?.[0];
+        const version =
+            workspaceVersions.get(name) ??
+            resolved?.slice(resolved.lastIndexOf("@") + 1);
+        if (!version) {
+            console.error(`bun.lock resolves no ${name}, a peer of ${owner}.`);
+            process.exitCode = 1;
+        } else if (!Bun.semver.satisfies(version, range)) {
+            console.error(
+                `bun.lock resolves ${name} ${version}, outside ${owner}'s peer range ${range}.`,
+            );
+            process.exitCode = 1;
+        }
     }
 }
 

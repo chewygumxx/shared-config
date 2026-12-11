@@ -43,7 +43,7 @@ bun add --dev @chewygumxx/jactionlint-config
 
 In a chewygumxx repository, the validation collection,
 `@chewygumxx/validate-config`, installs this package, and the `jactionlint`
-step of [`@chewygumxx/hk-config`](../hk-config) checks and fixes the files hk
+step of [`@chewygumxx/hk-config`](./../hk-config) checks and fixes the files hk
 selects by it. Elsewhere, name it:
 
 ```sh
@@ -52,7 +52,7 @@ jactionlint --config-file node_modules/@chewygumxx/jactionlint-config/config.yam
 
 jactionlint runs ShellCheck on each `run:` script with no rc file unless told
 of one. The `jactionlint` step passes the repository's `.shellcheckrc`, or
-[`@chewygumxx/shellcheck-config`](../shellcheck-config)'s file without one,
+[`@chewygumxx/shellcheck-config`](./../shellcheck-config)'s file without one,
 so those scripts get the house checks too.
 
 ## Extending

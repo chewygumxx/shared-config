@@ -47,16 +47,16 @@ cgxx-compose wrote it comes from shared hooks and
 
 ## References by task
 
-- Read [Worktree operations](references/worktrees.md) to switch,
+- Read [Worktree operations](./references/worktrees.md) to switch,
   inspect, merge, or remove a checkout. For headless switching, run
-  the [switch helper](scripts/switch-path.py) as shown there.
-- Read [Configuration and hooks](references/configuration.md) to
+  the [switch helper](./scripts/switch-path.py) as shown there.
+- Read [Configuration and hooks](./references/configuration.md) to
   set scopes, path templates, hook order, or command approvals.
-- Read [Automation](references/automation.md) to configure aliases,
+- Read [Automation](./references/automation.md) to configure aliases,
   copy ignored files, start services, or generate commit messages.
-- Read [Setup](references/setup.md) for installation, shell wrappers,
+- Read [Setup](./references/setup.md) for installation, shell wrappers,
   and agent plugins.
-- Read [Troubleshooting](references/troubleshooting.md) when a command
+- Read [Troubleshooting](./references/troubleshooting.md) when a command
   fails, a worktree or environment is wrong, or a hook appears stuck.
 
 The references summarize the tagged Worktrunk documentation and link

@@ -41,7 +41,7 @@ tracked files only; yamllint would otherwise descend into `node_modules`.
 
 In a chewygumxx repository, the validation collection,
 `@chewygumxx/validate-config`, installs this package, and the `yamllint` step of
-[`@chewygumxx/hk-config`](../hk-config) runs yamllint by it on the files hk
+[`@chewygumxx/hk-config`](./../hk-config) runs yamllint by it on the files hk
 selects. Elsewhere, pass it the tracked files:
 
 ```sh

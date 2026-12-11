@@ -24,7 +24,7 @@ CSpell's defaults with the house vocabulary:
 
 - British and American English, so prose in British English and code naming
   American APIs both pass
-- the words in [`en.utf-8.add`](en.utf-8.add): tools, their authors and the
+- the words in [`en.utf-8.add`](./en.utf-8.add): tools, their authors and the
   repositories' own terms that cspell's dictionaries lack
 - vim modelines and `--diff-filter=` flags not checked
 - `.gitignore`d files, `LICENSE`s, lockfiles and compiled Vim spell files
@@ -46,8 +46,8 @@ Import it from `.config/cspell.json`:
 
 In a chewygumxx repository, the validation collection,
 `@chewygumxx/validate-config`, installs this package, and the `cspell` step of
-[`@chewygumxx/hk-config`](../hk-config) checks the files hk selects. Elsewhere,
-pass CSpell the tracked files:
+[`@chewygumxx/hk-config`](./../hk-config) checks the files hk selects.
+Elsewhere, pass CSpell the tracked files:
 
 ```sh
 git ls-files -z | xargs -0 -r cspell --no-progress --no-summary --no-must-find-files
@@ -76,7 +76,7 @@ and check against the same vocabulary.
 regard to case and skipping any already known. `--commit` commits the file
 alone, as `<type>: Know <words>`, with `--type` giving the type and scope,
 `chore` by default. The `words:add` task of
-[`@chewygumxx/mise-tasks-config`](../mise-tasks-config) runs it.
+[`@chewygumxx/mise-tasks-config`](./../mise-tasks-config) runs it.
 
 The `adding-spelling-words` skill, under `skills/`, tells an agent when a
 word belongs to the repository, when to the house list, and when it is a

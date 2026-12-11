@@ -55,7 +55,7 @@ on a branch of the existing repository:
    what it adds to the shared file; the next format writes the file
    itself. In a repository other workflows call as an action, make the
    `conf.d/` links in `package.json`'s `postinstall` and ignore them
-   instead; see [Troubleshooting](troubleshooting.md).
+   instead; see [Troubleshooting](./troubleshooting.md).
 5. **Point the tasks at the repository:** the `test` task's `run` in
    `.config/mise/tasks/standard.task.toml`, and any task its scripts had,
    such as a build, as a mise task. A check the shared steps lack becomes

@@ -43,7 +43,7 @@ scope -> evidence -> draft -> check -> evaluate -> review -> release
 Several sources govern a skill, and they disagree in places: the
 specification's rules over any guide's, a client's documentation for
 that client, and Skill Seekers' rubric last.
-[Sources](references/sources.md) lists each, what it settles, and how
+[Sources](./references/sources.md) lists each, what it settles, and how
 the conflicts resolve. Read it before citing any of them.
 
 Most tasks need only part of this:
@@ -51,11 +51,11 @@ Most tasks need only part of this:
 | Task | Start at |
 | --- | --- |
 | Write a new skill | [1. Scope it](#1-scope-it), then onward |
-| Draw one from past sessions | [2. Gather evidence](#2-gather-evidence), [mining](references/mining-transcripts.md) |
+| Draw one from past sessions | [2. Gather evidence](#2-gather-evidence), [mining](./references/mining-transcripts.md) |
 | Fix or review an existing skill | [4. Check it](#4-check-it), [6. Review it](#6-review-it) |
-| A client refuses or ignores a skill | [4. Check it](#4-check-it) for that target, then [clients](references/clients.md) |
-| Make it trigger, or stop over-triggering | [Evaluating](references/evaluating.md), trigger evaluations |
-| Release, publish or upload it | [7. Release it](#7-release-it), [releasing](references/releasing.md) |
+| A client refuses or ignores a skill | [4. Check it](#4-check-it) for that target, then [clients](./references/clients.md) |
+| Make it trigger, or stop over-triggering | [Evaluating](./references/evaluating.md), trigger evaluations |
+| Release, publish or upload it | [7. Release it](#7-release-it), [releasing](./references/releasing.md) |
 
 ## 1. Scope it
 
@@ -90,10 +90,10 @@ and the corrections a person had to make last time. Collect those before
 drafting, and the draft writes itself from them.
 
 - **The person's corrections.** Past sessions hold every time someone
-  steered an agent. [`scripts/extract-user-turns.mjs`](scripts/extract-user-turns.mjs)
+  steered an agent. [`scripts/extract-user-turns.mjs`](./scripts/extract-user-turns.mjs)
   pulls just those turns from Claude Code and Codex transcripts, with
   the agent's words before each; [Mining
-  transcripts](references/mining-transcripts.md) says what to look for.
+  transcripts](./references/mining-transcripts.md) says what to look for.
 - **Upstream documentation and source,** fetched rather than recalled,
   as tools change faster than training data. A documentation scraper,
   such as Skill Seekers, can turn a site or repository into reference
@@ -109,7 +109,7 @@ only for real requirements (a runtime, network, a client), and anything
 else under `metadata` as strings. A client's own fields, such as Claude
 Code's `disable-model-invocation`, make claude.ai and the Claude API
 reject the skill: use them only in a skill for that client.
-[Clients](references/clients.md) has each client's fields, paths and
+[Clients](./references/clients.md) has each client's fields, paths and
 limits.
 
 **Description.** What it does, in the third person, then `Use when`
@@ -190,21 +190,21 @@ family understood.
   effort as the skill settles, each stage's fixes agreed with a
   reviewer of another model family.
 
-Run each case with [`scripts/run-eval.mjs`](scripts/run-eval.mjs),
+Run each case with [`scripts/run-eval.mjs`](./scripts/run-eval.mjs),
 which isolates it, as a run left loose can install a skill where the
 next baseline finds it, and blind the outputs for grading with
-[`scripts/blind-grades.mjs`](scripts/blind-grades.mjs).
-[Evaluating](references/evaluating.md) has the cases, the file formats,
+[`scripts/blind-grades.mjs`](./scripts/blind-grades.mjs).
+[Evaluating](./references/evaluating.md) has the cases, the file formats,
 the loop and when to stop. Keep evaluation files out of the published
 skill.
 
 ## 6. Review it
 
 Have a different agent review it, ideally another vendor's model, from
-a written brief: [`assets/review-brief.md`](assets/review-brief.md).
+a written brief: [`assets/review-brief.md`](./assets/review-brief.md).
 Validate each finding by reproducing it before acting, discuss the
 reasoning behind a disagreement with the reviewer before changing
-anything, and record what was decided. [Reviewing](references/reviewing.md)
+anything, and record what was decided. [Reviewing](./references/reviewing.md)
 has the checklist and the protocol between agents.
 
 ## 7. Release it
@@ -214,7 +214,7 @@ is a fix, new guidance a feature, removed or changed behaviour a
 breaking change: a `SKILL.md` is code, not documentation. Stay below
 `1.0.0` until evaluations show the skill is stable, publish from CI
 rather than by hand, and check the exact version that landed.
-[Releasing](references/releasing.md) covers commits, versions,
+[Releasing](./references/releasing.md) covers commits, versions,
 lockfiles and the first publish.
 
 ## Gotchas

@@ -25,7 +25,7 @@ The tooling every chewygumxx repository shares beyond validation and the
 development environment, in one devDependency, each member pinned
 exactly:
 
-- secretlint, with [`@chewygumxx/secretlint-rule-preset`](../secretlint-rule-preset)
+- secretlint, with [`@chewygumxx/secretlint-rule-preset`](./../secretlint-rule-preset)
 - sync-header-metadata, which checks and writes each file's header
 - the skills CLI, which links the agent skills the packages ship
 
@@ -45,7 +45,7 @@ The collection's own skill, `maintaining-bun-repositories`, under
 together and is kept working: its collections and pins, bumping them and
 hk, Dependabot's majors, and checks that fail in CI alone.
 
-The repository scaffolder, [`@chewygumxx/create-repo`](../create-repo),
+The repository scaffolder, [`@chewygumxx/create-repo`](./../create-repo),
 joins once it ships checks of a repository's conformity. Its templates
 depend on this collection, so until then each would release the other in
 turn.

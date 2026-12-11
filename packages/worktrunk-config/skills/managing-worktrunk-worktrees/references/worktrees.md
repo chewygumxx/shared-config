@@ -40,7 +40,7 @@
 
 ## Switch from a script
 
-Run the [switch helper](../scripts/switch-path.py) from the skill
+Run the [switch helper](./../scripts/switch-path.py) from the skill
 directory. This example creates `docs/review` from the local `develop`
 branch in `/src/service` and checks Git status in the returned checkout.
 

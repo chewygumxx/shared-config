@@ -106,7 +106,7 @@ other people's words. Read the output before it leaves the machine, and
 
 ## A sample
 
-[`assets/sample-turns.jsonl`](../assets/sample-turns.jsonl) is one
+[`assets/sample-turns.jsonl`](./../assets/sample-turns.jsonl) is one
 person's turns across a few weeks of writing, reviewing and releasing a
 collection of skills with Claude Code and Codex, published with their
 consent. Only home directories, a private account and em dashes are

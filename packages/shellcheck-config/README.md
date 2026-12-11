@@ -47,13 +47,13 @@ bun add --dev @chewygumxx/shellcheck-config
 
 In a chewygumxx repository, the validation collection,
 `@chewygumxx/validate-config`, installs this package, and
-[`@chewygumxx/compose-config`](../compose-config), from the build collection,
+[`@chewygumxx/compose-config`](./../compose-config), from the build collection,
 writes it into the repository's own `.shellcheckrc`. ShellCheck finds that
 file by itself, so editors, the `shellcheck` step of
-[`@chewygumxx/hk-config`](../hk-config) and the shared CI's shell job all apply
-the house checks. hk-config's `jactionlint` step gives ShellCheck the same file
-for workflows' `run:` scripts. Without `.shellcheckrc`, the `shellcheck` step
-names this file itself. Elsewhere, pass it the tracked files:
+[`@chewygumxx/hk-config`](./../hk-config) and the shared CI's shell job all
+apply the house checks. hk-config's `jactionlint` step gives ShellCheck the
+same file for workflows' `run:` scripts. Without `.shellcheckrc`, the
+`shellcheck` step names this file itself. Elsewhere, pass it the tracked files:
 
 ```sh
 git ls-files -z | xargs -0 -r shfmt -f | tr '\n' '\0' | xargs -0 -r shellcheck --rcfile node_modules/@chewygumxx/shellcheck-config/config.shellcheckrc

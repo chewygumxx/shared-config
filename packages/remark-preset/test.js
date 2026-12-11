@@ -12,6 +12,7 @@
 
 import { test } from "bun:test";
 import assert from "node:assert/strict";
+import { join } from "node:path";
 import { remark } from "remark";
 import preset from "./index.js";
 
@@ -60,4 +61,19 @@ test("reports an em dash in front matter and code", async () => {
 
 test("accepts en dashes and hyphens", async () => {
     assert.deepEqual(await report("# Title\n\n1–2, a-b.\n"), []);
+});
+
+test("reports links to files and headings that are not there", async () => {
+    const file = await remark()
+        .use(preset)
+        .process({
+            path: join(import.meta.dir, "test.md"),
+            value: "# Title\n\n[a](#title) [b](./README.md#usage) [c](#nope) [d](./missing.md)\n",
+        });
+    assert.deepEqual(
+        file.messages.map(
+            (message) => `${message.line}:${message.column} ${message.ruleId}`,
+        ),
+        ["3:36 missing-heading", "3:47 missing-file"],
+    );
 });

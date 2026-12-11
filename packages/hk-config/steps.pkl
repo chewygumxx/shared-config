@@ -44,9 +44,13 @@ local function withFileArguments(spec: Config.CommandSpec, args: List<String>): 
     }
 }
 
+// markdownlint-cli2 in place of markdownlint-cli, given the base options of
+// @chewygumxx/markdownlint-cli2-config beneath the repository's own: they
+// load the custom rules that package ships, which `config.extends` cannot.
 local function withMarkdownlintCli2(spec: Config.CommandSpec): Config.CommandSpec = (spec) {
     command = (spec.command as Config.Command) {
-        argv = List("markdownlint-cli2") + super.argv.drop(1)
+        argv = List("markdownlint-cli2", "--config", "\(configs)/markdownlint-cli2-config/base.markdownlint-cli2.jsonc")
+            + super.argv.drop(1)
     }
 }
 

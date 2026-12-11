@@ -26,7 +26,7 @@ The standard [mise](https://mise.jdx.dev) tasks of chewygumxx repositories,
 each with the `cgxx:` template it extends. A repository links the two files
 into `.config/mise/conf.d/` and has every task; it declares only what it
 replaces or adds. The `lint` and `format` tasks run [hk](https://hk.jdx.dev)
-with the steps of [`@chewygumxx/hk-config`](../hk-config).
+with the steps of [`@chewygumxx/hk-config`](./../hk-config).
 
 | Task | Aliases | Runs |
 | --- | --- | --- |
@@ -132,6 +132,6 @@ named (`configuring-mise-tasks`), the usage specs that describe their
 arguments and flags (`writing-usage-specs`), and how test files are
 mapped to tasks (`mapping-tests`). This package's `vendir` list declares
 the sources of mise and usage, for
-[`@chewygumxx/vendir-config`](../vendir-config).
+[`@chewygumxx/vendir-config`](./../vendir-config).
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

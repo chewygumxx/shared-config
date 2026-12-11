@@ -58,7 +58,7 @@ The last seven check the whole project on every run. The rest take the
 selected files. `lint` maps every step and `format` every step that fixes.
 `packages` skips a private package, `vendir` passes without
 `.config/vendir.yml`, and `compose` without
-[`@chewygumxx/compose-config`](../compose-config).
+[`@chewygumxx/compose-config`](./../compose-config).
 
 `hooks` holds the hooks a repository's `hk.pkl` takes whole: `check` and
 `fix`, which `mise run lint` and `mise run format` run; `pre-commit`, which
@@ -95,13 +95,13 @@ Steps read their configuration from the other `@chewygumxx` packages in
 `.config/remarkrc.json`. A repository's own `.github/jactionlint.yaml` or
 `.yamllint.yaml` extends the shared file. ShellCheck and editorconfig-checker
 read `.shellcheckrc` and `.editorconfig-checker.json`, which
-[`@chewygumxx/compose-config`](../compose-config) writes from the shared files
+[`@chewygumxx/compose-config`](./../compose-config) writes from the shared files
 and the repository's overlays; without them, the steps name the shared files.
 jactionlint gives ShellCheck the same rc file for `run:` scripts.
 
 `hk.pkl` can load the shared steps only once the packages are installed, so
 hk's hooks are installed after `bun ci`: the `setup` task of the
-[mise setup](../mise-tasks-config#usage) runs `hk install --mise`.
+[mise setup](./../mise-tasks-config#usage) runs `hk install --mise`.
 
 The shared mise tasks run hk quietly by default. Warnings and failure
 diagnostics remain visible. Use `mise run lint --verbose` or
@@ -153,7 +153,7 @@ local cgxx = (shared) {
 
 hk's version appears in `tools.toml`, in `steps.pkl`'s imports and in every
 `hk.pkl`, and all three must agree. This package's `vendir` list declares
-hk's source, for [`@chewygumxx/vendir-config`](../vendir-config), and the
+hk's source, for [`@chewygumxx/vendir-config`](./../vendir-config), and the
 `extending-hk-config` skill, under `skills/`, explains all of this to an
 agent.
 

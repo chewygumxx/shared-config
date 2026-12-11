@@ -38,10 +38,10 @@ bun add --dev @chewygumxx/editorconfig-checker-config
 
 In a chewygumxx repository, the validation collection,
 `@chewygumxx/validate-config`, installs this package, and
-[`@chewygumxx/compose-config`](../compose-config), from the build collection,
+[`@chewygumxx/compose-config`](./../compose-config), from the build collection,
 writes it into the repository's own `.editorconfig-checker.json`, which
 editorconfig-checker finds by itself. The `editorconfig` step of
-[`@chewygumxx/hk-config`](../hk-config) names this file itself only without
+[`@chewygumxx/hk-config`](./../hk-config) names this file itself only without
 one. Elsewhere, pass it the tracked files:
 
 ```sh

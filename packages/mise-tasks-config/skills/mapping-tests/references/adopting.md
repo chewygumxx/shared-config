@@ -16,7 +16,7 @@ out.
 The map lives beside the tests, not in a family's file under
 `.config/mise/tasks/`, so a test directory carries its own:
 `tests/tasks.toml` for single files, and a directory's own `tasks.toml`,
-copied from [`tasks.toml`](../assets/tasks.toml). `test` itself stays
+copied from [`tasks.toml`](./../assets/tasks.toml). `test` itself stays
 with `install` and `check`, in `standard.task.toml`.
 
 `.config/mise/config.toml` includes them by glob, beside the
@@ -30,7 +30,7 @@ includes = [".config/mise/tasks/*.task.toml", "tests/tasks.toml", "tests/*/tasks
 
 ## The guard
 
-Copy [`test-tasks.mts`](../assets/test-tasks.mts) to
+Copy [`test-tasks.mts`](./../assets/test-tasks.mts) to
 `tests/test-tasks.test.mts`, pointing its header at its new path, and map
 it in `tests/tasks.toml` like any other. It reads
 `mise tasks ls --json --no-global`, the view `mise mcp` serves, and fails:

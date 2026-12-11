@@ -138,7 +138,7 @@ After shared configurations publish, Refresh Template Pins updates the
 bundled manifests and lockfiles, verifies the packed CLI against npm and
 opens a PR. Merging the pins PR starts a separate `create-repo` release.
 Release CI verifies the exact scaffolder tarball before Publish sends it
-to npm. See the [maintainer runbook](../../MAINTAINERS.md#release-refreshed-templates)
+to npm. See the [maintainer runbook](./../../MAINTAINERS.md#release-refreshed-templates)
 for the local preview and recovery commands.
 
 ## Flags

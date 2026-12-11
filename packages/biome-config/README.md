@@ -46,7 +46,7 @@ does not treat it as a nested configuration inside this repository.
 The shared config excludes `settings*.json` in directories whose names contain
 `claude`, and root-level `skills-lock.json` and `secrets.json`. It also
 excludes Markdown and YAML, which
-[`@chewygumxx/hk-config`](../hk-config) formats and lints with remark,
+[`@chewygumxx/hk-config`](./../hk-config) formats and lints with remark,
 markdownlint, prettier and yamllint instead.
 
 With Biome 2.6, a list containing only exclusions adds to the shared

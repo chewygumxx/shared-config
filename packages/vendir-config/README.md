@@ -58,7 +58,7 @@ ln -s ../../../node_modules/@chewygumxx/vendir-config/tasks.toml .config/mise/co
 ```
 
 `tasks.toml` pins vendir and adds two tasks to those of
-[`@chewygumxx/mise-tasks-config`](../mise-tasks-config): `vendir`, which
+[`@chewygumxx/mise-tasks-config`](./../mise-tasks-config): `vendir`, which
 syncs, and `setup:vendir`, which syncs on every `setup` outside CI, so a
 fresh clone or worktree has the source. `CGXX_VENDIR_SYNC=0` skips it.
 hk-config's `vendir` step checks the file, and `mise run format` rewrites

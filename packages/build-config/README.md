@@ -25,17 +25,17 @@ tags:
 The development environment of chewygumxx repositories in one devDependency,
 each member pinned exactly:
 
-- [`@chewygumxx/mise-tasks-config`](../mise-tasks-config), the standard
+- [`@chewygumxx/mise-tasks-config`](./../mise-tasks-config), the standard
   tasks and their templates
-- [`@chewygumxx/vendir-config`](../vendir-config), which vendors the
+- [`@chewygumxx/vendir-config`](./../vendir-config), which vendors the
   source of dependencies for agents
-- [`@chewygumxx/worktrunk-config`](../worktrunk-config), which provisions
+- [`@chewygumxx/worktrunk-config`](./../worktrunk-config), which provisions
   each new worktree
-- [`@chewygumxx/compose-config`](../compose-config), which writes the
+- [`@chewygumxx/compose-config`](./../compose-config), which writes the
   configuration files a tool cannot extend from the shared files and the
   repository's overlays
-- the commit tooling: [`@chewygumxx/commitlint-config`](../commitlint-config)
-  for its prompt, [`@chewygumxx/cz-commitlint`](../cz-commitlint),
+- the commit tooling: [`@chewygumxx/commitlint-config`](./../commitlint-config)
+  for its prompt, [`@chewygumxx/cz-commitlint`](./../cz-commitlint),
   commitizen and cz-git
 
 ## Usage

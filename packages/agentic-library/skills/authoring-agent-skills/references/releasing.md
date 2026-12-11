@@ -17,8 +17,8 @@ channel its users install from.
 | --- | --- | --- |
 | A git repository, by the `skills` CLI | A commit or tag on its default branch; consumers pin a ref | This page |
 | npm, in the package of the tool it serves | A version of that package | This page, then [Shipping with a package](#shipping-with-a-package) |
-| claude.ai | An uploaded ZIP, enabled per person or provisioned for an organisation | [Clients](clients.md) |
-| The Claude API | A new version of the skill, uploaded whole | [Clients](clients.md) |
+| claude.ai | An uploaded ZIP, enabled per person or provisioned for an organisation | [Clients](./clients.md) |
+| The Claude API | A new version of the skill, uploaded whole | [Clients](./clients.md) |
 | A Claude Code or Codex plugin | A plugin version in its marketplace | Each client's plugin documentation |
 
 A skill may go out through several; each has its own way to break, so

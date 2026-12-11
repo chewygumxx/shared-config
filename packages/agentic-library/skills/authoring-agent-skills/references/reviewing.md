@@ -13,7 +13,7 @@ catches what only the author's model family would have understood.
 
 ## What to review
 
-Copy [`../assets/review-brief.md`](../assets/review-brief.md), fill in
+Copy [`../assets/review-brief.md`](./../assets/review-brief.md), fill in
 its placeholders, and hand it over. It asks, in this order:
 
 1. **Does it trigger?** The description says what and when, in the
@@ -35,7 +35,7 @@ its placeholders, and hand it over. It asks, in this order:
    what it needs. Nothing secret either way.
 7. **Does it conform?** `scripts/check-skill.mjs` passes for the
    clients it targets (`--target portable`, or `claude-code` for that
-   client alone), and the [sources](sources.md) agree.
+   client alone), and the [sources](./sources.md) agree.
 
 ## Between agents
 

@@ -24,12 +24,12 @@ tags:
 [worktrunk](https://worktrunk.dev) hooks that provision each new worktree
 before anyone enters it, so an agent or a shell can commit straight away.
 
-- `wt.toml`, which [`@chewygumxx/compose-config`](../compose-config)
+- `wt.toml`, which [`@chewygumxx/compose-config`](./../compose-config)
   writes into a repository's `.config/wt.toml`, runs `mise install` as a
   `pre-start` hook, whose `postinstall` hook installs the packages and runs
   `setup`.
 - `tools.toml` pins worktrunk; its `vendir` list declares worktrunk's
-  source, for [`@chewygumxx/vendir-config`](../vendir-config).
+  source, for [`@chewygumxx/vendir-config`](./../vendir-config).
 
 ## Usage
 

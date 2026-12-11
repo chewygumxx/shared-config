@@ -23,7 +23,7 @@ tags:
 
 prettier's defaults, taking indentation, line endings and line length from
 `.editorconfig`, with no trailing commas in `.jsonc` files so that prettier
-agrees with [`@chewygumxx/biome-config`](../biome-config).
+agrees with [`@chewygumxx/biome-config`](./../biome-config).
 
 ## Usage
 

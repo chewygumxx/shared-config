@@ -15,7 +15,7 @@ title: Repository Agentic Instructions
 This repository consists of published npm packages intended for utilisation
 as base configuration.
 
-See the [maintainer runbook](MAINTAINERS.md) for local checks, releases, and
+See the [maintainer runbook](./MAINTAINERS.md) for local checks, releases, and
 recovery.
 
 ## mise Is the Authority

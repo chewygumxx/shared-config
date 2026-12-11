@@ -55,8 +55,8 @@ secretlint masks the secrets it reports by default:
 
 In a chewygumxx repository, the validation collection,
 `@chewygumxx/validate-config`, installs this package, and the `secretlint` step
-of [`@chewygumxx/hk-config`](../hk-config) runs secretlint by it on the files hk
-selects. Elsewhere, pass it the tracked files:
+of [`@chewygumxx/hk-config`](./../hk-config) runs secretlint by it on the files
+hk selects. Elsewhere, pass it the tracked files:
 
 ```sh
 git ls-files -z | xargs -0 -r secretlint --no-gitignore

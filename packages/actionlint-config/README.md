@@ -43,8 +43,8 @@ bun add --dev @chewygumxx/actionlint-config
 
 In a chewygumxx repository, the validation collection,
 `@chewygumxx/validate-config`, installs this package, and the `actionlint` step
-of [`@chewygumxx/hk-config`](../hk-config) runs actionlint by it on the files hk
-selects. Elsewhere, pass it the tracked files:
+of [`@chewygumxx/hk-config`](./../hk-config) runs actionlint by it on the files
+hk selects. Elsewhere, pass it the tracked files:
 
 ```sh
 actionlint -config-file node_modules/@chewygumxx/actionlint-config/config.yaml

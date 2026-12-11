@@ -108,9 +108,9 @@ Work in it with `mise install` once, then `mise run check` and
   `version`); a published one builds before it, as its exports are in
   `dist/`.
 
-Read [Troubleshooting](references/troubleshooting.md) when a header
+Read [Troubleshooting](./references/troubleshooting.md) when a header
 check, hook or CI step fails in a way this does not explain, and
-[Adopting the setup](references/adopting.md) to bring an existing
+[Adopting the setup](./references/adopting.md) to bring an existing
 repository to it.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

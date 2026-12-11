@@ -65,7 +65,7 @@ environment, or it writes to the real repository's index and branch.
 ## Mapping the parts
 
 Give each part its task, and the directory its `test:<subject>`, as the
-skill's map sets out: copy [`tasks.toml`](../assets/tasks.toml) to the
+skill's map sets out: copy [`tasks.toml`](./../assets/tasks.toml) to the
 directory, change its own path in its header to match and replace each
 `<...>`. Remove the old file's task.
 

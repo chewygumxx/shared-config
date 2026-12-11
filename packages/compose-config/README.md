@@ -27,11 +27,11 @@ watch it drift. `cgxx-compose` writes each such file instead, from the shared
 file a configuration package declares and the repository's own additions in
 `.config/overlay/`, and checks that the committed file is current.
 
-| Writes                       | From                                                            | Overlay                                     |
-| ---------------------------- | --------------------------------------------------------------- | ------------------------------------------- |
-| `.shellcheckrc`              | [`shellcheck-config`](../shellcheck-config)                     | `.config/overlay/shellcheckrc`              |
-| `.editorconfig-checker.json` | [`editorconfig-checker-config`](../editorconfig-checker-config) | `.config/overlay/editorconfig-checker.json` |
-| `.config/wt.toml`            | [`worktrunk-config`](../worktrunk-config)                       | `.config/overlay/wt.toml`                   |
+| Writes                       | From                                                              | Overlay                                     |
+| ---------------------------- | ----------------------------------------------------------------- | ------------------------------------------- |
+| `.shellcheckrc`              | [`shellcheck-config`](./../shellcheck-config)                     | `.config/overlay/shellcheckrc`              |
+| `.editorconfig-checker.json` | [`editorconfig-checker-config`](./../editorconfig-checker-config) | `.config/overlay/editorconfig-checker.json` |
+| `.config/wt.toml`            | [`worktrunk-config`](./../worktrunk-config)                       | `.config/overlay/wt.toml`                   |
 
 A file is written for every installed package that declares one, with or
 without an overlay, so editors and CI read the house configuration from the
@@ -40,7 +40,7 @@ repository itself. The files are committed: edit the overlay, never the file.
 ## Usage
 
 The build collection, `@chewygumxx/build-config`, installs this package, and
-the `compose` step of [`@chewygumxx/hk-config`](../hk-config) runs it:
+the `compose` step of [`@chewygumxx/hk-config`](./../hk-config) runs it:
 `mise run format` writes the files, and `mise run lint` and CI fail when one
 differs from its sources. Elsewhere:
 

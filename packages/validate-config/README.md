@@ -26,7 +26,7 @@ tags:
 The validation tooling of chewygumxx repositories in one devDependency, each
 member pinned exactly: what lints, formats, tests and type-checks.
 
-- [`@chewygumxx/hk-config`](../hk-config), the steps and hooks, with the
+- [`@chewygumxx/hk-config`](./../hk-config), the steps and hooks, with the
   configurations they read: Biome, prettier, remark, markdownlint,
   yamllint, CSpell, ShellCheck, editorconfig-checker, jactionlint, tombi,
   TypeScript and commitlint

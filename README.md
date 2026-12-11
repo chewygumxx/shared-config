@@ -60,7 +60,7 @@ under `skills/`, which installing it links for a repository's agents.
 | [`@chewygumxx/actionlint-config`](https://www.npmjs.com/package/@chewygumxx/actionlint-config)                     | mothballed      | actionlint, superseded by jactionlint-config                                   |
 
 `bun create @chewygumxx/repo` is the
-[repository scaffolder](packages/create-repo). Its templates depend on the
+[repository scaffolder](./packages/create-repo). Its templates depend on the
 collections of this monorepository.
 
 ## Development
@@ -96,7 +96,7 @@ After the proposal merges, CI verifies the npm tarballs and Publish sends
 those same tarballs to npm. Refresh Template Pins then verifies updated
 template dependencies and opens a separate PR for the scaffolder.
 
-See the [maintainer runbook](MAINTAINERS.md) for focused checks, release
+See the [maintainer runbook](./MAINTAINERS.md) for focused checks, release
 status, CI rehearsal and recovery.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

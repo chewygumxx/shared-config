@@ -40,6 +40,9 @@
         "packages/cz-commitlint": {
             "entry": ["test.js"]
         },
+        "packages/markdownlint-cli2-config": {
+            "entry": ["test.js"]
+        },
         "packages/mise-tasks-config": {
             "entry": ["test.js", "test/*.test.mts"],
             "ignore": ["skills/*/assets/**"]

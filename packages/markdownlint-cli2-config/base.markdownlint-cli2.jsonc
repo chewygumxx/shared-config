@@ -1,0 +1,28 @@
+// vim:set expandtab shiftwidth=4 filetype=jsonc:
+// SPDX-License-Identifier: GPL-3.0-only
+
+//
+//
+// ~chewygumxx/shared-config.git
+// ::: :/packages/markdownlint-cli2-config/base.markdownlint-cli2.jsonc
+//
+//
+
+// https://github.com/DavidAnson/markdownlint-cli2#configuration
+//
+// The base markdownlint-cli2 options, for `markdownlint-cli2 --config`: the
+// house rules and style, beneath any `.markdownlint-cli2.*` a repository
+// keeps. markdownlint-cli2 takes `customRules` only from such options, never
+// through `config.extends`, so passing this file is how the house rules reach
+// a repository without its naming them. Paths resolve beside this file.
+//
+// Named so that markdownlint-cli2 does not find it as a nested configuration
+// inside this repository.
+
+{
+    "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json",
+    "customRules": ["./relative-link-prefix.js"],
+    "config": {
+        "extends": "./config.jsonc"
+    }
+}

@@ -38,7 +38,7 @@ available and apply the repository's tool options and cache inputs.
 | `editorconfig`      | `.editorconfig`                            |       |
 | `emdash`            | No em dash (U+2014)                        |       |
 | `jactionlint`       | Workflows, actions and Dependabot's config | yes   |
-| `markdownlint`      | Markdown                                   | yes   |
+| `markdownlint`      | Markdown, with the markdownlint rules      | yes   |
 | `prettier`          | YAML formatting                            | yes   |
 | `remark`            | Markdown, with the remark preset           |       |
 | `secretlint`        | Secrets                                    |       |
@@ -59,6 +59,12 @@ selected files. `lint` maps every step and `format` every step that fixes.
 `packages` skips a private package, `vendir` passes without
 `.config/vendir.yml`, and `compose` without
 [`@chewygumxx/compose-config`](./../compose-config).
+
+`markdownlint` runs markdownlint-cli2 with the base options of
+[`@chewygumxx/markdownlint-cli2-config`](./../markdownlint-cli2-config),
+beneath the repository's own `.markdownlint-cli2.jsonc`, so the rules that
+package ships apply without the repository naming them. The step needs that
+package installed, as the validation collection does.
 
 `hooks` holds the hooks a repository's `hk.pkl` takes whole: `check` and
 `fix`, which `mise run lint` and `mise run format` run; `pre-commit`, which

@@ -30,6 +30,13 @@ tables and unbreakable links may exceed it. GitHub alerts such as
 Em dashes (U+2014) are reported wherever they are, front matter and code
 included, as `no-em-dash`.
 
+[remark-validate-links](https://github.com/remarkjs/remark-validate-links)
+reports a relative link or image that reaches no file, and a fragment that
+names no heading, in the document or the one it links to, a directory's
+`README.md` included. Full URLs to the repository's own host are not checked,
+so a repository without a Git remote lints all the same; link its files
+relatively.
+
 ```sh
 bun add --dev remark-cli @chewygumxx/remark-preset
 ```

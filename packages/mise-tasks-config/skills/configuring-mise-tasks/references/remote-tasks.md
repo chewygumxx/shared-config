@@ -23,8 +23,9 @@ remote task.
 
 mise keeps its first copy of the script until `mise cache clear`, keyed by
 the URL and `ref`, so a moved tag such as `v1` is not fetched again by
-itself. Run `mise run --no-cache act` to fetch it afresh once, or set
-`MISE_TASK_REMOTE_NO_CACHE=1` (the `task.remote_no_cache` setting) to fetch
+itself. `mise run --no-cache act` runs a fresh copy that once and leaves the
+cached copy as it was; `mise cache clear` replaces that, and
+`MISE_TASK_REMOTE_NO_CACHE=1` (the `task.remote_no_cache` setting) fetches
 it on every run. The shipped task passes neither, so a run needs no
 network for the script; do not wrap it in one that does.
 

@@ -13,8 +13,7 @@
 #
 # The house style. Extend it from a repository's `tombi.toml` or
 # `.config/tombi.toml` with `extends`, which needs tombi 1.11.0 or later.
-# chewygumxx/.github keeps an identical copy in `actions/config/tombi` for its
-# shared CI.
+# chewygumxx/.github's shared CI lints with this package too.
 
 toml-version = "v1.1.0"
 

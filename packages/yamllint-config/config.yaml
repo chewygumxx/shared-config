@@ -12,8 +12,8 @@
 #
 # The house style. Name this file in `YAMLLINT_CONFIG_FILE`, which yamllint
 # reads only when the repository has no `.yamllint`, `.yamllint.yaml` or
-# `.yamllint.yml` of its own. chewygumxx/.github keeps an identical copy in
-# `actions/config/yamllint.yaml` for its shared CI.
+# `.yamllint.yml` of its own. chewygumxx/.github's shared CI lints with this
+# package too.
 #
 # prettier owns layout, so only the rules that disagree with its output, or
 # with how these repositories write YAML, are relaxed from the defaults.

@@ -39,9 +39,11 @@ version the repository pins, for agents to read.
 ]
 ```
 
-`from` gives `{version}`: `mise:<tool>` the version mise pins, `mise`
-mise's own `min_version`, and `npm:<package>` the installed version. A
-source of the repository's own replaces a package's at the same path. Each
+`from` gives `{version}`: `mise:<tool>` the version mise pins, `mise` the
+newest `min_version` of the repository's own mise configuration, and
+`npm:<package>` the installed version. A global mise configuration does not
+count, so the file comes out the same on every machine and in CI. A source of
+the repository's own replaces a package's at the same path. Each
 configuration package declares the sources of the tools it configures.
 
 | Command | Does |

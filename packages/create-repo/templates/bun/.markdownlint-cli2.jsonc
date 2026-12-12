@@ -11,7 +11,8 @@
 // https://github.com/DavidAnson/markdownlint-cli2#configuration
 //
 // The house style from `@chewygumxx/markdownlint-cli2-config`, which agrees
-// with the remark preset that `lint:md` runs first.
+// with the remark preset. hk's markdownlint step passes that package's base
+// options beneath this file, which load the custom rules it ships.
 {
     "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json",
     "config": {

@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/cspell-config",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "description": "Shared CSpell configuration and word list",
     "keywords": [
         "cspell",

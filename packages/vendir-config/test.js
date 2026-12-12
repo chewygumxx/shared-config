@@ -149,6 +149,35 @@ directories:
     );
 });
 
+test("a source can leave paths out of its checkout", () => {
+    const source = { ...hk, excludePaths: [".config/mise/conf.d/**"] };
+    assert.match(
+        render([source], resolve),
+        / {16}depth: 1\n {12}excludePaths:\n {16}- "\.config\/mise\/conf\.d\/\*\*"\n$/,
+    );
+    assert.doesNotMatch(
+        render([{ ...hk, excludePaths: [] }], resolve),
+        /excludePaths/,
+    );
+    const theirs = { ...source, declarer: "@o/hk-config" };
+    assert.throws(
+        () => merge([theirs, { ...hk, declarer: "@o/other" }]),
+        /different vendir sources at hk/,
+    );
+    assert.throws(
+        () =>
+            merge([
+                /** @type {import("./vendir.js").Declared} */ (
+                    /** @type {unknown} */ ({
+                        ...theirs,
+                        excludePaths: "conf.d",
+                    })
+                ),
+            ]),
+        /excludePaths of hk/,
+    );
+});
+
 test("generate keeps the existing file's leading comments", () => {
     mkdirSync(join(root, ".config"));
     writeFileSync(

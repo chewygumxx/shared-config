@@ -23,6 +23,10 @@
 //   { "path": "hk", "git": "https://github.com/jdx/hk",
 //     "ref": "v{version}", "from": "mise:hk" }
 //
+// `excludePaths`, vendir's own, leaves paths out of the checkout: vendir
+// refuses a link it cannot resolve, such as one into a node_modules/ that
+// a vendored repository does not commit.
+//
 // `from` gives {version}: `mise:<tool>` the version mise pins for a tool,
 // `mise` the newest min_version of the repository's own mise configuration,
 // and `npm:<package>` the version installed.
@@ -42,6 +46,8 @@ const vendorDir = "vendor";
  * @property {string} git the repository's URL
  * @property {string} ref the tag, with {version} for the pinned version
  * @property {string} [from] where {version} comes from
+ * @property {string[]} [excludePaths] the paths to leave out, as vendir's
+ *   globs, such as links into a node_modules/ the checkout lacks
  */
 
 /**
@@ -135,12 +141,25 @@ export function merge(declared) {
                 throw new Error(
                     `${source.declarer} declares a vendir source without a ${key}`,
                 );
+        const exclude = source.excludePaths;
+        if (
+            exclude !== undefined &&
+            !(
+                Array.isArray(exclude) &&
+                exclude.every((path) => typeof path === "string" && path)
+            )
+        )
+            throw new Error(
+                `${source.declarer} declares the excludePaths of ${source.path} as other than a list of paths`,
+            );
         const existing = sources.get(source.path);
         const same =
             existing &&
             existing.git === source.git &&
             existing.ref === source.ref &&
-            existing.from === source.from;
+            existing.from === source.from &&
+            JSON.stringify(existing.excludePaths ?? []) ===
+                JSON.stringify(source.excludePaths ?? []);
         if (existing && !same && source.declarer !== "package.json")
             throw new Error(
                 `${existing.declarer} and ${source.declarer} declare different vendir sources at ${source.path}`,
@@ -241,7 +260,7 @@ export function render(sources, resolve) {
         `    - path: ${vendorDir}`,
         "      contents:",
     ];
-    for (const source of sources)
+    for (const source of sources) {
         lines.push(
             `          - path: ${source.path}`,
             "            lazy: true",
@@ -250,6 +269,14 @@ export function render(sources, resolve) {
             `                ref: ${JSON.stringify(refOf(source, resolve))}`,
             "                depth: 1",
         );
+        if (source.excludePaths?.length)
+            lines.push(
+                "            excludePaths:",
+                ...source.excludePaths.map(
+                    (path) => `                - ${JSON.stringify(path)}`,
+                ),
+            );
+    }
     return `${lines.join("\n")}\n`;
 }
 

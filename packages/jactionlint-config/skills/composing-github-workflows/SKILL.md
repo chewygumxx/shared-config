@@ -1,14 +1,16 @@
 ---
 name: composing-github-workflows
 description: >-
-  Writes and changes the GitHub Actions workflows of chewygumxx
-  repositories: calling the reusable workflows and composite actions of
-  chewygumxx/.github at v1, adding a job after `standard`, writing `run:`
-  scripts that pass jactionlint and the house ShellCheck checks, and
-  configuring jactionlint. Use when editing .github/workflows or an
-  action.yml, adding or changing CI, when the jactionlint step or CI's
-  lint fails on a workflow, or when a workflow behaves differently on
-  GitHub than expected.
+  Writes, changes and fixes the GitHub Actions workflows and composite
+  actions of chewygumxx repositories: setting up CI on chewygumxx/.github's
+  reusable `standard` workflow at v1, adding a job such as a deploy after
+  it, writing `run:` scripts that pass jactionlint and the house
+  ShellCheck checks, and configuring jactionlint. Use when creating or
+  editing anything under .github/workflows, an action.yml or
+  .github/dependabot.yml, when CI or `mise run lint` reports a jactionlint
+  or ShellCheck (SC) finding in a workflow, or when a workflow behaves
+  differently on GitHub than expected; not for a test or build that merely
+  fails in CI.
 license: GPL-3.0-only
 ---
 
@@ -21,27 +23,41 @@ license: GPL-3.0-only
 
 # Composing GitHub workflows
 
-A chewygumxx repository composes its CI from
-[chewygumxx/.github](https://github.com/chewygumxx/.github), whose README
-is the reference for every input and output: read it before calling a
-workflow or action, rather than guessing at its interface. Its own
-workflows are the worked examples. jactionlint checks every workflow,
-composite action and `.github/dependabot.yml`, locally through hk-config's
-`jactionlint` step and in CI.
+A chewygumxx repository composes its CI from the reusable workflows and
+composite actions of [chewygumxx/.github](https://github.com/chewygumxx/.github),
+pinned at `v1`, and jactionlint checks every workflow, composite action
+and Dependabot configuration. Work in this order:
 
-When a tool's behaviour is in doubt, read its source in `vendor/` at the
-pinned version: `vendor/jactionlint` (the linter and its rules),
-`vendor/mise-action` and `vendor/checkout`. Run `mise run vendir` if they
-are missing.
+1. **Look before writing.** Read the repository's own `.github/workflows/`
+   and `.config/mise/`: what runs, and which tasks exist. Never guess at a
+   shared workflow's interface: [Shared workflows](./references/shared-workflows.md)
+   says which to use and where its exact inputs and outputs are.
+2. **Compose, don't rebuild.** Use `standard` for the checks, a shared
+   workflow at `jobs.<id>.uses` or a shared action at `steps[].uses` for
+   a part of them, and a job of the repository's own only for what is its
+   own, such as a deploy.
+3. **Gate deliberately** on what a failure of the jobs it needs means
+   (below), and on the events and branch that may run it.
+4. **Write scripts safely:** values through `env:`, never `${{ }}` in a
+   `run:` script, and the house ShellCheck checks satisfied.
+5. **Check, fix, check again**, then read the called workflow's
+   declaration for every `with:` key, which no offline lint verifies.
 
 ## The default: one `standard` job
 
-A repository made by `bun create @chewygumxx/repo` has one job. Keep it
-that way: `standard` runs commitlint, the header sync, the repository's
-own `check` against the commit the header sync pushed, and the metadata
-sync.
+A repository made by `bun create @chewygumxx/repo` has this
+`.github/workflows/ci.yaml`. Keep its CI one `standard` job:
 
 ```yaml
+name: CI
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+    workflow_dispatch: {}
+
 permissions:
     contents: write
     pull-requests: read
@@ -61,30 +77,44 @@ jobs:
             metadata-private-key: ${{ secrets.METADATA_APP_PRIVATE_KEY }}
 ```
 
-- **`check: true` only with a `check` script.** It runs `bun run check`
-  (or `npm run check`) through `lint.yaml`. A repository without
-  `package.json`, such as a dotfiles or editor configuration repository,
-  leaves it off and relies on `lint-format`.
-- **`lint-format` stands aside for a managed repository.** When the
-  lockfile resolves `@chewygumxx/hk-config`, its `check` runs every
-  linter `lint-format` would, so only the zsh lint runs there. Do not
-  switch kinds off by hand to avoid duplicate work; that is automatic.
+`standard` runs commitlint and the metadata sync on their own, and the
+header sync, after which `lint-format` and, with `check: true`, the
+repository's `check` package script run against the commit it pushed.
+`workflow_dispatch` checks every file rather than what changed.
+
+- **`check: true` needs a `check` script and exactly one lockfile,**
+  `bun.lock` or `package-lock.json`, from which `lint.yaml` installs with
+  `bun install --frozen-lockfile` or `npm ci`. commitlint needs the same
+  lockfile and the repository's commitlint configuration. A repository
+  with no `package.json`, such as a dotfiles repository, sets
+  `check: false` and `commitlint: false`, and is linted by `lint-format`.
+- **A managed repository is linted by its own `check`.** When its
+  lockfile resolves `@chewygumxx/hk-config`, `lint-format` leaves every
+  lint but zsh to the `check` script. That only holds if `check` runs hk,
+  as `mise run check` does, and something runs it: `check: true`, or a job
+  of the repository's own, such as one varying its script for releases.
 - **The caller owns triggers, `permissions` and `concurrency`.** Grant
-  the union of what the called jobs need; each narrows its own. Keep
-  `cancel-in-progress: false`: a newer run must not interrupt the header
-  sync part-way through its commit.
-- **Secrets are passed by name,** never `secrets: inherit`.
+  the union of what the called jobs need, as above; each narrows its own.
+  Keep `cancel-in-progress: false`: a newer run must not interrupt the
+  header sync part-way through its commit.
+- **Pass secrets by name,** never `secrets: inherit`, so a called
+  workflow receives only what it is given.
+- **A pull request from a fork** has a read-only token and no secrets:
+  the header sync cannot push, and later jobs check out its commit as it
+  is.
 
 ## Adding a job
 
 A job of the repository's own follows `standard` and checks out the
-commit the header sync pushed, or it tests stale headers:
+commit the header sync pushed. When it pushed nothing, `sha` is empty and
+the checkout takes the triggering commit, which is then the right one:
 
 ```yaml
     deploy:
         needs: standard
-        if: ${{ !cancelled() && github.ref_name == 'main' }}
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
+        timeout-minutes: 15
         permissions:
             contents: read
         steps:
@@ -95,73 +125,142 @@ commit the header sync pushed, or it tests stale headers:
             - uses: jdx/mise-action@v5
             - run: mise exec -- bun ci
             - run: mise run deploy
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 ```
 
-- Run work through the repository's mise tasks, as locally; install the
-  toolchain with `jdx/mise-action`, then the packages with
-  `mise exec -- bun ci`.
-- Give every job `permissions`, the least it needs, and every checkout
+- **Decide what a failed `standard` means for the job.** With no status
+  function in its `if:`, as above, the job runs only when every job it
+  needs succeeded: right for a deploy or a publish. `!cancelled()` or
+  `always()` also run it after a failure, for a job that reports on the
+  others; `standard` uses `!cancelled()` so that its lints run even when
+  the header sync could not push.
+- **Name the events and the ref.** `github.ref == 'refs/heads/main'`
+  matches the branch alone; `github.ref_name == 'main'` also matches a tag
+  named `main`. A pull request's run must never deploy.
+- **Run work through the repository's mise tasks,** as locally: install
+  the toolchain with `jdx/mise-action`, then the packages with
+  `mise exec -- bun ci`, or `npm ci` for a `package-lock.json`. To run
+  a package script and nothing more, call `lint.yaml` with `script:`
+  instead, which picks the package manager itself.
+- **Give every job `permissions`**, the least it needs: a job's own map
+  replaces the workflow's whole. Give every checkout
   `persist-credentials: false` unless a later step pushes.
-- Reference actions by major tag (`@v7`), and chewygumxx/.github by
-  `@v1`; Dependabot's `github-actions` updates move the majors.
+- **Reference actions by major tag** (`@v7`), and chewygumxx/.github by
+  `@v1`; enable Dependabot's `github-actions` ecosystem to move them.
 
 ## Writing `run:` scripts
 
-jactionlint runs ShellCheck on each `run:` script with the repository's
-`.shellcheckrc`, the house checks of shellcheck-config. The findings it
-raises most, and their fixes:
+Pass every value a script needs through `env:` and quote its expansion:
+an expression is pasted into the script before the shell sees it, so a
+branch name or pull request title can inject commands.
+
+```yaml
+            - name: Build Preview
+              id: preview
+              shell: bash
+              env:
+                  BRANCH: ${{ github.head_ref }}
+              run: |
+                  slug=${BRANCH//\//-}
+                  echo "url=https://${slug:0:30}.preview.example" >> "$GITHUB_OUTPUT"
+```
+
+- **Name `shell: bash`** when a script relies on bash or on a pipeline's
+  failure: the default on Linux runs `bash -e`, without `pipefail`, while
+  an explicit `shell: bash` runs `bash --noprofile --norc -eo pipefail`.
+  A composite action's `run:` step must name its shell, and refers to the
+  action's own files through `"$GITHUB_ACTION_PATH"`.
+- **Outputs:** `echo "name=value" >> "$GITHUB_OUTPUT"` in a step with an
+  `id`, then `steps.<id>.outputs.name`; a job exports it under
+  `outputs:` for `needs.<job>.outputs.name`. Outputs are strings: compare
+  `== 'true'`.
+
+jactionlint checks each `run:` script with ShellCheck. The repository's
+`mise run lint` and the shared CI give it the repository's `.shellcheckrc`,
+which compose-config writes from shellcheck-config's house checks, or
+that file itself. The house checks a plain ShellCheck lacks, and their
+fixes:
 
 | Finding | Fix |
 | --- | --- |
-| SC2292, `[ ]` in bash | `[[ ]]`, as `shell: bash` is the runners' default |
-| SC2312, a masked status | assign `$(...)` to a variable first, then use it |
-| SC2249, no default case | add `*)`, failing on what cannot happen |
-| SC2154, a variable unassigned | it comes from `env:`; declare it there |
+| SC2292, `[ ]` in bash | `[[ ]]`; in a `shell: sh` step, keep `[ ]` |
+| SC2312, a masked status | assign `x=$(...)` on its own line, then use `"$x"`; `local x=$(...)` still masks it |
+| SC2249, no default case | add `*)` stating the intended fallback: an error, or `;;` doing nothing on purpose |
 
-- **Never expand `${{ }}` inside a script.** Pass each value through
-  `env:` and quote it: an expression is pasted into the script before
-  the shell sees it, so a branch name or title can inject commands.
-- Write outputs with `echo "name=value" >> "$GITHUB_OUTPUT"`; group
-  several in `{ ...; } >> "$GITHUB_OUTPUT"`.
-- A step in a composite action needs `shell: bash`; refer to the
-  action's own files through `$GITHUB_ACTION_PATH`.
-- Move a script past a dozen lines into a file the step runs, where the
-  shell lint checks it as a script.
+SC2154, a variable referenced but not assigned, is not reported in
+workflows, as jactionlint leaves `env:` to supply it: check the spelling
+of every variable a script reads against its `env:` yourself. A script
+long or reused enough to be worth reading on its own belongs in a file the
+step runs, where the repository's shell lint checks it; confirm it does.
 
 ## Checking
 
-`mise run lint --all --step jactionlint` checks the workflows as CI will, and
-`mise run format --step jactionlint` applies its fixes. `mise run act`
-runs the repository's CI locally in Docker; the header and metadata
-syncs skip themselves there, as act cannot push.
+```sh
+mise run lint --all --step jactionlint     # what CI checks, every file
+mise run format --all --step jactionlint   # its safe fixes; review them
+```
+
+Then lint again: the fixes are partial, and `missing-timeout`, for one,
+needs a hand. `jactionlint --explain <rule>` explains a finding. In a
+repository without the mise tasks, run it directly:
+
+```sh
+jactionlint --config-file node_modules/@chewygumxx/jactionlint-config/config.yaml \
+    --shellcheck-rcfile .shellcheckrc
+```
+
+- **Verify every `with:` and `secrets:` key against the called file.**
+  jactionlint runs offline, so a misspelt input of a remote reusable
+  workflow passes. Read its `on.workflow_call` at the ref you pin, as
+  [Shared workflows](./references/shared-workflows.md) shows.
+- **`mise run act`** runs `ci.yaml`, or the workflow `ACT_WORKFLOW`
+  names, in Docker as a push of `HEAD` against the working tree: a smoke
+  test, not a proof of GitHub's checkout, events or permissions. The
+  shared header and metadata syncs skip themselves there, by checking for
+  act's actor; a job of your own that writes anywhere does not.
 
 jactionlint-config sets the `correctness` profile. A repository needing
-more, such as self-hosted runner labels or a rule of the default
-profile, keeps a `.github/jactionlint.yaml` that extends it:
+more, such as self-hosted runner labels or a rule of the default profile,
+keeps a `.github/jactionlint.yaml` that extends it, which the shared CI
+supplies the package for:
 
 ```yaml
 extends:
     - ../node_modules/@chewygumxx/jactionlint-config/config.yaml
+self-hosted-runner:
+    labels:
+        - linux-arm
 rules:
     missing-timeout: error
 ```
 
 ## Gotchas
 
-- A reusable workflow called from another repository runs in the
-  caller's context: `github.*` is the caller's event, and a `uses: ./...`
-  path is the caller's checkout, so chewygumxx/.github's own workflows
-  reference its actions at `@v1`.
-- A job-level `if:` cannot read `env`; test `github.*`, `inputs.*`,
-  `needs.*` or `vars.*`.
-- `cond && 0 || 1` gives 1 when it means 0, as 0 is falsy: write it the
-  other way round, `cond && 1 || 0` with the condition negated.
+- A reusable workflow runs in its caller's context: `github.*` is the
+  caller's event, and a step's `uses: ./path` names a path in the
+  caller's checkout. So chewygumxx/.github's own workflows reference its
+  actions at `@v1`. A job's `uses: ./.github/workflows/x.yaml`, by
+  contrast, is the calling workflow's own repository and commit.
+- A job-level `if:` cannot read `env`, `secrets` or `matrix`; test
+  `github.*`, `inputs.*`, `needs.*` or `vars.*`.
+- `cond && 0 || 1` gives 1 when it means 0, as 0 is falsy: negate the
+  condition and write `cond && 1 || 0`.
 - A push made with `GITHUB_TOKEN`, such as the header sync's commit,
-  starts no further workflow run.
-- A job skipped by its `if:` passes a required status check; a job
-  whose `needs` failed is skipped too, unless its `if:` starts with
-  `!cancelled()`.
-- GitHub's runner fails to unpack an action from a repository holding a
-  symlink whose target is missing, such as one into `node_modules`.
+  starts no `push` workflow run.
+- A job skipped by its `if:` passes a required status check, and so does
+  a job skipped because one it needs failed. Gate a required check on the
+  outcome you mean.
+- A symlink into `node_modules`, or anything else missing from a fresh
+  checkout, can break the runner's unpacking of an action from that
+  repository: chewygumxx/.github makes such links at run time.
+
+## Sources
+
+`vendor/` holds the source of the tools at their pinned versions, from
+this package's vendir list: `vendor/jactionlint` (its rules, and `docs/`),
+`vendor/mise-action`, `vendor/checkout` and `vendor/chewygumxx-github`,
+chewygumxx/.github at `v1`. Run `mise run vendir` if they are missing, or
+read them on GitHub at the same tag.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

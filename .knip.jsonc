@@ -25,6 +25,7 @@
             "ignoreDependencies": [".+"]
         },
         "packages/common-config": {
+            "entry": ["skills/*/scripts/*.mjs", "test/**/*.test.mts"],
             "ignoreDependencies": [".+"]
         },
         "packages/validate-config": {

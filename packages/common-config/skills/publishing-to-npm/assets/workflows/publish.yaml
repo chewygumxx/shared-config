@@ -1,0 +1,90 @@
+# vim:set expandtab shiftwidth=4 filetype=yaml foldlevel=3:
+# SPDX-License-Identifier: GPL-3.0-only
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/packages/common-config/skills/publishing-to-npm/assets/workflows/publish.yaml
+#
+#
+
+# A template: copy it to .github/workflows/publish.yaml, keep one trigger,
+# and fill each <...>. The file name is what the trusted publisher names,
+# so renaming it later means trusting the new name.
+#
+# Publishes package.json's version to npm by trusted publishing: npm
+# exchanges this job's OIDC token for a credential good for this
+# repository and workflow alone, so no NPM_TOKEN exists, and signs a
+# provenance statement naming this run.
+
+name: Publish
+
+on:
+    # Either: a pushed tag v<version>, for a repository releasing by hand.
+    push:
+        tags:
+            - "v*"
+    # Or: a GitHub release, such as release-please's, which must be made
+    # with a GitHub App's or a person's token, as events made with
+    # GITHUB_TOKEN start no workflow.
+    release:
+        types:
+            - published
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    check:
+        # The repository's own check, read-only, before anything holds the
+        # credential; drop it if CI already gates the tagged commit.
+        uses: <the repository's check workflow, such as ./.github/workflows/check.yaml>
+
+    publish:
+        needs: check
+        runs-on: ubuntu-latest
+
+        # The credential lives in this job alone: grant it nothing else.
+        permissions:
+            contents: read
+            id-token: write
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            # Node 22.14 or later with npm 11.5.1 or later do the exchange
+            # and the signing; Node 24 ships one. A Bun repository still
+            # publishes with npm, as Bun cannot publish by OIDC: with mise,
+            # set up Bun here and run npm as `mise exec node@24 -- npm`.
+            - name: Setup Node
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  package-manager-cache: false
+
+            - name: Install
+              run: <a locked install, such as npm ci or bun install --frozen-lockfile>
+
+            # A tag or release that disagrees with package.json would
+            # publish a version nobody tagged.
+            - name: Check Version
+              env:
+                  TAG: ${{ github.event.release.tag_name || github.ref_name }}
+              run: |
+                  actual=$(node -p "require('./package.json').version")
+                  test "$actual" = "${TAG#v}" || { echo "::error::package.json is $actual, the tag is $TAG"; exit 1; }
+
+            # npm publish, live at once, needs a publisher made with
+            # --allow-publish; npm stage publish, held for approval with
+            # 2FA, any publisher allows. prepack builds the package first.
+            # The registry is named, so no .npmrc in the checkout redirects
+            # the credential.
+            - name: Publish
+              run: npm publish --registry https://registry.npmjs.org/

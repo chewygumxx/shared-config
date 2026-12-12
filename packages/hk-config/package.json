@@ -15,6 +15,7 @@
         "directory": "packages/hk-config"
     },
     "license": "GPL-3.0-only",
+    "type": "module",
     "exports": {
         ".": "./steps.pkl",
         "./steps.pkl": "./steps.pkl",

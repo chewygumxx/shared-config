@@ -37,6 +37,9 @@
         "packages/cspell-config": {
             "entry": ["test.js", "bin/*.js"]
         },
+        "packages/hk-config": {
+            "entry": ["test.js"]
+        },
         "packages/cz-commitlint": {
             "entry": ["test.js"]
         },

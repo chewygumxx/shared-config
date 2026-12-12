@@ -48,6 +48,7 @@
     "skills": [
         "npm:@chewygumxx/commitlint-config",
         "npm:@chewygumxx/cspell-config",
-        "npm:@chewygumxx/hk-config"
+        "npm:@chewygumxx/hk-config",
+        "npm:@chewygumxx/jactionlint-config"
     ]
 }

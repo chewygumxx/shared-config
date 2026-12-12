@@ -11,8 +11,8 @@
 # The shared standard checks: commitlint, the header sync, then this
 # repository's own `bun run check` against the commit it pushed, and the
 # metadata sync. The generic lint and format checks leave to `check` all
-# but zsh, as the repository's lockfile resolves @chewygumxx/hk-config. See
-# chewygumxx/.github for each part.
+# but zsh, as check-lints says it runs @chewygumxx/hk-config's lint steps.
+# See chewygumxx/.github for each part.
 #
 # The metadata sync runs once the METADATA_APP_CLIENT_ID variable is set,
 # as create-repo sets it unless told not to; until then it is skipped.
@@ -43,6 +43,7 @@ jobs:
         uses: chewygumxx/.github/.github/workflows/standard.yaml@v1
         with:
             check: true
+            check-lints: true
             metadata-sync: ${{ vars.METADATA_APP_CLIENT_ID != '' }}
             metadata-client-id: ${{ vars.METADATA_APP_CLIENT_ID }}
         secrets:

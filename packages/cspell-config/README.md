@@ -27,8 +27,8 @@ CSpell's defaults with the house vocabulary:
 - the words in [`en.utf-8.add`](./en.utf-8.add): tools, their authors and the
   repositories' own terms that cspell's dictionaries lack
 - vim modelines and `--diff-filter=` flags not checked
-- `.gitignore`d files, `LICENSE`s, lockfiles and compiled Vim spell files
-  skipped.
+- `.gitignore`d files, `LICENSE`s, lockfiles, vendir's among them, and
+  compiled Vim spell files skipped.
 
 ## Usage
 

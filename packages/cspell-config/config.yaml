@@ -27,6 +27,8 @@ ignorePaths:
     - "**/*.lock"
     - "**/package-lock.json"
     - "**/lazy-lock.json"
+    # vendir's lock records its sources' upstream commit titles.
+    - "**/vendir.lock.yml"
     - "**/*.spl"
 
 dictionaryDefinitions:

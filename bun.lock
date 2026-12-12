@@ -83,7 +83,7 @@
     },
     "packages/create-repo": {
       "name": "@chewygumxx/create-repo",
-      "version": "4.6.0",
+      "version": "4.6.1",
       "bin": {
         "create-repo": "bin/create-repo.js",
       },

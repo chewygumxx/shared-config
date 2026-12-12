@@ -66,6 +66,11 @@ beneath the repository's own `.markdownlint-cli2.jsonc`, so the rules that
 package ships apply without the repository naming them. The step needs that
 package installed, as the validation collection does.
 
+`emdash` runs `cgxx-lint-emdash`, which prints each em dash as
+`file:line:text` and, on GitHub Actions, also annotates it. The shared lint
+actions of [chewygumxx/.github](https://github.com/chewygumxx/.github) run
+it too, for repositories without this package.
+
 `hooks` holds the hooks a repository's `hk.pkl` takes whole: `check` and
 `fix`, which `mise run lint` and `mise run format` run; `pre-commit`, which
 lints the staged files, skipping the whole-project steps, which CI runs with

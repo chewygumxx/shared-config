@@ -11,7 +11,8 @@
 
 # Usage: cgxx-lint-emdash <file>...
 #
-# Fails on an em dash (U+2014) in any of the text files given.
+# Fails on an em dash (U+2014) in any of the text files given, printing
+# each as file:line:text. On GitHub Actions, it also annotates each one.
 
 set -eu
 
@@ -20,11 +21,25 @@ set -eu
 # U+2014 as UTF-8 bytes, so this file does not trip its own check.
 emdash=$(printf '\342\200\224')
 
+# Escapes a value for a workflow command property.
+escape() {
+    printf '%s' "$1" | sed -e 's/%/%25/g' -e 's/:/%3A/g' -e 's/,/%2C/g'
+}
+
 # grep exits 1 when it finds nothing, the only passing outcome.
 status=0
-grep -nIF -- "$emdash" "$@" || status=$?
+matches=$(grep -HnIF -- "$emdash" "$@") || status=$?
 case $status in
 0)
+    printf '%s\n' "$matches"
+    if [ "${GITHUB_ACTIONS-}" = true ]; then
+        printf '%s\n' "$matches" | while IFS= read -r match; do
+            file=$(escape "${match%%:*}")
+            rest=${match#*:}
+            printf '::error file=%s,line=%s,title=Em dash::%s\n' \
+                "$file" "${rest%%:*}" "Em dash (U+2014) is prohibited"
+        done
+    fi
     echo "Em dash (U+2014) found above; em dashes are prohibited." >&2
     exit 1
     ;;

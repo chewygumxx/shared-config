@@ -50,12 +50,13 @@ templates in `.templates/`. If scratch storage is tight, point `TMPDIR` at
 a writable location with room for the packed dependencies and a generated
 repository with its installed dependencies.
 
-When upgrading a linter, check the optional peers in
-`packages/hk-config/package.json` against the CLI resolved in `bun.lock`.
-Update the shared config or peer range where the new CLI requires it.
-`mise run lint --all --step lockfile` checks those ranges and the workspace
-versions. After changing a workspace manifest, refresh the root lockfile
-with `bun install --lockfile-only --ignore-scripts`.
+When upgrading a linter, check the peer ranges of the packages that run or
+configure it, such as hk-config's optional peers, against the CLI resolved
+in `bun.lock`. Update the shared config or peer range where the new CLI
+requires it. `mise run lint --all --step lockfile` checks every package's
+peer ranges against `bun.lock`, and the workspace versions. After changing
+a workspace manifest, refresh the root lockfile with
+`bun install --lockfile-only --ignore-scripts`.
 
 ## Add or compose a package
 

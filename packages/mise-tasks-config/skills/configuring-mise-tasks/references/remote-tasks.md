@@ -8,24 +8,24 @@
 # Remote tasks
 
 The one exception to TOML-only tasks: `act`, and any CI task that depends on
-a remote script referenced by a tag and fetched uncached. Such a task is
-a hidden remote file task, run by a visible wrapper that fetches it
-afresh each time, both in `other.task.toml`, as mise otherwise keeps its
-first copy past any move of the tag:
+a remote script referenced by a tag. Such a task names the script as its
+`file`, in `other.task.toml`, or extends the package's template that does,
+as the shipped `act` extends `cgxx:act`:
 
 ```toml
 [act]
 description = "Run CI locally"
-run         = "mise run --no-cache act-cached"
-
-[act-cached]
-description = "[Internal] Run CI locally"
 file        = "git::https://<host>/<owner>/<repo>.git//<path>?ref=<tag>"
-hide        = true
 ```
 
-`git::` file tasks need mise's `experimental` setting. Where a package
-ships the wrapper as a template, extend it in place of the `run`. Hooks
-never call a remote task.
+`git::` file tasks need mise's `experimental` setting. Hooks never call a
+remote task.
+
+mise keeps its first copy of the script until `mise cache clear`, keyed by
+the URL and `ref`, so a moved tag such as `v1` is not fetched again by
+itself. Run `mise run --no-cache act` to fetch it afresh once, or set
+`MISE_TASK_REMOTE_NO_CACHE=1` (the `task.remote_no_cache` setting) to fetch
+it on every run. The shipped task passes neither, so a run needs no
+network for the script; do not wrap it in one that does.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

@@ -24,12 +24,13 @@
 //     "ref": "v{version}", "from": "mise:hk" }
 //
 // `from` gives {version}: `mise:<tool>` the version mise pins for a tool,
-// `mise` mise's own min_version, and `npm:<package>` the version installed.
+// `mise` the newest min_version of the repository's own mise configuration,
+// and `npm:<package>` the version installed.
 // The repository's own sources replace a package's at the same path.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 
 const configPath = ".config/vendir.yml";
 const lockPath = ".config/vendir.lock.yml";
@@ -171,11 +172,17 @@ function resolver(root) {
             if (!version) throw new Error(`mise pins no version of ${name}`);
             return version;
         },
+        // Only the repository's own configuration counts: a global one,
+        // such as a user's ~/.config/mise/config.toml, differs between
+        // machines and CI, and would make the generated file differ too.
         mise() {
             /** @type {{ path: string }[]} */
             const files = JSON.parse(mise(["config", "ls", "--json"]));
+            const base = resolve(root);
             let found = "";
             for (const { path } of files) {
+                const inside = relative(base, path);
+                if (inside.startsWith("..") || isAbsolute(inside)) continue;
                 if (!path.endsWith(".toml") || !existsSync(path)) continue;
                 /** @type {any} */
                 const config = Bun.TOML.parse(readFileSync(path, "utf8"));

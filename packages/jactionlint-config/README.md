@@ -78,4 +78,14 @@ A repository still on actionlint's `.github/actionlint.yaml` keeps it: the
 `jactionlint` step reads it with the `correctness` profile, as it sets none.
 Rename it to `.github/jactionlint.yaml` and extend this file to move on.
 
+## Skill and sources
+
+The `composing-github-workflows` skill, under `skills/`, explains to an agent
+how a chewygumxx repository composes its CI from the reusable workflows and
+actions of [chewygumxx/.github](https://github.com/chewygumxx/.github), and
+how to write workflows that pass jactionlint. This package's `vendir` list
+declares the sources of jactionlint, at the version mise pins, and of
+`jdx/mise-action` and `actions/checkout`, at the majors the workflows use,
+for [`@chewygumxx/vendir-config`](./../vendir-config).
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

@@ -18,7 +18,8 @@
         "./config.yaml": "./config.yaml"
     },
     "files": [
-        "config.yaml"
+        "config.yaml",
+        "skills"
     ],
     "publishConfig": {
         "access": "public",

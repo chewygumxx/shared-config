@@ -26,7 +26,9 @@ holds in its own files only what is particular to it. Keeping it working
 is mostly keeping those pins moving together. To create one, consult the
 scaffolder's skill, if installed. For its tasks, its lint steps and
 hooks, its generated configuration files and its commit messages,
-consult the skill of the package that ships each, if installed.
+consult the skill of the package that ships each, if installed; to
+publish its package to npm, or release one, `publishing-to-npm`, which
+this collection ships beside this skill.
 
 ## What the repository holds
 
@@ -87,12 +89,6 @@ Work in it with `mise install` once, then `mise run check` and
   later than the workerd inside `@cloudflare/vitest-plugin` supports, so
   bump them together. Deploys are skipped until both the variable
   `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN` are set.
-- **typescript with publish** stages a version on a pushed `v<version>`
-  tag that matches `package.json`, by npm trusted publishing; the
-  maintainer approves it on npmjs.com. A new package's first version is
-  published by hand with the maintainer's 2FA and `--provenance=false`;
-  only then can its trusted publisher, naming the repository and
-  `publish.yaml`, be added.
 
 ## Gotchas
 

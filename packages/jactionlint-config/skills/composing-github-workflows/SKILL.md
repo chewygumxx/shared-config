@@ -71,6 +71,7 @@ jobs:
         uses: chewygumxx/.github/.github/workflows/standard.yaml@v1
         with:
             check: true
+            check-lints: true
             metadata-sync: ${{ vars.METADATA_APP_CLIENT_ID != '' }}
             metadata-client-id: ${{ vars.METADATA_APP_CLIENT_ID }}
         secrets:
@@ -88,11 +89,13 @@ repository's `check` package script run against the commit it pushed.
   lockfile and the repository's commitlint configuration. A repository
   with no `package.json`, such as a dotfiles repository, sets
   `check: false` and `commitlint: false`, and is linted by `lint-format`.
-- **A managed repository is linted by its own `check`.** When its
-  lockfile resolves `@chewygumxx/hk-config`, `lint-format` leaves every
-  lint but zsh to the `check` script. That only holds if `check` runs hk,
-  as `mise run check` does, and something runs it: `check: true`, or a job
-  of the repository's own, such as one varying its script for releases.
+- **`check-lints: true` hands the lints to `check`.** It tells
+  `lint-format` that the `check` script runs `@chewygumxx/hk-config`'s
+  lint steps, as `mise run check` does, so only the zsh lint runs there.
+  Set it only when that holds, all the steps and not a subset, and
+  something runs `check`: `check: true`, or a job of the repository's
+  own, such as one varying its script for releases. Without it, every
+  lint runs in both.
 - **The caller owns triggers, `permissions` and `concurrency`.** Grant
   the union of what the called jobs need, as above; each narrows its own.
   Keep `cancel-in-progress: false`: a newer run must not interrupt the

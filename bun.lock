@@ -124,7 +124,7 @@
     },
     "packages/hk-config": {
       "name": "@chewygumxx/hk-config",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "bin": {
         "cgxx-lint-emdash": "bin/cgxx-lint-emdash",
         "cgxx-lint-packages": "bin/cgxx-lint-packages",
@@ -245,7 +245,7 @@
     },
     "packages/validate-config": {
       "name": "@chewygumxx/validate-config",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "dependencies": {
         "@arethetypeswrong/cli": "0.18.5",
         "@biomejs/biome": "2.6.9",
@@ -253,7 +253,7 @@
         "@chewygumxx/commitlint-config": "1.4.0",
         "@chewygumxx/cspell-config": "1.2.0",
         "@chewygumxx/editorconfig-checker-config": "1.1.0",
-        "@chewygumxx/hk-config": "0.7.0",
+        "@chewygumxx/hk-config": "0.8.0",
         "@chewygumxx/jactionlint-config": "0.1.0",
         "@chewygumxx/markdownlint-cli2-config": "1.2.0",
         "@chewygumxx/prettier-config": "1.0.1",

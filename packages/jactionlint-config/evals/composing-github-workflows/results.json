@@ -1,0 +1,1174 @@
+{
+    "outputs": [
+        {
+            "iteration": 1,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "fix-run-scripts",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 64582,
+            "seconds": 25,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "fix-run-scripts",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 44688,
+            "seconds": 28,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": false
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "new-repo-ci",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 162087,
+            "seconds": 51,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "new-repo-ci",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 910147,
+            "seconds": 177,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": false
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": false
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "add-deploy-job",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 137144,
+            "seconds": 55,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": false
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                },
+                {
+                    "id": "A8",
+                    "passed": false
+                },
+                {
+                    "id": "A9",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "add-deploy-job",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 92228,
+            "seconds": 37,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": false
+                },
+                {
+                    "id": "A5",
+                    "passed": false
+                },
+                {
+                    "id": "A6",
+                    "passed": false
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                },
+                {
+                    "id": "A8",
+                    "passed": false
+                },
+                {
+                    "id": "A9",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "fix-run-scripts",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 77342,
+            "seconds": 21,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": false
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "fix-run-scripts",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 61727,
+            "seconds": 16,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": false
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "new-repo-ci",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 379847,
+            "seconds": 84,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": false
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "new-repo-ci",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 3434105,
+            "seconds": 295,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": false
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "add-deploy-job",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 107067,
+            "seconds": 30,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                },
+                {
+                    "id": "A8",
+                    "passed": true
+                },
+                {
+                    "id": "A9",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 1,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "add-deploy-job",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 253761,
+            "seconds": 126,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": false
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": false
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                },
+                {
+                    "id": "A8",
+                    "passed": false
+                },
+                {
+                    "id": "A9",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "fix-run-scripts",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 100323,
+            "seconds": 69,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": false
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "fix-run-scripts",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 74144,
+            "seconds": 69,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "new-repo-ci",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 658549,
+            "seconds": 162,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "new-repo-ci",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 267821,
+            "seconds": 95,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": false
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": false
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "add-deploy-job",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 196148,
+            "seconds": 80,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                },
+                {
+                    "id": "A8",
+                    "passed": false
+                },
+                {
+                    "id": "A9",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "codex",
+            "client_version": "codex-cli 0.172.0",
+            "model": "gpt-6-luna",
+            "case": "add-deploy-job",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 122253,
+            "seconds": 75,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": false
+                },
+                {
+                    "id": "A5",
+                    "passed": false
+                },
+                {
+                    "id": "A6",
+                    "passed": false
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                },
+                {
+                    "id": "A8",
+                    "passed": false
+                },
+                {
+                    "id": "A9",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "fix-run-scripts",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 79776,
+            "seconds": 30,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": false
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "fix-run-scripts",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 116224,
+            "seconds": 40,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": false
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "new-repo-ci",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 248774,
+            "seconds": 74,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "new-repo-ci",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 1302104,
+            "seconds": 299,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "add-deploy-job",
+            "arm": "with",
+            "status": "ok",
+            "loaded_skill": true,
+            "tokens": 332719,
+            "seconds": 87,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": true
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": true
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                },
+                {
+                    "id": "A8",
+                    "passed": true
+                },
+                {
+                    "id": "A9",
+                    "passed": true
+                }
+            ]
+        },
+        {
+            "iteration": 2,
+            "client": "claude",
+            "client_version": "2.1.332 (Claude Code)",
+            "model": "claude-haiku-5-5",
+            "case": "add-deploy-job",
+            "arm": "without",
+            "status": "ok",
+            "loaded_skill": false,
+            "tokens": 122311,
+            "seconds": 35,
+            "grades": [
+                {
+                    "id": "A1",
+                    "passed": true
+                },
+                {
+                    "id": "A2",
+                    "passed": true
+                },
+                {
+                    "id": "A3",
+                    "passed": true
+                },
+                {
+                    "id": "A4",
+                    "passed": false
+                },
+                {
+                    "id": "A5",
+                    "passed": true
+                },
+                {
+                    "id": "A6",
+                    "passed": false
+                },
+                {
+                    "id": "A7",
+                    "passed": true
+                },
+                {
+                    "id": "A8",
+                    "passed": false
+                },
+                {
+                    "id": "A9",
+                    "passed": true
+                }
+            ]
+        }
+    ],
+    "triggers": [
+        {
+            "iteration": 2,
+            "model": "gpt-6-luna",
+            "query": "t2-setup",
+            "run": "t2-setup",
+            "status": "ok",
+            "loaded_skill": true
+        },
+        {
+            "iteration": 2,
+            "model": "gpt-6-luna",
+            "query": "t4-dependabot",
+            "run": "t4-dependabot",
+            "status": "ok",
+            "loaded_skill": true
+        },
+        {
+            "iteration": 2,
+            "model": "gpt-6-luna",
+            "query": "t1-deploy",
+            "run": "t1-deploy",
+            "status": "ok",
+            "loaded_skill": true
+        },
+        {
+            "iteration": 2,
+            "model": "gpt-6-luna",
+            "query": "t3-shellcheck",
+            "run": "t3-shellcheck",
+            "status": "ok",
+            "loaded_skill": true
+        },
+        {
+            "iteration": 2,
+            "model": "gpt-6-luna",
+            "query": "n2-test",
+            "run": "n2-test",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 2,
+            "model": "gpt-6-luna",
+            "query": "n1-dockerfile",
+            "run": "n1-dockerfile",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 2,
+            "model": "claude-haiku-5-5",
+            "query": "t2-setup",
+            "run": "t2-setup",
+            "status": "ok",
+            "loaded_skill": true
+        },
+        {
+            "iteration": 2,
+            "model": "claude-haiku-5-5",
+            "query": "t1-deploy",
+            "run": "t1-deploy",
+            "status": "ok",
+            "loaded_skill": true
+        },
+        {
+            "iteration": 2,
+            "model": "claude-haiku-5-5",
+            "query": "t4-dependabot",
+            "run": "t4-dependabot",
+            "status": "ok",
+            "loaded_skill": true
+        },
+        {
+            "iteration": 2,
+            "model": "claude-haiku-5-5",
+            "query": "n2-test",
+            "run": "n2-test",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 2,
+            "model": "claude-haiku-5-5",
+            "query": "t3-shellcheck",
+            "run": "t3-shellcheck",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 2,
+            "model": "claude-haiku-5-5",
+            "query": "n1-dockerfile",
+            "run": "n1-dockerfile",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 3,
+            "model": "claude-haiku-5-5",
+            "query": "fix-run-scripts",
+            "run": "fix-run-scripts-2",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 3,
+            "model": "claude-haiku-5-5",
+            "query": "fix-run-scripts",
+            "run": "fix-run-scripts-3",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 3,
+            "model": "claude-haiku-5-5",
+            "query": "n2-test",
+            "run": "n2-test-2",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 3,
+            "model": "claude-haiku-5-5",
+            "query": "t3-shellcheck",
+            "run": "t3-shellcheck-3",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 3,
+            "model": "claude-haiku-5-5",
+            "query": "t3-shellcheck",
+            "run": "t3-shellcheck-2",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 3,
+            "model": "claude-haiku-5-5",
+            "query": "n2-test",
+            "run": "n2-test-1",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 3,
+            "model": "claude-haiku-5-5",
+            "query": "t3-shellcheck",
+            "run": "t3-shellcheck-1",
+            "status": "ok",
+            "loaded_skill": false
+        },
+        {
+            "iteration": 3,
+            "model": "claude-haiku-5-5",
+            "query": "fix-run-scripts",
+            "run": "fix-run-scripts-1",
+            "status": "ok",
+            "loaded_skill": false
+        }
+    ]
+}

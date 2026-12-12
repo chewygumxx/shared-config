@@ -1,0 +1,35 @@
+{
+    "skill_name": "composing-github-workflows",
+    "queries": [
+        {
+            "id": "n1-dockerfile",
+            "should_trigger": false,
+            "query": "write a Dockerfile for the worker so we can run it locally"
+        },
+        {
+            "id": "n2-test",
+            "should_trigger": false,
+            "query": "src/index.test.ts fails in CI with \"expected 3, received 2\". can you fix the test or the code?"
+        },
+        {
+            "id": "t1-deploy",
+            "should_trigger": true,
+            "query": "add a deploy job to our CI after the checks, it should run `mise run deploy` on main"
+        },
+        {
+            "id": "t2-setup",
+            "should_trigger": true,
+            "query": "set up GitHub Actions for this repo like my others"
+        },
+        {
+            "id": "t3-shellcheck",
+            "should_trigger": true,
+            "query": "CI's lint fails on .github/workflows/preview.yaml: `SC2086:info: Double quote to prevent globbing and word splitting` in the build step. fix it"
+        },
+        {
+            "id": "t4-dependabot",
+            "should_trigger": true,
+            "query": "dependabot never opens PRs for our github actions versions, can you sort out the config"
+        }
+    ]
+}

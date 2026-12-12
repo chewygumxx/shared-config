@@ -82,6 +82,8 @@ function runBin(argv, env = {}) {
                 PATH: `${bin}:/usr/bin:/bin`,
                 METADATA_APP_PRIVATE_KEY: "not for children",
                 RELEASE_APP_PRIVATE_KEY: "not for children",
+                // The entry point under test, never the latest on npm.
+                CREATE_REPO_LATEST_CHECK: "0",
                 ...env,
             },
         });

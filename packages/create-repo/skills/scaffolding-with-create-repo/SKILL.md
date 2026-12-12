@@ -50,6 +50,11 @@ bun create @chewygumxx/repo my-tool \
 - **Always pass `--with`** for `typescript`: `''` for a private package,
   `publish` for a published one.
 - **`--dry-run`** does everything locally and prints the GitHub commands.
+- **The latest version runs.** bunx can serve a cached older version for
+  hours after a release, so create-repo asks npm first and, when it is
+  behind, says so and runs the latest in its place. If npm cannot answer
+  it warns and goes on. A repository's first commit names the version
+  that made it.
 - **Scopes** are the repository's commit scopes, `name` or
   `name:Full Name`.
 

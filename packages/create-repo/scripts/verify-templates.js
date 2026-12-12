@@ -94,6 +94,8 @@ try {
         GIT_COMMITTER_EMAIL: "create-repo@example.com",
         // Vendored sources are not needed to check a repository.
         CGXX_VENDIR_SYNC: "0",
+        // The CLI checked is this one, never the latest on npm.
+        CREATE_REPO_LATEST_CHECK: "0",
     };
     let tarball = values.tarball && resolve(values.tarball);
     if (!tarball) {

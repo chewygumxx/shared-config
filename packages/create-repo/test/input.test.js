@@ -55,7 +55,12 @@ function runWithKeyCommand(args, { name = "x", owner = "e", env } = {}) {
                 "--metadata-key-command",
                 `touch ${marker}; echo k`,
             ],
-            { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env },
+            {
+                encoding: "utf8",
+                stdio: ["ignore", "pipe", "pipe"],
+                // The entry point under test, never the latest on npm.
+                env: { ...(env ?? process.env), CREATE_REPO_LATEST_CHECK: "0" },
+            },
         );
         return { result, ran: existsSync(marker) };
     } finally {

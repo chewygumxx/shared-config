@@ -46,6 +46,15 @@ metadata App's.
 
 Run with `npm create` instead, it still needs Bun: the CLI runs on it.
 
+`bun create` runs the version bunx has cached as the package's latest,
+which bunx does not check against npm again for some time, so a release's
+fixes could go unused for hours. The CLI asks npm for its latest version
+first and, when that is newer, runs it in its own place with the same
+arguments, through `bun x @chewygumxx/create-repo@<version>`. If npm
+cannot answer within five seconds, it warns and goes on. It asks the
+registry `NPM_CONFIG_REGISTRY` names, npm's by default, and
+`CREATE_REPO_LATEST_CHECK=0` turns the check off.
+
 ## The templates
 
 | Template     | For                                                       |

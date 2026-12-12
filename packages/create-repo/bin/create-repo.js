@@ -16,11 +16,13 @@
 // repository, sets the metadata App variable and secret, and pushes. See the
 // README.
 
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { text } from "node:stream/consumers";
 import { notTemplate, parseOptions, UsageError } from "../lib/args.js";
 import { disableMetadataSync, init, recordWords } from "../lib/init.js";
 import { APPS, childEnv, loadEnvFile, resolveKey } from "../lib/key.js";
+import { newerVersion, PACKAGE_NAME, relaunch } from "../lib/latest.js";
 import { checkTarget, checkTools, METADATA_REPO } from "../lib/preflight.js";
 import {
     completeAnswers,
@@ -415,7 +417,42 @@ async function main(argv) {
     return 0;
 }
 
-main(process.argv.slice(2)).then(
+/**
+ * Runs main, or the latest version in this one's place when npm has a newer
+ * one than bunx cached as `@latest`.
+ * @param {string[]} argv
+ * @returns {Promise<number>}
+ */
+async function start(argv) {
+    const latest = await newerVersion({
+        name: PACKAGE_NAME,
+        version: VERSION,
+        env: process.env,
+    });
+    if (!latest) return main(argv);
+    console.error(
+        `${PACKAGE_NAME} ${VERSION} is not the latest; running ${latest}.`,
+    );
+    const command = relaunch({
+        name: PACKAGE_NAME,
+        latest,
+        argv,
+        env: process.env,
+        bun: process.execPath,
+    });
+    const child = spawnSync(command.file, command.args, {
+        stdio: "inherit",
+        env: command.env,
+    });
+    if (child.error) {
+        console.error(
+            `Could not run ${PACKAGE_NAME}@${latest}: ${child.error.message}`,
+        );
+    }
+    return child.status ?? 1;
+}
+
+start(process.argv.slice(2)).then(
     (code) => {
         process.exitCode = code;
     },

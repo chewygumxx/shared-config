@@ -21,11 +21,11 @@ tags:
 
 # @chewygumxx/editorconfig-checker-config
 
-editorconfig-checker's defaults with the indent size check off, as the shared
-CI's `-disable-indent-size` has it: YAML sequences, Markdown list
-continuations and verbatim licence text break it legitimately, and the
-formatters own indentation. Indent style, charset, line endings, trailing
-whitespace and final newlines are still checked.
+editorconfig-checker's defaults with the indent size check off, which the
+shared CI of chewygumxx/.github takes from this package: YAML sequences,
+Markdown list continuations and verbatim licence text break it
+legitimately, and the formatters own indentation. Indent style, charset,
+line endings, trailing whitespace and final newlines are still checked.
 
 ## Usage
 

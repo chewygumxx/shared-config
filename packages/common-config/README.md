@@ -40,10 +40,17 @@ configuration, CLI and skill is where it would be as a dependency of the
 repository's own. The members' versions move with the collection: a
 release of a member releases the collection with its new pin.
 
-The collection's own skill, `maintaining-bun-repositories`, under
-`skills/`, tells an agent how a repository the scaffolder set up fits
-together and is kept working: its collections and pins, bumping them and
-hk, Dependabot's majors, and checks that fail in CI alone.
+The collection's own skills, under `skills/`:
+
+- `maintaining-bun-repositories` tells an agent how a repository the
+  scaffolder set up fits together and is kept working: its collections
+  and pins, bumping them and hk, Dependabot's majors, and checks that
+  fail in CI alone.
+- `publishing-to-npm` publishes any npm package from GitHub Actions by
+  trusted publishing, with provenance: the first version by hand, the
+  publisher made with `npm trust`, the release workflow, and a script
+  that checks a package before it is published and the exact version
+  after.
 
 The repository scaffolder, [`@chewygumxx/create-repo`](./../create-repo),
 joins once it ships checks of a repository's conformity. Its templates

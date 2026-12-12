@@ -67,4 +67,10 @@ Add a source to the repository's `package.json` `vendir` list, then run
 `mise run vendir`. Prefer a tag that follows a pin through `from` to a
 fixed `ref`, so the source moves with the dependency.
 
+When the sync fails with `Unable to resolve symlink`, the source commits
+a link vendir cannot follow, usually into a `node_modules/` the checkout
+lacks, such as another chewygumxx repository's `.config/mise/conf.d/`
+links. Give the source `"excludePaths": [".config/mise/conf.d/**"]`,
+vendir's globs of the paths to leave out.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

@@ -46,6 +46,20 @@ count, so the file comes out the same on every machine and in CI. A source of
 the repository's own replaces a package's at the same path. Each
 configuration package declares the sources of the tools it configures.
 
+`excludePaths`, as vendir has it, leaves paths out of a checkout. vendir
+refuses a link it cannot resolve, so a repository that commits links into
+its own `node_modules/`, such as the `conf.d/` links of a chewygumxx
+repository, needs them left out:
+
+```json
+{
+    "path": "dotfiles",
+    "git": "https://github.com/chewygumxx/dotfiles",
+    "ref": "main",
+    "excludePaths": [".config/mise/conf.d/**"]
+}
+```
+
 | Command | Does |
 | --- | --- |
 | `cgxx-vendir generate` | writes `.config/vendir.yml`, keeping its leading comments |

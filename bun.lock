@@ -30,13 +30,13 @@
     },
     "packages/build-config": {
       "name": "@chewygumxx/build-config",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "dependencies": {
         "@chewygumxx/commitlint-config": "1.4.0",
         "@chewygumxx/compose-config": "0.1.0",
         "@chewygumxx/cz-commitlint": "1.0.2",
         "@chewygumxx/mise-tasks-config": "0.7.0",
-        "@chewygumxx/vendir-config": "0.1.0",
+        "@chewygumxx/vendir-config": "0.1.1",
         "@chewygumxx/worktrunk-config": "0.3.1",
         "commitizen": "4.3.2",
         "cz-git": "1.14.1",
@@ -93,7 +93,7 @@
     },
     "packages/cspell-config": {
       "name": "@chewygumxx/cspell-config",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "bin": {
         "cgxx-cspell-words": "bin/cgxx-cspell-words.js",
       },
@@ -124,7 +124,7 @@
     },
     "packages/hk-config": {
       "name": "@chewygumxx/hk-config",
-      "version": "0.6.1",
+      "version": "0.7.0",
       "bin": {
         "cgxx-lint-emdash": "bin/cgxx-lint-emdash",
         "cgxx-lint-packages": "bin/cgxx-lint-packages",
@@ -164,7 +164,7 @@
     },
     "packages/markdownlint-cli2-config": {
       "name": "@chewygumxx/markdownlint-cli2-config",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "devDependencies": {
         "markdownlint": "^0.42.2",
       },
@@ -194,7 +194,7 @@
     },
     "packages/remark-preset": {
       "name": "@chewygumxx/remark-preset",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "dependencies": {
         "remark-frontmatter": "^5.0.0",
         "remark-gfm": "^4.0.1",
@@ -245,19 +245,19 @@
     },
     "packages/validate-config": {
       "name": "@chewygumxx/validate-config",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "dependencies": {
         "@arethetypeswrong/cli": "0.18.5",
         "@biomejs/biome": "2.6.9",
         "@chewygumxx/biome-config": "1.4.0",
         "@chewygumxx/commitlint-config": "1.4.0",
-        "@chewygumxx/cspell-config": "1.1.1",
+        "@chewygumxx/cspell-config": "1.2.0",
         "@chewygumxx/editorconfig-checker-config": "1.1.0",
-        "@chewygumxx/hk-config": "0.6.1",
+        "@chewygumxx/hk-config": "0.7.0",
         "@chewygumxx/jactionlint-config": "0.1.0",
-        "@chewygumxx/markdownlint-cli2-config": "1.1.0",
+        "@chewygumxx/markdownlint-cli2-config": "1.2.0",
         "@chewygumxx/prettier-config": "1.0.1",
-        "@chewygumxx/remark-preset": "1.1.0",
+        "@chewygumxx/remark-preset": "1.2.0",
         "@chewygumxx/shellcheck-config": "1.1.0",
         "@chewygumxx/tombi-config": "0.0.2",
         "@chewygumxx/tsconfig": "1.0.1",
@@ -276,7 +276,7 @@
     },
     "packages/vendir-config": {
       "name": "@chewygumxx/vendir-config",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "bin": {
         "cgxx-vendir": "bin/cgxx-vendir.js",
       },

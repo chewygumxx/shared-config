@@ -51,7 +51,8 @@ consult the skill of the package that ships each, if installed.
   committed, and never edited by hand.
 - `.github/workflows/ci.yaml` calls the shared `standard.yaml` with
   `check: true`, which runs the repository's own `check` after the
-  header sync; `release-please.yaml` proposes releases.
+  header sync, and `check-lints: true`, which leaves the lints to it;
+  `release-please.yaml` proposes releases.
 - `vendor/`, the pinned tools' source, and `.agents/skills/` and
   `.claude/skills/`, the linked skills, are ignored and rebuilt by setup.
 

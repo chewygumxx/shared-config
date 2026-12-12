@@ -76,6 +76,13 @@ shared file. ShellCheck and editorconfig-checker cannot extend one, so
 shared file and the repository's own additions: never edit them, but
 consult the skill on overlaying shared configurations, if installed.
 
+The `markdownlint` step passes markdownlint-cli2 the base options of
+`@chewygumxx/markdownlint-cli2-config` with `--config`, beneath the
+repository's own `.markdownlint-cli2.jsonc`. They load the custom rules
+that package ships, such as `relative-link-prefix`, so never list those
+in `customRules`; turn one off with `"relative-link-prefix": false`
+beside `extends` in the repository's `config`.
+
 ## Amend the module, not `super`
 
 hk evaluates Pkl itself, and `super` on the module's hidden properties

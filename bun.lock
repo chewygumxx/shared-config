@@ -83,7 +83,7 @@
     },
     "packages/create-repo": {
       "name": "@chewygumxx/create-repo",
-      "version": "4.4.7",
+      "version": "4.5.0",
       "bin": {
         "create-repo": "bin/create-repo.js",
       },
@@ -160,7 +160,7 @@
     },
     "packages/jactionlint-config": {
       "name": "@chewygumxx/jactionlint-config",
-      "version": "0.1.0",
+      "version": "0.2.0",
     },
     "packages/markdownlint-cli2-config": {
       "name": "@chewygumxx/markdownlint-cli2-config",
@@ -245,7 +245,7 @@
     },
     "packages/validate-config": {
       "name": "@chewygumxx/validate-config",
-      "version": "0.2.3",
+      "version": "0.3.0",
       "dependencies": {
         "@arethetypeswrong/cli": "0.18.5",
         "@biomejs/biome": "2.6.9",
@@ -254,7 +254,7 @@
         "@chewygumxx/cspell-config": "1.2.0",
         "@chewygumxx/editorconfig-checker-config": "1.1.0",
         "@chewygumxx/hk-config": "0.8.0",
-        "@chewygumxx/jactionlint-config": "0.1.0",
+        "@chewygumxx/jactionlint-config": "0.2.0",
         "@chewygumxx/markdownlint-cli2-config": "1.2.0",
         "@chewygumxx/prettier-config": "1.0.1",
         "@chewygumxx/remark-preset": "1.2.0",

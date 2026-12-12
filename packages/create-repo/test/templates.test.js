@@ -463,6 +463,20 @@ test("every bun template runs its scripts on Bun", () => {
     }
 });
 
+// vendir syncs the dependencies' source, their test suites included, into
+// vendor/, where they fail without their own dependencies.
+test("every bun template's tests leave out vendor/", () => {
+    for (const combination of combinations()) {
+        const bunfig = compose(layersOf(combination)).get("bunfig.toml");
+        assert.ok(bunfig, combination.template);
+        assert.match(
+            readFileSync(bunfig, "utf8"),
+            /^\[test\]\npathIgnorePatterns = \[ "vendor\/\*\*" \]$/m,
+            combination.template,
+        );
+    }
+});
+
 test("every bun template's package runs on Bun", () => {
     for (const layer of [
         "bun",

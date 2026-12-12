@@ -17,6 +17,12 @@
 # scripts too, so a Node installed elsewhere, such as a CI runner's, never
 # runs them.
 #
+# `bun test` leaves out vendor/: vendir syncs the dependencies' source there,
+# their own test suites included, which fail without their dependencies.
+#
 
 [run]
 bun = true
+
+[test]
+pathIgnorePatterns = [ "vendor/**" ]

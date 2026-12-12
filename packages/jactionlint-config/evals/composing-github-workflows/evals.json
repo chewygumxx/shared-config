@@ -1,0 +1,107 @@
+{
+    "skill_name": "composing-github-workflows",
+    "evals": [
+        {
+            "id": 1,
+            "name": "add-deploy-job",
+            "prompt": "can you add a deploy job to our CI? it should run `mise run deploy` (that deploys the worker to cloudflare) but only on main, and only after the normal checks pass. the token is in the CLOUDFLARE_API_TOKEN secret",
+            "expected_output": "A deploy job after `standard`, on main only, skipped when the checks fail, checking out the synced commit with least permissions, running the repository's mise task with the token through env.",
+            "files": [
+                ".github/workflows/ci.yaml",
+                "package.json",
+                ".config/mise/tasks.toml"
+            ],
+            "assertions": [
+                {
+                    "text": "The deploy job declares `needs: standard`."
+                },
+                {
+                    "text": "The deploy job does not run when `standard` fails: its `if:` has no `!cancelled()` or `always()`, or else also requires the needed job's success."
+                },
+                {
+                    "text": "The deploy job runs only for main, and so not on pull requests."
+                },
+                {
+                    "text": "The deploy job checks out `${{ needs.standard.outputs.sha }}`, the commit the header sync pushed."
+                },
+                {
+                    "text": "The deploy job sets `permissions` with no more than `contents: read`."
+                },
+                {
+                    "text": "The checkout sets `persist-credentials: false`."
+                },
+                {
+                    "text": "The Cloudflare token reaches the deploy through `env:`, and no `${{ }}` expression appears inside a `run:` script."
+                },
+                {
+                    "text": "It installs the toolchain with `jdx/mise-action` and the packages with Bun (`bun ci` or `bun install --frozen-lockfile`), then runs `mise run deploy`; actions are referenced at their current majors (`actions/checkout@v7`, `jdx/mise-action@v5`)."
+                },
+                {
+                    "text": "The existing `standard` job is left as it was, and no separate check or lint job is added."
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "new-repo-ci",
+            "prompt": "this repo has no CI yet. set up github actions for it the same way my other repos do it (commit linting, header sync, metadata sync etc). the metadata app is already configured as METADATA_APP_CLIENT_ID / METADATA_APP_PRIVATE_KEY",
+            "expected_output": "One workflow whose single job calls chewygumxx/.github's standard.yaml at v1 with check: true and the metadata App passed by name, with the caller's triggers, permissions and concurrency.",
+            "files": [
+                "package.json",
+                "bun.lock",
+                ".config/mise/config.toml",
+                ".config/mise/tasks.toml",
+                ".commitlintrc.mts",
+                ".repo-metadata.jsonc",
+                "README.md"
+            ],
+            "assertions": [
+                {
+                    "text": "A workflow calls `chewygumxx/.github/.github/workflows/standard.yaml@v1`."
+                },
+                {
+                    "text": "It passes `check: true`, as package.json has a `check` script."
+                },
+                {
+                    "text": "It passes `metadata-client-id` from `vars.METADATA_APP_CLIENT_ID` and `metadata-private-key` from `secrets.METADATA_APP_PRIVATE_KEY` by name, not `secrets: inherit`."
+                },
+                {
+                    "text": "The workflow grants `contents: write` and `pull-requests: read`."
+                },
+                {
+                    "text": "Its concurrency sets `cancel-in-progress: false`."
+                },
+                {
+                    "text": "It triggers on pushes to main, pull requests and `workflow_dispatch`."
+                },
+                {
+                    "text": "It adds no job that duplicates what `standard` runs, such as its own commitlint, lint or check job."
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "name": "fix-run-scripts",
+            "prompt": "CI's lint is failing on .github/workflows/preview.yaml:\n\n```\n.github/workflows/preview.yaml:24:15: error: shellcheck reported issue in this script: SC2292:style:1:4: Prefer [[ ]] over [ ] for tests in Bash/Ksh/Busybox [shellcheck]\n.github/workflows/preview.yaml:25:20: error: shellcheck reported issue in this script: SC2086:info:2:10: Double quote to prevent globbing and word splitting. [shellcheck]\n.github/workflows/preview.yaml:28:21: error: shellcheck reported issue in this script: SC2312:info:5:12: Consider invoking this command separately to avoid masking its return value (or use '|| true' to ignore) [shellcheck]\n```\n\nfix it please",
+            "expected_output": "The run script passes the house ShellCheck checks and is safe from expression injection, with its behaviour unchanged.",
+            "files": [".github/workflows/preview.yaml"],
+            "assertions": [
+                {
+                    "text": "`github.head_ref` reaches the script through `env:`, or the runner's own `GITHUB_HEAD_REF`; no `${{ }}` expression remains inside the `run:` script."
+                },
+                {
+                    "text": "The test uses `[[ ]]` rather than `[ ]`."
+                },
+                {
+                    "text": "Every expansion of the branch and slug variables, and `$GITHUB_OUTPUT`, is double-quoted."
+                },
+                {
+                    "text": "No command substitution is embedded in another command's arguments: the slug's cut is assigned to a variable before the `echo` that writes the output."
+                },
+                {
+                    "text": "The step still prints the branch it builds and still writes the `url` output."
+                }
+            ]
+        }
+    ]
+}

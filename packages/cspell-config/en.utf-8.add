@@ -61,6 +61,8 @@ monorepository
 moxide
 mvdan
 nocorrect
+noprofile
+norc
 npmjs
 nullary
 nvim

@@ -23,5 +23,23 @@
     "publishConfig": {
         "access": "public",
         "provenance": true
-    }
+    },
+    "vendir": [
+        {
+            "path": "jactionlint",
+            "git": "https://github.com/jdx/jactionlint",
+            "ref": "v{version}",
+            "from": "mise:jactionlint"
+        },
+        {
+            "path": "mise-action",
+            "git": "https://github.com/jdx/mise-action",
+            "ref": "v5"
+        },
+        {
+            "path": "checkout",
+            "git": "https://github.com/actions/checkout",
+            "ref": "v7"
+        }
+    ]
 }

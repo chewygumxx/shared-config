@@ -46,6 +46,9 @@ with the steps of [`@chewygumxx/hk-config`](./../hk-config).
 
 `std.task.toml` holds the standard tasks and also sets `min_version`, the
 `experimental` setting the remote act task needs, and a pin of `usage`.
+mise keeps its first copy of the remote act script until `mise cache
+clear`: after chewygumxx/.github moves `v1`, run `mise run --no-cache act`
+once to fetch it afresh.
 `validate.task.toml` holds lint, format, test, check and `words:add`, and
 the environment hk runs with. `cgxx:release:tag`, a template no task
 extends, bumps the version, commits, tags and pushes, for a repository

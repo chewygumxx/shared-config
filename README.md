@@ -1,6 +1,6 @@
 ---
 ctime: 2026-10-04
-mtime: 2026-11-29
+mtime: 2026-12-12
 spdx: GPL-3.0-only
 title: shared-config
 description: >-

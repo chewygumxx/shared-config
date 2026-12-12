@@ -41,6 +41,11 @@
             "path": "checkout",
             "git": "https://github.com/actions/checkout",
             "ref": "v7"
+        },
+        {
+            "path": "chewygumxx-github",
+            "git": "https://github.com/chewygumxx/.github",
+            "ref": "v1"
         }
     ]
 }

@@ -49,8 +49,9 @@ consult the skill of the package that ships each, if installed.
 - `.shellcheckrc`, `.editorconfig-checker.json` and `.config/wt.toml` are
   written from the shared files and the additions in `.config/overlay/`:
   committed, and never edited by hand.
-- `.github/workflows/ci.yaml` calls the shared `standard.yaml` and
-  `lint.yaml`; `release-please.yaml` proposes releases.
+- `.github/workflows/ci.yaml` calls the shared `standard.yaml` with
+  `check: true`, which runs the repository's own `check` after the
+  header sync; `release-please.yaml` proposes releases.
 - `vendor/`, the pinned tools' source, and `.agents/skills/` and
   `.claude/skills/`, the linked skills, are ignored and rebuilt by setup.
 

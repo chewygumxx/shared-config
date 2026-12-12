@@ -27,9 +27,9 @@
     "devDependencies": {
         "@chewygumxx/agentic-library": "0.2.1",
         "@chewygumxx/build-config": "0.3.3",
-        "@chewygumxx/common-config": "0.3.0",
+        "@chewygumxx/common-config": "0.3.1",
         "@chewygumxx/doc-config": "0.1.0",
-        "@chewygumxx/validate-config": "0.3.2"
+        "@chewygumxx/validate-config": "0.3.3"
     },
     "engines": {
         "bun": ">=1.4"

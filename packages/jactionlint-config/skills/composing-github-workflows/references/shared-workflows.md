@@ -48,7 +48,8 @@ repository first.
 ## The workflows
 
 - **`standard.yaml`**: commitlint, header sync, `lint-format`, the
-  repository's `check` with `check: true`, and metadata sync. Each part has
+  repository's `check` with `check: true`, and metadata sync;
+  `check-lints: true` leaves all lints but zsh to that `check`. Each part has
   a boolean input of its name; `yaml` and `emdash` switch off those lints.
   Outputs: `sha`, the commit the header sync pushed or empty; `managed`,
   `"true"` when the lockfile resolves `@chewygumxx/hk-config`; and
@@ -65,7 +66,7 @@ repository first.
 - **`sync-repo-metadata.yaml`**: applies `.repo-metadata.jsonc`; input
   `client-id`, secret `private-key`.
 - **`lint-format.yaml`**: one job per kind of file, scoped to what changed;
-  every kind but zsh is skipped for a managed repository.
+  every kind but zsh is skipped with `check-lints: true`.
 - **`lint.yaml`**: installs with Bun or npm, as the one lockfile says, and
   runs a package script, `check` by default. Inputs `ref`, `script`,
   `fetch-depth` (1; 0 for all history) and `apt-packages`.

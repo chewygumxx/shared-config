@@ -37,7 +37,9 @@ jobs:
         uses: chewygumxx/.github/.github/workflows/standard.yaml@v1
         with:
             metadata-sync: false
-            yaml: false
+            # The check job below runs hk-config's lint steps, so lint-format
+            # need only run the zsh lint.
+            check-lints: true
 
     release-plan:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

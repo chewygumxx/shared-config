@@ -331,6 +331,7 @@ test("a sync is in full when vendor/ lacks a source's checkout", () => {
 test("a sync that fails from the mirrors runs again from the hosts", () => {
     /** @type {Record<string, string>[]} */
     const runs = [];
+    /** @type {Record<string, string>} */
     const mirrors = { GIT_CONFIG_COUNT: "1" };
     withMirrors(mirrors, (env) => {
         runs.push(env);

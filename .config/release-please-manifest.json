@@ -2,7 +2,7 @@
     "packages/actionlint-config": "1.0.2",
     "packages/agentic-library": "0.2.1",
     "packages/biome-config": "1.4.0",
-    "packages/build-config": "0.3.4",
+    "packages/build-config": "0.3.5",
     "packages/commitlint-config": "1.4.0",
     "packages/common-config": "0.4.0",
     "packages/compose-config": "0.1.0",
@@ -23,7 +23,7 @@
     "packages/tombi-config": "0.0.2",
     "packages/tsconfig": "1.0.1",
     "packages/validate-config": "0.3.4",
-    "packages/vendir-config": "0.2.0",
+    "packages/vendir-config": "0.3.0",
     "packages/worktrunk-config": "0.3.1",
     "packages/yamllint-config": "1.0.1"
 }

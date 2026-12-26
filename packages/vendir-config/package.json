@@ -28,5 +28,13 @@
     "publishConfig": {
         "access": "public",
         "provenance": true
-    }
+    },
+    "vendir": [
+        {
+            "path": "vendir",
+            "git": "https://github.com/carvel-dev/vendir",
+            "ref": "v{version}",
+            "from": "mise:vendir"
+        }
+    ]
 }

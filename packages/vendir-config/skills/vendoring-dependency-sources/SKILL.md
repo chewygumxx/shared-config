@@ -3,10 +3,10 @@ name: vendoring-dependency-sources
 description: >-
   Reads, adds and refreshes the source of a repository's tools and
   dependencies that @chewygumxx/vendir-config vendors into vendor/ at the
-  versions the repository pins, such as hk, mise, usage and worktrunk.
-  Use when you need how a tool actually behaves at the pinned version,
-  when vendor/ is missing or stale, when the vendir lint step fails, or
-  when vendoring another repository's source.
+  versions the repository pins, such as hk, mise, usage, vendir and
+  worktrunk. Use when you need how a tool actually behaves at the pinned
+  version, when vendor/ is missing or stale, when the vendir lint step
+  fails, or when vendoring another repository's source.
 license: GPL-3.0-only
 ---
 
@@ -46,8 +46,8 @@ the repository's own:
 `mise` mise's own `min_version`, and `npm:<package>` the version
 installed. Each configuration package declares the sources of the tools
 it configures: hk-config hk, mise-tasks-config mise and usage,
-worktrunk-config worktrunk. A source of the repository's own replaces a
-package's at the same path.
+vendir-config vendir, worktrunk-config worktrunk. A source of the
+repository's own replaces a package's at the same path.
 
 ## Keep it current
 

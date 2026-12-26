@@ -1,6 +1,6 @@
 ---
 ctime: 2026-11-29
-mtime: 2026-11-29
+mtime: 2026-12-26
 spdx: GPL-3.0-only
 title: "@chewygumxx/vendir-config"
 description: >-
@@ -80,6 +80,19 @@ fresh clone or worktree has the source. `CGXX_VENDIR_SYNC=0` skips it.
 hk-config's `vendir` step checks the file, and `mise run format` rewrites
 it. Ignore `vendor/` in git, and commit `.config/vendir.yml` and
 `.config/vendir.lock.yml`.
+
+## Mirrors
+
+Where `git-mirror`, from
+[chewygumxx/dotfiles](https://github.com/chewygumxx/dotfiles), is on
+`PATH`, `cgxx-vendir sync` first asks it for a pinned mirror of each
+source holding the source's tag, then rewrites, in vendir's environment
+alone, the URL of each source whose mirror holds it to that mirror. vendir
+then fetches the tag locally rather than from the host. The lock records
+commits, not URLs, so it is the same either way, and a source with no
+mirror, such as one on another host or at a branch, fetches as before.
+`CGXX_VENDIR_MIRROR=0` turns this off; CI, with no `git-mirror`, never has
+it.
 
 The `vendoring-dependency-sources` skill, under `skills/`, explains this to
 an agent.

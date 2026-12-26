@@ -57,6 +57,10 @@ repository's own replaces a package's at the same path.
 - `mise run vendir` writes `.config/vendir.yml`, syncs `vendor/` and
   formats the lock, `.config/vendir.lock.yml`, which records each
   checkout's commit. Add `--verbose` to see vendir's output.
+- Where `git-mirror` is on `PATH`, the sync takes each source's tag from
+  its mirror in `~/.cache/git/mirror/` when it can, and from the host
+  otherwise; `CGXX_VENDIR_MIRROR=0` turns that off. The result, and the
+  lock, are the same either way.
 - After a pin changes, the `vendir` lint step fails until the file is
   rewritten: `mise run format` rewrites it. Commit `.config/vendir.yml`
   and the lock.

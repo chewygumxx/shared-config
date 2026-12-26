@@ -12,13 +12,21 @@
 
 import { afterEach, beforeEach, test } from "bun:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+    mkdirSync,
+    mkdtempSync,
+    readFileSync,
+    rmSync,
+    writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
     declarations,
     generate,
+    gitMirror,
     merge,
+    mirrorEnv,
     refOf,
     render,
     split,
@@ -193,4 +201,110 @@ test("no sources, no configuration", () => {
     rmSync(join(root, "node_modules"), { recursive: true });
     write(".", { name: "repo" });
     assert.equal(generate(root, resolve), undefined);
+});
+
+/**
+ * A stand-in for git-mirror that answers from a table, recording each call.
+ * @param {Record<string, string>} held the mirror of each URL that has one
+ */
+const fakeMirror = (held) => {
+    /** @type {[string, string[]][]} */
+    const calls = [];
+    /** @type {import("./vendir.js").MirrorFetch} */
+    const fetch = (url, refs) => {
+        calls.push([url, refs]);
+        return held[url];
+    };
+    return { calls, fetch };
+};
+
+test("each source's tags are asked of git-mirror, once per repository", () => {
+    const { calls, fetch } = fakeMirror({});
+    mirrorEnv(
+        [
+            { git: "https://github.com/jdx/hk", ref: "v2.14.0" },
+            { git: "https://github.com/jdx/mise", ref: "v1" },
+            { git: "https://github.com/jdx/hk", ref: "v2.13.0" },
+            { git: "https://github.com/jdx/hk", ref: "v2.14.0" },
+        ],
+        fetch,
+        {},
+    );
+    assert.deepEqual(calls, [
+        ["https://github.com/jdx/hk", ["v2.14.0", "v2.13.0"]],
+        ["https://github.com/jdx/mise", ["v1"]],
+    ]);
+});
+
+test("a source whose mirror holds its tag is rewritten to it, for vendir", () => {
+    const { fetch } = fakeMirror({
+        "https://github.com/jdx/hk": "/cache/github.com/jdx/hk.git",
+    });
+    const sources = [
+        { git: "https://github.com/jdx/hk", ref: "v2.14.0" },
+        { git: "https://example.org/x", ref: "v1" },
+    ];
+    assert.deepEqual(mirrorEnv(sources, fetch, {}), {
+        GIT_CONFIG_COUNT: "1",
+        GIT_CONFIG_KEY_0: "url.file:///cache/github.com/jdx/hk.git.insteadOf",
+        GIT_CONFIG_VALUE_0: "https://github.com/jdx/hk",
+    });
+    assert.deepEqual(mirrorEnv(sources, fetch, { GIT_CONFIG_COUNT: "2" }), {
+        GIT_CONFIG_COUNT: "3",
+        GIT_CONFIG_KEY_2: "url.file:///cache/github.com/jdx/hk.git.insteadOf",
+        GIT_CONFIG_VALUE_2: "https://github.com/jdx/hk",
+    });
+});
+
+test("no mirror, or CGXX_VENDIR_MIRROR=0, leaves the environment alone", () => {
+    const sources = [{ git: "https://github.com/jdx/hk", ref: "v2.14.0" }];
+    assert.deepEqual(mirrorEnv(sources, fakeMirror({}).fetch, {}), {});
+    const { calls, fetch } = fakeMirror({
+        "https://github.com/jdx/hk": "/m/hk.git",
+    });
+    assert.deepEqual(
+        mirrorEnv(sources, fetch, { CGXX_VENDIR_MIRROR: "0" }),
+        {},
+    );
+    assert.deepEqual(calls, []);
+});
+
+test("a rewrite that would catch another source's URL is dropped", () => {
+    const sources = [
+        { git: "https://github.com/o/hk", ref: "v1" },
+        { git: "https://github.com/o/hk-extra", ref: "v1" },
+    ];
+    const lone = fakeMirror({ "https://github.com/o/hk": "/m/hk.git" });
+    assert.deepEqual(mirrorEnv(sources, lone.fetch, {}), {});
+    const both = fakeMirror({
+        "https://github.com/o/hk": "/m/hk.git",
+        "https://github.com/o/hk-extra": "/m/hk-extra.git",
+    });
+    assert.equal(mirrorEnv(sources, both.fetch, {}).GIT_CONFIG_COUNT, "2");
+});
+
+test("git-mirror is asked for a pinned mirror, and its absence is no error", () => {
+    const bin = join(root, "bin");
+    const log = join(root, "log");
+    mkdirSync(bin);
+    writeFileSync(
+        join(bin, "git-mirror"),
+        `#!/bin/sh\nprintf '%s\\n' "$*" >> ${JSON.stringify(log)}\n` +
+            `[ "$4" = v1 ] && echo /m/r.git\n[ "$4" = v1 ]\n`,
+        { mode: 0o755 },
+    );
+    const path = process.env.PATH;
+    try {
+        process.env.PATH = `${bin}:${path}`;
+        assert.equal(gitMirror(false)("https://x/r", ["v1"]), "/m/r.git");
+        assert.equal(gitMirror(false)("https://x/r", ["v2"]), undefined);
+        assert.equal(
+            readFileSync(log, "utf8"),
+            "fetch --pinned https://x/r v1\nfetch --pinned https://x/r v2\n",
+        );
+        process.env.PATH = join(root, "nowhere");
+        assert.equal(gitMirror(false)("https://x/r", ["v1"]), undefined);
+    } finally {
+        process.env.PATH = path;
+    }
 });

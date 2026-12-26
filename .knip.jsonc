@@ -63,7 +63,9 @@
             "entry": ["test.js"]
         },
         "packages/vendir-config": {
-            "entry": ["test.js", "bin/*.js"]
+            "entry": ["test.js", "bin/*.js"],
+            // From chewygumxx/dotfiles, used only where it is on PATH.
+            "ignoreBinaries": ["git-mirror"]
         },
         "packages/compose-config": {
             "entry": ["test.js", "bin/*.js"]

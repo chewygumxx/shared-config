@@ -31,6 +31,13 @@
 // `mise` the newest min_version of the repository's own mise configuration,
 // and `npm:<package>` the version installed.
 // The repository's own sources replace a package's at the same path.
+//
+// Where git-mirror (chewygumxx/dotfiles) is on PATH, `sync` first asks it to
+// hold each source's tag in a pinned mirror, then has vendir fetch each
+// source whose mirror holds it from that mirror instead, through a URL
+// rewrite in vendir's environment alone. Nothing else changes: the lock
+// records commits, not URLs, and a source with no mirror fetches as before.
+// CGXX_VENDIR_MIRROR=0 turns this off.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -321,15 +328,91 @@ export function generate(root, resolve = resolver(root)) {
 }
 
 /**
+ * Asks git-mirror for a pinned mirror of a repository holding its refs.
+ * @callback MirrorFetch
+ * @param {string} url the repository
+ * @param {string[]} refs the tags it must hold
+ * @returns {string | undefined} the mirror's path, or undefined if there is
+ *   none holding them: no git-mirror, no mirror for the host, a ref that is
+ *   no tag, or a fetch that failed
+ */
+
+/**
+ * git-mirror itself, reporting why it gave no mirror only when verbose.
+ * @param {boolean} verbose
+ * @returns {MirrorFetch}
+ */
+export const gitMirror = (verbose) => (url, refs) => {
+    const result = spawnSync(
+        "git-mirror",
+        ["fetch", "--pinned", url, ...refs],
+        {
+            encoding: "utf8",
+            stdio: ["ignore", "pipe", "pipe"],
+        },
+    );
+    if (result.error || result.status !== 0) {
+        if (verbose && !result.error) process.stderr.write(result.stderr);
+        return undefined;
+    }
+    return result.stdout.trim() || undefined;
+};
+
+/**
+ * The environment that points vendir at the mirrors holding the sources'
+ * refs: one `url.file://<mirror>.insteadOf <url>` each, numbered on from
+ * any GIT_CONFIG_COUNT already set. vendir fetches with `--depth 1` and
+ * every tag (`tagOpt --tags`), then checks out the ref, so a mirror must
+ * hold the ref or the sync fails: a source without one is left alone. Git
+ * rewrites a URL by its longest matching prefix, so a rewrite that would
+ * also catch another source's URL, which has none of its own, is dropped.
+ * @param {{ git: string, ref: string }[]} sources
+ * @param {MirrorFetch} fetch
+ * @param {Record<string, string | undefined>} [env]
+ * @returns {Record<string, string>} the variables to add
+ */
+export function mirrorEnv(sources, fetch, env = process.env) {
+    if (env.CGXX_VENDIR_MIRROR === "0") return {};
+    /** @type {Map<string, string[]>} */
+    const wanted = new Map();
+    for (const { git, ref } of sources)
+        wanted.set(git, [...(wanted.get(git) ?? []), ref]);
+    /** @type {Map<string, string>} */
+    const mirrors = new Map();
+    for (const [url, refs] of wanted) {
+        const mirror = fetch(url, [...new Set(refs)]);
+        if (mirror) mirrors.set(url, mirror);
+    }
+    const base = Number.parseInt(env.GIT_CONFIG_COUNT ?? "", 10) || 0;
+    let count = base;
+    /** @type {Record<string, string>} */
+    const added = {};
+    for (const [url, mirror] of mirrors) {
+        const catches = [...wanted.keys()].some(
+            (other) =>
+                other !== url && other.startsWith(url) && !mirrors.has(other),
+        );
+        if (catches) continue;
+        added[`GIT_CONFIG_KEY_${count}`] = `url.file://${mirror}.insteadOf`;
+        added[`GIT_CONFIG_VALUE_${count}`] = url;
+        count++;
+    }
+    if (count > base) added.GIT_CONFIG_COUNT = String(count);
+    return added;
+}
+
+/**
  * @param {string} file
  * @param {string[]} args
  * @param {string} cwd
  * @param {boolean} verbose
+ * @param {Record<string, string>} [env] variables to add to the environment
  */
-function run(file, args, cwd, verbose) {
+function run(file, args, cwd, verbose, env = {}) {
     const result = spawnSync(file, args, {
         cwd,
         encoding: "utf8",
+        env: { ...process.env, ...env },
         stdio: verbose ? "inherit" : "pipe",
     });
     if (result.status !== 0) {
@@ -347,7 +430,8 @@ export function main(argv, root = process.cwd()) {
         console.error("Usage: cgxx-vendir generate|check|sync");
         return 2;
     }
-    const text = generate(root);
+    const resolve = resolver(root);
+    const text = generate(root, resolve);
     const current = existsSync(path) ? readFileSync(path, "utf8") : undefined;
     if (command === "check") {
         if (text === undefined || current === text) return 0;
@@ -358,11 +442,16 @@ export function main(argv, root = process.cwd()) {
     }
     if (text !== undefined && current !== text) writeFileSync(path, text);
     if (command === "generate" || text === undefined) return 0;
+    const sources = merge(declarations(root)).map((source) => ({
+        git: source.git,
+        ref: refOf(source, resolve),
+    }));
     run(
         "vendir",
         ["sync", "--file", configPath, "--lock-file", lockPath, "--yes"],
         root,
         verbose,
+        mirrorEnv(sources, gitMirror(verbose)),
     );
     // The lock as vendir writes it is not as prettier formats YAML.
     if (existsSync(join(root, "node_modules/.bin/prettier")))

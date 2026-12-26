@@ -25,10 +25,12 @@ import {
     declarations,
     generate,
     gitMirror,
+    lockedCommits,
     merge,
     mirrorEnv,
     refOf,
     render,
+    restoreConfig,
     split,
     syncArgs,
     withMirrors,
@@ -311,7 +313,7 @@ test("git-mirror is asked for a pinned mirror, and its absence is no error", () 
     }
 });
 
-test("a sync is in full when vendor/ lacks a source's checkout", () => {
+test("a sync is in full when vendor/ lacks a checkout the lock records", () => {
     const lazy = [
         "sync",
         "--file",
@@ -320,12 +322,74 @@ test("a sync is in full when vendor/ lacks a source's checkout", () => {
         ".config/vendir.lock.yml",
         "--yes",
     ];
-    const sources = [{ path: "hk" }, { path: "mise" }];
-    assert.deepEqual(syncArgs(root, sources), [...lazy, "--lazy=false"]);
+    const sources = [{ path: "hk" }, { path: "mise" }, { path: "new" }];
+    const locked = new Map([
+        ["hk", "a"],
+        ["mise", "b"],
+    ]);
+    assert.deepEqual(syncArgs(root, sources, locked), [
+        ...lazy,
+        "--lazy=false",
+    ]);
     mkdirSync(join(root, "vendor", "hk"), { recursive: true });
-    assert.deepEqual(syncArgs(root, sources), [...lazy, "--lazy=false"]);
+    assert.deepEqual(syncArgs(root, sources, locked), [
+        ...lazy,
+        "--lazy=false",
+    ]);
+    // A source the lock lacks is fetched by a lazy sync anyway.
     mkdirSync(join(root, "vendor", "mise"));
-    assert.deepEqual(syncArgs(root, sources), lazy);
+    assert.deepEqual(syncArgs(root, sources, locked), lazy);
+    assert.deepEqual(syncArgs(root, sources, new Map()), lazy);
+});
+
+test("the lock gives each source's commit", () => {
+    const text = `apiVersion: vendir.k14s.io/v1alpha1
+directories:
+    - contents:
+          - configDigest: abc
+            git:
+                commitTitle: "chore: release v2.14.0 (#1857)..."
+                sha: 7beec88a9bf6a2214910709f5dde9c6447ebc71f
+                tags:
+                    - v2.14.0
+            path: hk
+          - path: inline
+      path: vendor
+    - contents:
+          - git:
+                sha: ffff
+            path: other
+      path: elsewhere
+kind: LockConfig
+`;
+    assert.deepEqual(
+        [...lockedCommits(text)],
+        [["hk", "7beec88a9bf6a2214910709f5dde9c6447ebc71f"]],
+    );
+});
+
+test("a fresh checkout is restored at the lock's commits", () => {
+    const sources = merge(declarations(root));
+    const locked = new Map([
+        ["hk", "7beec88a9bf6a2214910709f5dde9c6447ebc71f"],
+    ]);
+    assert.equal(
+        restoreConfig(sources, locked),
+        `apiVersion: vendir.k14s.io/v1alpha1
+kind: Config
+
+directories:
+    - path: vendor
+      contents:
+          - path: hk
+            lazy: true
+            git:
+                url: "https://github.com/jdx/hk"
+                ref: "origin/7beec88a9bf6a2214910709f5dde9c6447ebc71f"
+                depth: 1
+`,
+    );
+    assert.equal(restoreConfig(sources, new Map()), undefined);
 });
 
 test("a sync that fails from the mirrors runs again from the hosts", () => {

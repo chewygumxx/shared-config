@@ -77,6 +77,9 @@ ln -s ../../../node_modules/@chewygumxx/vendir-config/tasks.toml .config/mise/co
 [`@chewygumxx/mise-tasks-config`](./../mise-tasks-config): `vendir`, which
 syncs, and `setup:vendir`, which syncs on every `setup` outside CI, so a
 fresh clone or worktree has the source. `CGXX_VENDIR_SYNC=0` skips it.
+A fresh checkout, which has the committed lock but no `vendor/`, is first
+restored at the commits the lock records, then synced lazily, so a
+floating tag such as `v7` that has moved since leaves the lock unchanged.
 hk-config's `vendir` step checks the file, and `mise run format` rewrites
 it. Ignore `vendor/` in git, and commit `.config/vendir.yml` and
 `.config/vendir.lock.yml`.

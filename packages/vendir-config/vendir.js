@@ -40,7 +40,15 @@
 // CGXX_VENDIR_MIRROR=0 turns this off.
 
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+    existsSync,
+    mkdtempSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve } from "node:path";
 
 const configPath = ".config/vendir.yml";
@@ -359,6 +367,20 @@ export const gitMirror = (verbose) => (url, refs) => {
 };
 
 /**
+ * Whether a repository has a commit.
+ * @param {string} repository
+ * @param {string} commit
+ */
+const hasCommit = (repository, commit) =>
+    spawnSync(
+        "git",
+        ["-C", repository, "cat-file", "-e", `${commit}^{commit}`],
+        {
+            stdio: "ignore",
+        },
+    ).status === 0;
+
+/**
  * The environment that points vendir at the mirrors holding the sources'
  * refs: one `url.file://<mirror>.insteadOf <url>` each, numbered on from
  * any GIT_CONFIG_COUNT already set. vendir fetches with `--depth 1` and
@@ -422,14 +444,67 @@ export function withMirrors(env, sync) {
 }
 
 /**
+ * The commit the lock records for each source under vendor/.
+ * @param {string} text the lock
+ * @returns {Map<string, string>} each path's commit
+ */
+export function lockedCommits(text) {
+    /** @type {Map<string, string>} */
+    const found = new Map();
+    /** @type {any} */
+    const lock = Bun.YAML.parse(text);
+    for (const directory of lock?.directories ?? []) {
+        if (directory?.path !== vendorDir) continue;
+        for (const content of directory.contents ?? [])
+            if (
+                typeof content?.path === "string" &&
+                typeof content?.git?.sha === "string"
+            )
+                found.set(content.path, content.git.sha);
+    }
+    return found;
+}
+
+/**
+ * A configuration that checks each source the lock records out at the
+ * lock's commit, or undefined when the lock records none. vendir fetches
+ * a ref of `origin/<commit>` by that commit alone.
+ *
+ * A fresh clone or worktree has the committed lock but no vendor/, and a
+ * sync at the sources' refs would take whatever a floating tag, such as
+ * actions/checkout's `v7`, points at now, rewriting the lock. Syncing this
+ * first, to a lock of its own, restores vendor/ as the lock has it; the
+ * lazy sync that follows then skips each source the lock still describes
+ * and fetches only what it does not, leaving the lock as committed.
+ * @param {Source[]} sources
+ * @param {Map<string, string>} locked
+ */
+export function restoreConfig(sources, locked) {
+    const restored = sources
+        .filter(({ path }) => locked.has(path))
+        .map((source) => ({
+            ...source,
+            ref: `origin/${locked.get(source.path)}`,
+            from: undefined,
+        }));
+    if (!restored.length) return undefined;
+    return render(restored, {
+        tool: () => "",
+        mise: () => "",
+        npm: () => "",
+    });
+}
+
+/**
  * The arguments of `vendir sync`. vendir's lazy sync copies a source's
  * previous checkout instead of fetching it again, and fails ("Lazy content
- * missing") when that checkout is gone, as in a fresh clone or worktree,
- * which has the committed lock but no vendor/. Then the sync is in full.
+ * missing") when the lock records a source whose checkout is gone. Then the
+ * sync is in full.
  * @param {string} root
  * @param {{ path: string }[]} sources
+ * @param {Map<string, string>} locked the commit the lock records per path
  */
-export function syncArgs(root, sources) {
+export function syncArgs(root, sources, locked) {
     const args = [
         "sync",
         "--file",
@@ -439,7 +514,8 @@ export function syncArgs(root, sources) {
         "--yes",
     ];
     const missing = sources.some(
-        ({ path }) => !existsSync(join(root, vendorDir, path)),
+        ({ path }) =>
+            locked.has(path) && !existsSync(join(root, vendorDir, path)),
     );
     return missing ? [...args, "--lazy=false"] : args;
 }
@@ -485,13 +561,62 @@ export function main(argv, root = process.cwd()) {
     }
     if (text !== undefined && current !== text) writeFileSync(path, text);
     if (command === "generate" || text === undefined) return 0;
-    const sources = merge(declarations(root)).map((source) => ({
+    const merged = merge(declarations(root));
+    const sources = merged.map((source) => ({
         path: source.path,
         git: source.git,
         ref: refOf(source, resolve),
     }));
-    withMirrors(mirrorEnv(sources, gitMirror(verbose)), (env) =>
-        run("vendir", syncArgs(root, sources), root, verbose, env),
+    // The mirror of each repository, kept for the restore below.
+    /** @type {Map<string, string>} */
+    const held = new Map();
+    const fetch = gitMirror(verbose);
+    const mirrors = mirrorEnv(sources, (url, refs) => {
+        const mirror = fetch(url, refs);
+        if (mirror) held.set(url, mirror);
+        return mirror;
+    });
+    const lock = join(root, lockPath);
+    /** @type {Map<string, string>} */
+    let locked = new Map();
+    if (existsSync(lock)) locked = lockedCommits(readFileSync(lock, "utf8"));
+    const missing = sources.some(
+        ({ path }) =>
+            locked.has(path) && !existsSync(join(root, vendorDir, path)),
+    );
+    const restore = missing ? restoreConfig(merged, locked) : undefined;
+    if (restore) {
+        // Should the lock's commits be beyond reach, the sync below fetches
+        // every source afresh, as it would have without this.
+        const scratch = mkdtempSync(join(tmpdir(), "cgxx-vendir-"));
+        const file = join(scratch, "vendir.yml");
+        const args = ["sync", "--file", file, "--yes", "--lazy=false"];
+        args.push("--lock-file", join(scratch, "vendir.lock.yml"));
+        try {
+            writeFileSync(file, restore);
+            // Only a mirror that still has the lock's commit serves it: a
+            // floating tag's mirror may have moved on since.
+            const restoring = merged
+                .filter(({ path }) => locked.has(path))
+                .map(({ git, path }) => ({ git, ref: locked.get(path) ?? "" }));
+            const env = mirrorEnv(restoring, (url, commits) => {
+                const mirror = held.get(url);
+                return mirror &&
+                    commits.every((commit) => hasCommit(mirror, commit))
+                    ? mirror
+                    : undefined;
+            });
+            withMirrors(env, (env) => run("vendir", args, root, verbose, env));
+        } catch {
+            console.error(
+                "cgxx-vendir: vendor/ could not be restored at the lock's commits; syncing each source afresh",
+            );
+        } finally {
+            rmSync(scratch, { recursive: true, force: true });
+        }
+    }
+    withMirrors(mirrors, (env) =>
+        run("vendir", syncArgs(root, sources, locked), root, verbose, env),
     );
     // The lock as vendir writes it is not as prettier formats YAML.
     if (existsSync(join(root, "node_modules/.bin/prettier")))

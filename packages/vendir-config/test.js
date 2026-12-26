@@ -31,6 +31,7 @@ import {
     render,
     split,
     syncArgs,
+    withMirrors,
 } from "./vendir.js";
 
 /** @type {string} */
@@ -325,4 +326,36 @@ test("a sync is in full when vendor/ lacks a source's checkout", () => {
     assert.deepEqual(syncArgs(root, sources), [...lazy, "--lazy=false"]);
     mkdirSync(join(root, "vendor", "mise"));
     assert.deepEqual(syncArgs(root, sources), lazy);
+});
+
+test("a sync that fails from the mirrors runs again from the hosts", () => {
+    /** @type {Record<string, string>[]} */
+    const runs = [];
+    const mirrors = { GIT_CONFIG_COUNT: "1" };
+    withMirrors(mirrors, (env) => {
+        runs.push(env);
+    });
+    assert.deepEqual(runs, [mirrors]);
+
+    runs.length = 0;
+    const error = console.error;
+    console.error = () => {};
+    try {
+        withMirrors(mirrors, (env) => {
+            runs.push(env);
+            if (env.GIT_CONFIG_COUNT) throw new Error("vendir sync failed");
+        });
+    } finally {
+        console.error = error;
+    }
+    assert.deepEqual(runs, [mirrors, {}]);
+
+    runs.length = 0;
+    assert.throws(() =>
+        withMirrors({}, (env) => {
+            runs.push(env);
+            throw new Error("vendir sync failed");
+        }),
+    );
+    assert.deepEqual(runs, [{}]);
 });

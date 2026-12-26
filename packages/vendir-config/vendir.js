@@ -402,6 +402,26 @@ export function mirrorEnv(sources, fetch, env = process.env) {
 }
 
 /**
+ * Syncs with the mirrors' environment, then, should that fail, once more
+ * without it, so that no fault of the cache, such as a mirror whose tag has
+ * since moved from the commit the lock records, fails a sync the hosts
+ * would have served.
+ * @param {Record<string, string>} env the mirrors' environment
+ * @param {(env: Record<string, string>) => void} sync throws on failure
+ */
+export function withMirrors(env, sync) {
+    if (!Object.keys(env).length) return sync({});
+    try {
+        sync(env);
+    } catch {
+        console.error(
+            "cgxx-vendir: the sync from git-mirror's mirrors failed; syncing from each source's host",
+        );
+        sync({});
+    }
+}
+
+/**
  * The arguments of `vendir sync`. vendir's lazy sync copies a source's
  * previous checkout instead of fetching it again, and fails ("Lazy content
  * missing") when that checkout is gone, as in a fresh clone or worktree,
@@ -470,12 +490,8 @@ export function main(argv, root = process.cwd()) {
         git: source.git,
         ref: refOf(source, resolve),
     }));
-    run(
-        "vendir",
-        syncArgs(root, sources),
-        root,
-        verbose,
-        mirrorEnv(sources, gitMirror(verbose)),
+    withMirrors(mirrorEnv(sources, gitMirror(verbose)), (env) =>
+        run("vendir", syncArgs(root, sources), root, verbose, env),
     );
     // The lock as vendir writes it is not as prettier formats YAML.
     if (existsSync(join(root, "node_modules/.bin/prettier")))

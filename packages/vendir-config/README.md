@@ -90,7 +90,8 @@ source holding the source's tag, then rewrites, in vendir's environment
 alone, the URL of each source whose mirror holds it to that mirror. vendir
 then fetches the tag locally rather than from the host. The lock records
 commits, not URLs, so it is the same either way, and a source with no
-mirror, such as one on another host or at a branch, fetches as before.
+mirror, such as one on another host or at a branch, fetches as before. A
+sync that fails from the mirrors runs again from the hosts.
 `CGXX_VENDIR_MIRROR=0` turns this off; CI, with no `git-mirror`, never has
 it.
 

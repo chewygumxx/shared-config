@@ -53,7 +53,9 @@ repository's own replaces a package's at the same path.
 
 - `mise install`, in a fresh clone or worktree, syncs `vendor/` through
   the `setup:vendir` step, outside CI and unless `CGXX_VENDIR_SYNC=0`.
-  Each source syncs again only when its entry changes.
+  Each source syncs again only when its entry changes, unless `vendor/`
+  lacks a source's checkout, as a fresh clone does: then every source
+  syncs in full.
 - `mise run vendir` writes `.config/vendir.yml`, syncs `vendor/` and
   formats the lock, `.config/vendir.lock.yml`, which records each
   checkout's commit. Add `--verbose` to see vendir's output.

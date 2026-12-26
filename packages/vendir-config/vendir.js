@@ -402,6 +402,29 @@ export function mirrorEnv(sources, fetch, env = process.env) {
 }
 
 /**
+ * The arguments of `vendir sync`. vendir's lazy sync copies a source's
+ * previous checkout instead of fetching it again, and fails ("Lazy content
+ * missing") when that checkout is gone, as in a fresh clone or worktree,
+ * which has the committed lock but no vendor/. Then the sync is in full.
+ * @param {string} root
+ * @param {{ path: string }[]} sources
+ */
+export function syncArgs(root, sources) {
+    const args = [
+        "sync",
+        "--file",
+        configPath,
+        "--lock-file",
+        lockPath,
+        "--yes",
+    ];
+    const missing = sources.some(
+        ({ path }) => !existsSync(join(root, vendorDir, path)),
+    );
+    return missing ? [...args, "--lazy=false"] : args;
+}
+
+/**
  * @param {string} file
  * @param {string[]} args
  * @param {string} cwd
@@ -443,12 +466,13 @@ export function main(argv, root = process.cwd()) {
     if (text !== undefined && current !== text) writeFileSync(path, text);
     if (command === "generate" || text === undefined) return 0;
     const sources = merge(declarations(root)).map((source) => ({
+        path: source.path,
         git: source.git,
         ref: refOf(source, resolve),
     }));
     run(
         "vendir",
-        ["sync", "--file", configPath, "--lock-file", lockPath, "--yes"],
+        syncArgs(root, sources),
         root,
         verbose,
         mirrorEnv(sources, gitMirror(verbose)),

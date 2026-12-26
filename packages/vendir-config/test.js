@@ -30,6 +30,7 @@ import {
     refOf,
     render,
     split,
+    syncArgs,
 } from "./vendir.js";
 
 /** @type {string} */
@@ -307,4 +308,21 @@ test("git-mirror is asked for a pinned mirror, and its absence is no error", () 
     } finally {
         process.env.PATH = path;
     }
+});
+
+test("a sync is in full when vendor/ lacks a source's checkout", () => {
+    const lazy = [
+        "sync",
+        "--file",
+        ".config/vendir.yml",
+        "--lock-file",
+        ".config/vendir.lock.yml",
+        "--yes",
+    ];
+    const sources = [{ path: "hk" }, { path: "mise" }];
+    assert.deepEqual(syncArgs(root, sources), [...lazy, "--lazy=false"]);
+    mkdirSync(join(root, "vendor", "hk"), { recursive: true });
+    assert.deepEqual(syncArgs(root, sources), [...lazy, "--lazy=false"]);
+    mkdirSync(join(root, "vendor", "mise"));
+    assert.deepEqual(syncArgs(root, sources), lazy);
 });

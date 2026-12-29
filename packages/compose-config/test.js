@@ -25,6 +25,12 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { parse as parseToml } from "smol-toml";
 import { body, compose, declarations, main, merge, same } from "./compose.js";
+import {
+    composeSection,
+    digest,
+    fragmentBody,
+    sectionDeclarations,
+} from "./sections.js";
 
 /** @type {string} */
 let root;
@@ -257,4 +263,197 @@ test("a linked target is replaced by a file", () => {
     main(["generate"], root);
     assert.ok(!lstatSync(join(root, ".rc")).isSymbolicLink());
     assert.equal(main(["check"], root), 0);
+});
+
+// ---------------------------------------------------------------
+// Sections of a hand-written file (chewygumxx/shared-config#132)
+// ---------------------------------------------------------------
+
+const practice = "Let the hooks run.\nLeave routine full verification to CI.\n";
+
+const agents = `---
+title: Agents
+---
+
+# Hooks and CI
+
+Local text before.
+
+<!-- section:ci-verification -->
+<!-- /section:ci-verification -->
+
+- A local bullet after.
+`;
+
+/** @param {Record<string, unknown>} [extra] */
+function declareSection(extra = {}) {
+    const fields = {
+        id: "ci-verification",
+        file: "AGENTS.md",
+        source: "@o/guide/fragments/ci-verification.md",
+        ...extra,
+    };
+    const lines = Object.entries(fields).map(([key, value]) =>
+        typeof value === "object" && value
+            ? `${key} = { ${Object.entries(value)
+                  .map(([k, v]) => `${k} = ${JSON.stringify(v)}`)
+                  .join(", ")} }`
+            : `${key} = ${JSON.stringify(value)}`,
+    );
+    write(".config/sections.toml", `[[section]]\n${lines.join("\n")}\n`);
+}
+
+/** @param {string} text */
+const writeFragment = (text) =>
+    write("node_modules/@o/guide/fragments/ci-verification.md", text);
+
+const onlySection = () => {
+    const [declared] = sectionDeclarations(root);
+    assert.ok(declared);
+    return declared;
+};
+
+test("a section is written between its markers alone, and once", () => {
+    main(["generate"], root);
+    writeFragment(practice);
+    declareSection();
+    write("AGENTS.md", agents);
+    assert.equal(main(["check"], root), 1);
+    assert.equal(main(["generate"], root), 0);
+    assert.equal(
+        read("AGENTS.md"),
+        agents.replace(
+            "<!-- section:ci-verification -->\n",
+            `<!-- section:ci-verification -->\n${practice}`,
+        ),
+    );
+    const once = read("AGENTS.md");
+    assert.equal(main(["generate"], root), 0);
+    assert.equal(read("AGENTS.md"), once);
+    assert.equal(main(["check"], root), 0);
+});
+
+test("a package's new version makes the section stale until written", () => {
+    main(["generate"], root);
+    writeFragment(practice);
+    declareSection();
+    write("AGENTS.md", agents);
+    main(["generate"], root);
+    writeFragment(`${practice}Say which check you could not reproduce.\n`);
+    assert.equal(main(["check"], root), 1);
+    assert.equal(composeSection(onlySection(), root).current, false);
+    main(["generate"], root);
+    assert.match(read("AGENTS.md"), /could not reproduce\.\n<!-- \/section/);
+    assert.equal(main(["check"], root), 0);
+});
+
+test("what writing cannot mend is an error, markers deleted included", () => {
+    writeFragment(practice);
+    declareSection();
+    const cases = {
+        "no markers": agents
+            .replace("<!-- section:ci-verification -->\n", "")
+            .replace("<!-- /section:ci-verification -->\n", ""),
+        "no end": agents.replace("<!-- /section:ci-verification -->\n", ""),
+        "two ends": `${agents}<!-- /section:ci-verification -->\n`,
+        "end first": agents
+            .replace("<!-- section:ci-verification -->", "<!-- x -->")
+            .replace(
+                "<!-- /section:ci-verification -->",
+                "<!-- /section:ci-verification -->\n<!-- section:ci-verification -->",
+            ),
+        "markers indented": agents.replace(
+            "<!-- section:ci-verification -->",
+            "  <!-- section:ci-verification -->",
+        ),
+    };
+    for (const [name, text] of Object.entries(cases)) {
+        write("AGENTS.md", text);
+        assert.throws(() => composeSection(onlySection(), root), Error, name);
+        assert.throws(() => main(["generate"], root), Error, name);
+        assert.equal(read("AGENTS.md"), text, name);
+    }
+    write("AGENTS.md", agents);
+    rmSync(join(root, "node_modules/@o/guide"), { recursive: true });
+    assert.throws(
+        () => composeSection(onlySection(), root),
+        /is missing: is @o\/guide installed\?/,
+    );
+    rmSync(join(root, "AGENTS.md"));
+    assert.throws(
+        () => composeSection(onlySection(), root),
+        /AGENTS\.md is missing/,
+    );
+});
+
+test("an exception keeps the repository's text while the package's is the one reviewed", () => {
+    main(["generate"], root);
+    writeFragment(practice);
+    const own = agents.replace(
+        "<!-- section:ci-verification -->\n",
+        "<!-- section:ci-verification -->\nOur own practice.\n",
+    );
+    write("AGENTS.md", own);
+    declareSection({
+        exception: {
+            digest: digest(practice),
+            reason: "CI here is its own test.",
+        },
+    });
+    assert.equal(main(["check"], root), 0);
+    assert.equal(main(["generate"], root), 0);
+    assert.equal(read("AGENTS.md"), own);
+    writeFragment(`${practice}A change to the rule.\n`);
+    assert.throws(() => main(["check"], root), /review the change/);
+    assert.equal(read("AGENTS.md"), own);
+});
+
+test("a section's declaration is checked before anything is read", () => {
+    const bad = {
+        "an id of other characters": { id: "CI Verification" },
+        "a file outside": { file: "../AGENTS.md" },
+        "an exception without a reason": {
+            exception: { digest: digest(practice), reason: " " },
+        },
+        "an exception without a digest": { exception: { reason: "ours" } },
+    };
+    for (const [name, extra] of Object.entries(bad)) {
+        declareSection(extra);
+        assert.throws(() => sectionDeclarations(root), Error, name);
+    }
+    write(
+        ".config/sections.toml",
+        '[[section]]\nid = "a"\nfile = "A.md"\nsource = "@o/guide/a.md"\n[[section]]\nid = "a"\nfile = "A.md"\nsource = "@o/guide/b.md"\n',
+    );
+    assert.throws(() => sectionDeclarations(root), /declares a twice/);
+    rmSync(join(root, ".config/sections.toml"));
+    assert.deepEqual(sectionDeclarations(root), []);
+});
+
+test("a fragment's own header and modeline stay out of its section", () => {
+    const fragment = `---
+title: CI verification
+---
+
+<!--
+   -
+   - ~o/guide.git
+   - ::: :/fragments/ci-verification.md
+   -
+   -->
+
+${practice}
+<!-- vim:set filetype=markdown: -->
+`;
+    assert.equal(fragmentBody(fragment), practice.replace(/\n$/, ""));
+    assert.equal(fragmentBody(practice), practice.replace(/\n$/, ""));
+    main(["generate"], root);
+    writeFragment(fragment);
+    declareSection();
+    write("AGENTS.md", agents);
+    main(["generate"], root);
+    assert.match(
+        read("AGENTS.md"),
+        /<!-- section:ci-verification -->\nLet the hooks run\.\nLeave routine full verification to CI\.\n<!-- \/section/,
+    );
 });

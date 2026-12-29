@@ -66,6 +66,47 @@ A JSON or TOML file is compared by value, so its layout is left to Biome and
 tombi, which format the file when it is written. A file's leading comments,
 its modeline, licence and repository banner, are its own, and kept.
 
+## Sections of a file of your own
+
+A file written by hand, such as `AGENTS.md`, can hold a section a package
+owns: a shared practice, corrected once in the package and updated in each
+repository by `mise run format`. The repository names each section it
+takes in `.config/sections.toml`, so no installed package can add one by
+itself, and marks where it goes:
+
+```toml
+[[section]]
+id     = "ci-verification"
+file   = "AGENTS.md"
+source = "@chewygumxx/agentic-library/fragments/ci-verification.md"
+```
+
+```markdown
+<!-- section:ci-verification -->
+<!-- /section:ci-verification -->
+```
+
+`generate` writes the source's text between the two markers, without the
+source's own front matter, banner and modeline, and leaves every byte
+outside them alone; a second run changes nothing. `check` fails when the
+text differs, as after the package's update. Both fail, and write nothing,
+when the file, the source or a marker is missing, when a marker appears
+more than once or not on a line of its own, or when the end comes first:
+removing the markers cannot switch the check off, as the declaration
+still names the section. The version is the one the lockfile resolves.
+
+A repository that keeps its own text instead records an exception, with
+the digest of the package's text it reviewed and why:
+
+```toml
+exception = { digest = "sha256:…", reason = "Why this repository differs" }
+```
+
+The section is then left as it is, until the package's text changes:
+`check` and `generate` then fail until someone reviews the change and
+updates the digest. hk-config's `compose` step runs both, and fails when
+`.config/sections.toml` exists without this package.
+
 ## Declaring a file
 
 A package declares the files it composes in its `package.json`:

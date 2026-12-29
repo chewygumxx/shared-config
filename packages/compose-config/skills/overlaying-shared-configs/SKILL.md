@@ -55,6 +55,16 @@ How each overlay merges:
 A suppression that concerns one script belongs in the script, as a
 `# shellcheck disable=SC2086` directive, not in the overlay.
 
+## Sections of a file written by hand
+
+`.config/sections.toml` lists the sections of the repository's own files,
+such as `AGENTS.md`, that a package owns, each between
+`<!-- section:<id> -->` and `<!-- /section:<id> -->`. Edit the text
+around a section freely; never inside it, which `mise run format`
+rewrites from the package. To differ from the package on purpose, add an
+`exception` with the digest of the package's text you reviewed and the
+reason, which the compose step's message gives when the text changes.
+
 ## When the compose step fails
 
 `mise run lint` reports a file that differs from its sources: a package

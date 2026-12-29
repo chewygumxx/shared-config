@@ -21,6 +21,7 @@
     "files": [
         "bin",
         "compose.js",
+        "sections.js",
         "skills"
     ],
     "dependencies": {

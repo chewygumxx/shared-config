@@ -42,6 +42,11 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { parse as parseToml, stringify as stringifyToml } from "smol-toml";
+import {
+    composeSection,
+    sectionDeclarations,
+    sectionsFile,
+} from "./sections.js";
 
 const overlayDir = ".config/overlay";
 
@@ -417,11 +422,25 @@ export function main(argv, root = process.cwd()) {
         writeFileSync(path, text);
         layOut(declared, root);
     }
+    const staleSections = [];
+    for (const declared of sectionDeclarations(root)) {
+        const { text, current } = composeSection(declared, root);
+        if (current) continue;
+        if (command === "check") {
+            staleSections.push(`${declared.file}'s ${declared.id}`);
+            continue;
+        }
+        writeFileSync(join(root, declared.file), text);
+    }
     if (stale.length) {
         console.error(
             `${stale.join(", ")} ${stale.length === 1 ? "differs" : "differ"} from the shared files and ${overlayDir}/: run \`mise run format\``,
         );
-        return 1;
     }
-    return 0;
+    if (staleSections.length) {
+        console.error(
+            `${staleSections.join(", ")} ${staleSections.length === 1 ? "section differs" : "sections differ"} from the packages ${sectionsFile} names: run \`mise run format\``,
+        );
+    }
+    return stale.length || staleSections.length ? 1 : 0;
 }

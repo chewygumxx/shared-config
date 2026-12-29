@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# vim:set expandtab shiftwidth=4 filetype=bash:
+# SPDX-License-Identifier: GPL-3.0-only
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/packages/hk-config/bin/cgxx-lint-zsh
+#
+#
+
+# Usage: cgxx-lint-zsh [--fix] <file>...
+#
+# Lints the Zsh scripts among the files given with shuck, and checks their
+# formatting, as chewygumxx/.github's zsh job does. A script is Zsh by its
+# extension, its startup-file name, its shebang or its modeline, as that
+# job's actions/lib/filetype.sh decides; hk's own file types read no
+# modeline, so an extensionless completion would be missed. Each is parsed
+# as Zsh whatever a shuck configuration maps, so a configuration written for
+# formatting alone changes neither the dialect nor which checker reads the
+# other shell scripts, which this leaves to ShellCheck and shfmt. Formatting
+# follows the .shuck.toml nearest each script.
+#
+# It changes nothing unless given --fix, which formats the scripts instead
+# of checking them. On GitHub Actions, shuck annotates each finding.
+
+set -euo pipefail
+
+fix=false
+if [[ ${1-} == --fix ]]; then
+    fix=true
+    shift
+fi
+
+# Whether a file is a Zsh script, by the rules of the shared CI.
+is_zsh() {
+    local file=$1 base=${1##*/} line
+    case $base in
+    *.zsh | *.zsh-theme) return 0 ;;
+    .zshrc | .zshenv | .zprofile | .zlogin | .zlogout) return 0 ;;
+    zshrc | zshenv | zprofile | zlogin | zlogout) return 0 ;;
+    *.*) return 1 ;;
+    *) ;;
+    esac
+    line=$(head -n 1 -- "$file")
+    case $line in
+    '#!'*zsh*) return 0 ;;
+    '#!'*/sh | '#!'*/sh' '* | '#!'*[/\ ]bash* | '#!'*[/\ ]dash* | '#!'*[/\ ]ksh*)
+        return 1
+        ;;
+    *) ;;
+    esac
+    line=$(head -n 5 -- "$file" && tail -n 5 -- "$file")
+    line=$(printf '%s\n' "$line" |
+        grep -oE '(vim?|ex):.*(ft|filetype)=[a-z]+' | head -n 1 || true)
+    [[ $line == *=zsh ]]
+}
+
+files=()
+shells=()
+for file in "$@"; do
+    # Symlinks and what is gone, as the shared CI skips them.
+    [[ -f $file && ! -L $file ]] || continue
+    is_zsh "$file" || continue
+    files+=("$file")
+    shells+=(--per-file-shell "$file:zsh")
+done
+((${#files[@]})) || exit 0
+
+if [[ $fix == true ]]; then
+    exec shuck format --dialect zsh -- "${files[@]}"
+fi
+
+output=()
+[[ ${GITHUB_ACTIONS-} != true ]] || output=(--output-format github)
+status=0
+shuck check "${output[@]}" "${shells[@]}" -- "${files[@]}" || status=1
+shuck format --dialect zsh --diff -- "${files[@]}" || status=1
+exit "$status"

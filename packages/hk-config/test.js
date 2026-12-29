@@ -13,9 +13,9 @@
 import { afterAll, beforeAll, test } from "bun:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const emdash = fileURLToPath(new URL("bin/cgxx-lint-emdash", import.meta.url));
@@ -72,4 +72,131 @@ test("cgxx-lint-emdash annotates each em dash on GitHub Actions", () => {
         result.stdout,
         /^::error file=a%2Cb\.md,line=2,title=Em dash::Em dash \(U\+2014\) is prohibited$/m,
     );
+});
+
+// ------------------------------------------------------------------
+// cgxx-lint-zsh, against the cases of chewygumxx/shared-config#131
+// ------------------------------------------------------------------
+
+const lintZsh = fileURLToPath(new URL("bin/cgxx-lint-zsh", import.meta.url));
+
+// A Zsh script found by its shebang, a completion found only by its
+// modeline, and a sh script with a finding shuck would report, which the
+// step must leave to ShellCheck.
+const scripts = {
+    "bin/tool": "#!/usr/bin/env zsh\nprint -r -- hello\n",
+    "completions/_x": "#compdef x\n# vim:set filetype=zsh:\n_files\n",
+    "a.sh": "#!/bin/sh\nleft_to_shellcheck=1\n",
+    "README.md": "Not a script.\n",
+};
+
+/**
+ * A scratch directory holding `files`, and a function running
+ * cgxx-lint-zsh there on all of them, plus any `args` before them.
+ * @param {Record<string, string>} files
+ */
+async function fixture(files) {
+    const root = await mkdtemp(join(tmpdir(), "hk-config-zsh-"));
+    for (const [path, text] of Object.entries(files)) {
+        await mkdir(dirname(join(root, path)), { recursive: true });
+        await writeFile(join(root, path), text);
+    }
+    const { GITHUB_ACTIONS: _, ...env } = process.env;
+    /** @param {string[]} [args] */
+    const run = (args = []) => {
+        const result = spawnSync(lintZsh, [...args, ...Object.keys(files)], {
+            cwd: root,
+            encoding: "utf8",
+            env,
+        });
+        return { ...result, output: `${result.stdout}${result.stderr}` };
+    };
+    /** @param {string} path */
+    const read = (path) => readFile(join(root, path), "utf8");
+    return { root, run, read };
+}
+
+/** @type {string[]} */
+const zshRoots = [];
+afterAll(async () => {
+    for (const root of zshRoots.splice(0))
+        await rm(root, { recursive: true, force: true });
+});
+
+/** @param {Record<string, string>} files */
+async function zshFixture(files) {
+    const made = await fixture(files);
+    zshRoots.push(made.root);
+    return made;
+}
+
+test("cgxx-lint-zsh needs shuck, as tools.toml pins it", () => {
+    assert.equal(spawnSync("shuck", ["--version"]).status, 0);
+});
+
+test("cgxx-lint-zsh checks Zsh by shebang and modeline, and leaves sh alone", async () => {
+    for (const config of [
+        {},
+        { ".shuck.toml": '[format]\nindent-style = "space"\n' },
+    ]) {
+        const { run } = await zshFixture({ ...scripts, ...config });
+        const result = run();
+        assert.equal(result.status, 0, result.output);
+        assert.doesNotMatch(result.output, /a\.sh|left_to_shellcheck/);
+    }
+});
+
+test("cgxx-lint-zsh passes no files, and no Zsh among them", async () => {
+    assert.equal(spawnSync(lintZsh, [], { encoding: "utf8" }).status, 0);
+    const { run } = await zshFixture({ "a.sh": scripts["a.sh"] });
+    assert.equal(run().status, 0);
+});
+
+test("cgxx-lint-zsh fails an unused variable, in a completion too", async () => {
+    const { run } = await zshFixture({
+        "completions/_x": "#compdef x\n# vim:set filetype=zsh:\nunused=1\n",
+    });
+    const result = run();
+    assert.equal(result.status, 1);
+    assert.match(result.output, /C001/);
+    assert.match(result.output, /completions\/_x/);
+});
+
+// After a command, as here, a suppression covers the next command alone;
+// before the first, shuck applies it to the whole file, as ShellCheck does.
+test("cgxx-lint-zsh honours a suppression for its command alone", async () => {
+    const { run } = await zshFixture({
+        "bin/tool":
+            "#!/usr/bin/env zsh\nprint -r -- start\n# shuck: disable=C001\nkept=1\ndropped=1\n",
+    });
+    const result = run();
+    assert.equal(result.status, 1);
+    assert.match(result.output, /dropped/);
+    assert.doesNotMatch(result.output, /`kept`/);
+});
+
+test("cgxx-lint-zsh fails a formatting difference and leaves the file alone", async () => {
+    const text = "#!/usr/bin/env zsh\nif (( $# == 2 )); then\n    :\nfi\n";
+    const { run, read } = await zshFixture({ "bin/tool": text });
+    const result = run();
+    assert.equal(result.status, 1);
+    assert.match(result.output, /^\+if \(\(\$# == 2\)\)/m);
+    assert.equal(await read("bin/tool"), text);
+});
+
+test("cgxx-lint-zsh keeps Zsh as Zsh under a formatting-only config, root or nested", async () => {
+    const completion =
+        "#compdef x\n# vim:set filetype=zsh:\nif (( $+functions[_git] )); then\n    :\nfi\n";
+    const format = '[format]\nindent-style = "space"\nindent-width = 4\n';
+    for (const config of [".shuck.toml", "completions/.shuck.toml"]) {
+        const { run, read } = await zshFixture({
+            "completions/_x": completion,
+            [config]: format,
+        });
+        assert.doesNotMatch(run().output, /\$ \+ functions/);
+        assert.equal(run(["--fix"]).status, 0);
+        const fixed = await read("completions/_x");
+        assert.match(fixed, /\(\(\$\+functions\[_git\]\)\)/);
+        assert.equal(run().status, 0);
+    }
 });

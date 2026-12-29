@@ -18,11 +18,13 @@
 #
 
 [tools]
-hk                   = "2.14.0"
-editorconfig-checker = "4.0.2"
-jactionlint          = "2.7.1"
-shellcheck           = "0.11.0"
-shfmt                = "3.14.1"
-tombi                = "1.11.3"
-uv                   = "0.12.19"
-yamllint             = { version = "1.38.0", depends = [ "uv" ] }
+hk                      = "2.14.0"
+editorconfig-checker    = "4.0.2"
+jactionlint             = "2.7.1"
+shellcheck              = "0.11.0"
+shfmt                   = "3.14.1"
+tombi                   = "1.11.3"
+uv                      = "0.12.19"
+yamllint                = { version = "1.38.0", depends = [ "uv" ] }
+# The zsh step's linter and formatter, at chewygumxx/.github's pin.
+"github:ewhauser/shuck" = "0.2.3"

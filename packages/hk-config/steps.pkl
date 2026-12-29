@@ -212,6 +212,20 @@ shfmt: Config.Step = (Builtins.shfmt) {
     cache_inputs = inputs(List("**/*", ".editorconfig"))
 }
 
+/// Zsh scripts, linted and checked for formatting with shuck, as the shared
+/// CI's zsh job does. hk's file types read no modeline, so the step is given
+/// every file and cgxx-lint-zsh picks the Zsh scripts out the way that job
+/// does, by extension, startup name, shebang or modeline. Each is parsed as
+/// Zsh whatever a shuck configuration maps, and the other shell scripts stay
+/// with the shellcheck and shfmt steps.
+zsh: Config.Step = new {
+    glob = "**/*"
+    check = "bun run cgxx-lint-zsh {{files}}"
+    fix = "bun run cgxx-lint-zsh --fix {{files}}"
+    cache = true
+    cache_inputs = inputs(List("**/*", "**/.shuck.toml", "**/shuck.toml"))
+}
+
 tombi: Config.Step = (Builtins.tombi_format) {
     // Keep format and strict lint under one step and avoid fetching schemas.
     check = "tombi format --check --offline -- {{files}} && tombi lint --error-on-warnings --offline -- {{files}}"
@@ -335,6 +349,7 @@ lint: Mapping<String, Config.Step> = new {
     ["tsc"] = tsc
     ["vendir"] = vendir
     ["yamllint"] = yamllint
+    ["zsh"] = zsh
 }
 
 /// The steps that fix, for the fix hook, which would otherwise run the
@@ -350,6 +365,7 @@ format: Mapping<String, Config.Step> = new {
     ["sort_package_json"] = sort_package_json
     ["tombi"] = tombi
     ["vendir"] = vendir
+    ["zsh"] = zsh
 }
 
 // -------

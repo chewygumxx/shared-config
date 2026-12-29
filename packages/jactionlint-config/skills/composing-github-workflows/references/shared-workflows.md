@@ -37,7 +37,7 @@ configuration each lint takes.
 | Only some of standard's parts | its boolean inputs, or the part's own workflow | `jobs.<id>.uses` |
 | A package script in CI, such as `check` or `build` | `lint.yaml`, `script:` | `jobs.<id>.uses` |
 | A lint inside a job of your own | an `actions/lint-*` action, after checkout | `steps[].uses` |
-| Lint only what changed, in a job of your own | `actions/detect`, `fetch-depth: 0`, then each lint with `base:` | `steps[].uses` |
+| Lint deliberately less, in a job of your own | each lint with `base:`, which its summary then notes | `steps[].uses` |
 | File headers checked or rewritten in a job | `actions/sync-headers`, `mode: verify` or `update` | `steps[].uses` |
 
 A reusable workflow is a whole job: its call takes `with:`, `secrets:`,
@@ -65,20 +65,19 @@ repository first.
   to the branch; needs `contents: write`. Output `sha`.
 - **`sync-repo-metadata.yaml`**: applies `.repo-metadata.jsonc`; input
   `client-id`, secret `private-key`.
-- **`lint-format.yaml`**: one job per kind of file, scoped to what changed;
-  every kind but zsh is skipped with `check-lints: true`.
+- **`lint-format.yaml`**: one job per kind of file tracked, each checking
+  every file of it; every kind but zsh is skipped with `check-lints: true`.
 - **`lint.yaml`**: installs with Bun or npm, as the one lockfile says, and
   runs a package script, `check` by default. Inputs `ref`, `script`,
   `fetch-depth` (1; 0 for all history) and `apt-packages`.
 
 ## The actions
 
-`actions/detect` reports which kinds of file are tracked and, as `base`
-and `<kind>-scope` (`all`, `changed` or `none`), how much of each changed
-since the last commit known to pass; it needs `fetch-depth: 0`, and on a
-push a token that can list the workflow's runs, `actions: read` in a
-private repository. Each `actions/lint-*` takes that `base`, or checks
-everything without one: `lint-actions` (jactionlint), `lint-shell`
+`actions/detect` reports which kinds of file are tracked, and as
+`<kind>-scope` `all` for each tracked kind and `none` for the rest. Its
+`base` output is always empty. Each `actions/lint-*` checks every file of
+its kind, unless given a `base`, when it checks only what changed since
+that commit, and says so in the job's summary: `lint-actions` (jactionlint), `lint-shell`
 (shellcheck and shfmt), `lint-zsh` (shuck), `lint-toml` (tombi),
 `lint-yaml` (prettier and yamllint), `lint-editorconfig`
 (editorconfig-checker, `args:` for further flags) and `lint-emdash`.

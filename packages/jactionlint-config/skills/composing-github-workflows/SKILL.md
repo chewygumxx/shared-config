@@ -81,7 +81,8 @@ jobs:
 `standard` runs commitlint and the metadata sync on their own, and the
 header sync, after which `lint-format` and, with `check: true`, the
 repository's `check` package script run against the commit it pushed.
-`workflow_dispatch` checks every file rather than what changed.
+`lint-format` checks every file on every event, as its linters move with
+`v1`.
 
 - **`check: true` needs a `check` script and exactly one lockfile,**
   `bun.lock` or `package-lock.json`, from which `lint.yaml` installs with

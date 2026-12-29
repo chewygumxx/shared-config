@@ -64,19 +64,24 @@ proposes each release from them.
 ## Hooks and CI
 
 `mise install` installs the Git hooks. The pre-commit hook lints the
-staged files; the commit-msg hook runs commitlint. Fix what a hook
-reports; never skip it.
+staged files; the commit-msg hook runs commitlint.
 
-CI checks the rest: every push to `main` and every pull request runs
-`mise run check --all`, each lint step over every file and every test,
-and the standard workflow's `lint-format`, which lints any Zsh with
-shuck at `chewygumxx/.github`'s own pin. No local task runs that job:
-its log shows what it found. Neither is a step to run before pushing:
-push, watch the run with `gh run watch`, and fix what it reports in a
-further commit. Locally, run only the narrowest task that covers the
-work at hand, to iterate on a change or reproduce a failure:
-`mise run test`, or `mise run lint --all --step <name>` for one step. To
-change what CI does, `mise run act` runs it in Docker.
+<!-- section:ci-verification -->
+Let the hooks run and fix reported failures. During development, run the
+smallest check that exercises the change. Leave routine full verification
+to CI. When a job fails, identify which check failed and reproduce it
+where supported.
+<!-- /section:ci-verification -->
+
+Here, every push to `main` and every pull request runs
+`mise run check --all`: every lint step over every file, Zsh's included,
+and every test; the standard workflow's `lint-format` leaves its lints to
+it. Push rather than run it first, watch the run with `gh run watch`, and
+fix what it reports in a further commit. Reproduce a test with
+`mise run test`, a lint step with `mise run lint --all --step <name>`,
+and the workflow with `mise run act`. The paragraph beginning "Let the
+hooks run" is the package's that `.config/sections.toml` names, kept
+current by `mise run format`: edit around it, never inside.
 
 ## Skills and Sources
 

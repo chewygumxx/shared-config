@@ -1,0 +1,22 @@
+# vim:set expandtab shiftwidth=4 filetype=toml:
+# SPDX-License-Identifier: GPL-3.0-only
+
+#
+#
+# ~chewygumxx/repo-tmpl.git
+# ::: :/.config/sections.toml
+#
+#
+
+#
+# The sections of this repository's own files that a package holds, and
+# compose-config keeps current: `mise run format` writes each between its
+# markers, and the compose step fails when one differs. Everything around
+# them is this repository's own. See @chewygumxx/compose-config's README.
+#
+
+# The shared practice for verifying a change.
+[[section]]
+id     = "ci-verification"
+file   = "AGENTS.md"
+source = "@chewygumxx/agentic-library/fragments/ci-verification.md"

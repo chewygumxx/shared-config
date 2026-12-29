@@ -10,8 +10,9 @@
 
 # The shared standard checks: commitlint, the header sync, then this
 # repository's own `bun run check` against the commit it pushed, and the
-# metadata sync. The generic lint and format checks leave to `check` all
-# but zsh, as check-lints says it runs @chewygumxx/hk-config's lint steps.
+# metadata sync. The generic lint and format checks leave them all to
+# `check`, zsh included, as check-lints says it runs
+# @chewygumxx/hk-config's lint steps.
 # See chewygumxx/.github for each part.
 #
 # The metadata sync runs once the METADATA_APP_CLIENT_ID variable is set,

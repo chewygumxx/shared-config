@@ -135,10 +135,12 @@ test("cgxx-lint-zsh needs shuck, as tools.toml pins it", () => {
 });
 
 test("cgxx-lint-zsh checks Zsh by shebang and modeline, and leaves sh alone", async () => {
-    for (const config of [
+    /** @type {Record<string, string>[]} */
+    const configs = [
         {},
         { ".shuck.toml": '[format]\nindent-style = "space"\n' },
-    ]) {
+    ];
+    for (const config of configs) {
         const { run } = await zshFixture({ ...scripts, ...config });
         const result = run();
         assert.equal(result.status, 0, result.output);

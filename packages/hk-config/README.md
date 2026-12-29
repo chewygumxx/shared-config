@@ -96,10 +96,12 @@ A repository mapping a `zsh` step of its own into the check hook should
 also replace or remove the shared one in the fix hook, which otherwise
 formats every Zsh script it finds with shuck.
 
-shuck comes from `tools.toml`, pinned at the shared CI's version. Until a
-repository's `check` runs this step, the shared CI's zsh job remains its
-only Zsh check, and `standard.yaml` keeps running that job even with
-`check-lints: true`; a repository without this package keeps it unchanged.
+shuck comes from `tools.toml`, which the shared CI's lint actions also
+install it from, so the step and the CI's zsh job share one version. With
+`check-lints: true`, chewygumxx/.github leaves the zsh job to the
+repository's `check` from v1.3.0, once its lockfile resolves this package
+at 0.9.0 or later; with an earlier version, or without `check-lints`, the
+job still runs, and a repository without this package keeps it unchanged.
 
 `hooks` holds the hooks a repository's `hk.pkl` takes whole: `check` and
 `fix`, which `mise run lint` and `mise run format` run; `pre-commit`, which

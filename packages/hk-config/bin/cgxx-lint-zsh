@@ -85,44 +85,103 @@ for file in "$@"; do
 done
 ((${#files[@]})) || exit 0
 
-# zsh's own canonical form of a script, its whitespace removed: zsh parses
-# the text as a function's body and prints that function back, its layout
-# normalised. Empty when zsh cannot.
+# The whitespace zsh's printed form keeps as the source had it, removed
+# where it is not data: outside quotes and parameter expansions, as in an
+# arithmetic expression or a command substitution's text, which zsh prints
+# verbatim. Inside quotes, `${…}` and `$'…'`, every character stays.
+read -r -d '' unpadded <<'AWK' || true
+BEGIN { RS = "\001" }
+{
+    text = $0; out = ""; n = length(text); d = 0; st[0] = "U"; nest[0] = 0
+    for (i = 1; i <= n; i++) {
+        c = substr(text, i, 1); s = st[d]; nx = substr(text, i + 1, 1)
+        if (s == "S") { out = out c; if (c == "'") d--; continue }
+        if (c == "\\") { out = out c nx; i++; continue }
+        if (s == "E") { out = out c; if (c == "'") d--; continue }
+        if (c == "$" && nx == "(") {
+            out = out "$("; i++; d++; st[d] = "U"; nest[d] = 1; continue
+        }
+        if (c == "$" && nx == "{") {
+            out = out "${"; i++
+            if (s == "P") nest[d]++; else { d++; st[d] = "P"; nest[d] = 1 }
+            continue
+        }
+        if (s == "D") {
+            out = out c
+            if (c == "\"") d--; else if (c == "`") { d++; st[d] = "B" }
+            continue
+        }
+        if (s == "P") {
+            out = out c
+            if (c == "{") nest[d]++
+            else if (c == "}") { if (--nest[d] == 0) d-- }
+            else if (c == "\"") { d++; st[d] = "D" }
+            else if (c == "'" && st[d - 1] != "D") { d++; st[d] = "S" }
+            continue
+        }
+        if (s == "B" && c == "`") { out = out c; d--; continue }
+        if (c == " " || c == "\t" || c == "\n") continue
+        out = out c
+        if (c == "'") { d++; st[d] = "S" }
+        else if (c == "$" && nx == "'") { out = out nx; i++; d++; st[d] = "E" }
+        else if (c == "\"") { d++; st[d] = "D" }
+        else if (c == "`") { d++; st[d] = "B" }
+        else if (d > 0 && s == "U" && c == "(") nest[d]++
+        else if (d > 0 && s == "U" && c == ")") { if (--nest[d] == 0) d-- }
+    }
+    printf "%s", out
+}
+AWK
+
+# zsh's own canonical form of a script: zsh parses the text as a function's
+# body and prints that function back, its layout normalised. Fails when zsh
+# cannot.
 canonical() {
-    zsh -f -c '
+    local printed
+    printed=$(zsh -f -c '
         emulate -L zsh
         setopt extended_glob
         eval "__cgxx_canonical() {
 $(<$1)
 }" 2>/dev/null || exit 1
         functions __cgxx_canonical
-    ' zsh "$1" 2>/dev/null | tr -d ' \t\n' || true
+    ' zsh "$1" 2>/dev/null) || return 1
+    printf '%s' "$printed" | awk "$unpadded"
 }
 
 # shuck's formatter can change what a script means: it has rewritten `>>|`
-# to `>>`, doubled a pipe, and moved a brace inside a quoted pattern. With
-# zsh at hand, each script is formatted alone, and put back as it was, and
-# named, when zsh no longer parses it or reads it differently.
+# to `>>`, doubled a pipe, and moved a brace inside a quoted pattern. So
+# each script is formatted alone, and kept only when zsh still parses it
+# and reads it the same, but for whitespace outside quotes. Anything less
+# certain leaves the script as it was, names it and fails: shuck failing,
+# zsh unable to read the script before, or zsh missing. The check, without
+# --fix, still shows the diff.
 if [[ $fix == true ]]; then
     if ! command -v zsh >/dev/null; then
-        echo "cgxx-lint-zsh: zsh is not installed, so shuck's layout goes unverified" >&2
-        exec shuck format --dialect zsh -- "${files[@]}"
+        echo "cgxx-lint-zsh: zsh is not installed, so no layout is written unverified; without --fix, the check shows shuck's diff" >&2
+        exit 1
     fi
     status=0
     for file in "${files[@]}"; do
-        before=$(canonical "$file")
-        copy=$(mktemp)
-        cp -p -- "$file" "$copy"
-        shuck format --dialect zsh -- "$file" || status=1
-        if cmp -s -- "$file" "$copy"; then
-            rm -f -- "$copy"
+        refuse() {
+            echo "$file: left as it was: $1" >&2
+            status=1
+        }
+        if ! before=$(canonical "$file"); then
+            refuse "zsh cannot read it to verify shuck's layout"
             continue
         fi
-        after=$(canonical "$file")
-        if [[ $after != "$before" ]] || ! zsh -n -- "$file" 2>/dev/null; then
+        copy=$(mktemp)
+        cp -p -- "$file" "$copy"
+        if ! shuck format --dialect zsh -- "$file"; then
             cp -p -- "$copy" "$file"
-            echo "$file: shuck's layout would change what it means, so it is left as it was; rewrite what shuck mislays" >&2
-            status=1
+            refuse "shuck failed to format it"
+        elif ! cmp -s -- "$file" "$copy"; then
+            after=$(canonical "$file") || after=
+            if [[ -z $after || $after != "$before" ]]; then
+                cp -p -- "$copy" "$file"
+                refuse "shuck's layout would change what it means; rewrite what shuck mislays"
+            fi
         fi
         rm -f -- "$copy"
     done

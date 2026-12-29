@@ -91,17 +91,18 @@ the zsh job of chewygumxx/.github's shared CI, so
   change what a script means: it has rewritten `>>|` to `>>`, doubled the
   pipe of a pipeline continued over backslashed lines, moved the brace of a
   quoted pattern such as `${PS1//"\${x}"/}`, and mangled a quoted default
-  such as `"${*:-"..."}"`. The fix formats each script alone and, when zsh
-  no longer parses it or prints it back differently but for whitespace,
-  puts it back as it was, names it and fails: rewrite the construct. It
-  also deepens the indentation of a line continued inside a command
+  such as `"${*:-"..."}"`. The fix formats each script alone, and keeps the
+  result only when zsh parses it and prints it back as before, but for
+  whitespace outside quotes, `${…}` and `$'…'`, where it is not data. It
+  leaves the script as it was, names it and fails when the layout differs
+  otherwise, when shuck fails, when zsh cannot read the script, or when zsh
+  is missing; the check, without `--fix`, still shows shuck's diff. This
+  catches each mislaid construct above, but proves no equivalence: a
+  change of whitespace inside arithmetic, such as `a - -1` to `a--1`,
+  would pass.
+  shuck also deepens the indentation of a line continued inside a command
   substitution nested in an expansion on every pass, so its check never
-  settles; hold such a substitution in a variable first. Without zsh, the
-  fix formats unverified, and says so.
-  Formatting follows the `.shuck.toml` nearest each script, nested ones
-  included. shuck reads no `.editorconfig`, so without one it indents with
-  tabs. A `# shuck: disable=<rule>` comment after a command covers the next
-  command alone, and before the first command it covers the whole file.
+  settles; hold such a substitution in a variable first.
 
 A repository mapping a `zsh` step of its own into the check hook should
 also replace or remove the shared one in the fix hook, which otherwise

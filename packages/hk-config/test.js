@@ -13,7 +13,15 @@
 import { afterAll, beforeAll, test } from "bun:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+    chmod,
+    mkdir,
+    mkdtemp,
+    readFile,
+    rm,
+    symlink,
+    writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -253,9 +261,140 @@ test("cgxx-lint-zsh --fix leaves alone, and names, what shuck's layout would cha
             assert.match(
                 result.output,
                 new RegExp(
-                    `${path}: shuck's layout would change what it means`,
+                    `${path}: left as it was: shuck's layout would change what it means`,
                 ),
             );
     }
     assert.match(await read("plain.zsh"), /^if \(\(\$#\)\); then$/m);
+});
+
+// A stand-in for shuck's formatter, to try the guard on chosen layouts:
+// `format` writes, over each file named, the candidate of the same name in
+// $CANDIDATES, if any, and exits with $STUB_EXIT.
+async function stubShuck() {
+    const dir = await mkdtemp(join(tmpdir(), "hk-config-stub-"));
+    zshRoots.push(dir);
+    await writeFile(
+        join(dir, "shuck"),
+        `#!/usr/bin/env bash
+[[ $1 == format ]] || exit 0
+for file in "$@"; do
+    [[ -f $CANDIDATES/\${file##*/} ]] && cp -- "$CANDIDATES/\${file##*/}" "$file"
+done
+exit "\${STUB_EXIT:-0}"
+`,
+    );
+    await chmod(join(dir, "shuck"), 0o755);
+    return dir;
+}
+
+/**
+ * Runs the fix with the stand-in on `before`, a file's text, offering
+ * `after` as its layout; resolves to the file's text afterwards.
+ * @param {string} before
+ * @param {string} after
+ * @param {Record<string, string>} [env]
+ */
+async function guarded(before, after, env = {}) {
+    const stub = await stubShuck();
+    const candidates = await mkdtemp(join(tmpdir(), "hk-config-candidates-"));
+    zshRoots.push(candidates);
+    await writeFile(join(candidates, "a.zsh"), after);
+    const { root, read } = await zshFixture({ "a.zsh": before });
+    const result = spawnSync(lintZsh, ["--fix", "a.zsh"], {
+        cwd: root,
+        encoding: "utf8",
+        env: {
+            ...process.env,
+            PATH: `${stub}:${process.env.PATH}`,
+            CANDIDATES: candidates,
+            ...env,
+        },
+    });
+    return {
+        status: result.status,
+        stderr: result.stderr,
+        text: await read("a.zsh"),
+    };
+}
+
+test("the guard keeps a layout that differs only in unquoted whitespace", async () => {
+    for (const [before, after] of [
+        ["(( x == 1 )) && print ok\n", "((x == 1)) && print ok\n"],
+        [
+            'print -r -- "$(jq .x <<<"$j" 2>/dev/null)"\n',
+            'print -r -- "$(jq .x <<< "$j" 2> /dev/null)"\n',
+        ],
+    ]) {
+        const result = await guarded(before, after);
+        assert.equal(result.status, 0, result.stderr);
+        assert.equal(result.text, after);
+    }
+});
+
+test("the guard refuses a layout that changes a quoted word or an expansion", async () => {
+    for (const [before, after] of [
+        ['print -r -- "a b"\n', 'print -r -- "ab"\n'],
+        ["print -r -- 'a b'\n", "print -r -- 'ab'\n"],
+        ["print -r -- ${(j: :)argv}\n", "print -r -- ${(j::)argv}\n"],
+        ['PS1="${PS1//"\\${x}"/}"\n', 'PS1="${PS1//"\\${x/}"/}"\n'],
+    ]) {
+        const result = await guarded(before, after);
+        assert.equal(result.status, 1, after);
+        assert.equal(result.text, before, after);
+        assert.match(
+            result.stderr,
+            /a\.zsh: left as it was: shuck's layout would change what it means/,
+        );
+    }
+});
+
+test("the guard refuses whenever it cannot be sure", async () => {
+    const failed = await guarded("(( x == 1 ))\n", "((x == 1))\n", {
+        STUB_EXIT: "1",
+    });
+    assert.equal(failed.status, 1);
+    assert.equal(failed.text, "(( x == 1 ))\n");
+    assert.match(failed.stderr, /left as it was: shuck failed to format it/);
+
+    const unreadable = await guarded("}\nprint a\n", "}\nprint  a\n");
+    assert.equal(unreadable.status, 1);
+    assert.equal(unreadable.text, "}\nprint a\n");
+    assert.match(unreadable.stderr, /left as it was: zsh cannot read it/);
+
+    // A PATH holding all the wrapper needs but zsh.
+    const bin = await mkdtemp(join(tmpdir(), "hk-config-no-zsh-"));
+    zshRoots.push(bin);
+    for (const tool of [
+        "bash",
+        "cp",
+        "cmp",
+        "mktemp",
+        "rm",
+        "head",
+        "tail",
+        "grep",
+        "printf",
+        "tr",
+        "awk",
+        "env",
+    ]) {
+        const path = spawnSync("bash", ["-c", `command -v ${tool}`], {
+            encoding: "utf8",
+        }).stdout.trim();
+        if (path) await symlink(path, join(bin, tool));
+    }
+    const stub = await stubShuck();
+    const { root, read } = await zshFixture({ "a.zsh": "(( x == 1 ))\n" });
+    const result = spawnSync(lintZsh, ["--fix", "a.zsh"], {
+        cwd: root,
+        encoding: "utf8",
+        env: { PATH: `${stub}:${bin}`, CANDIDATES: root },
+    });
+    assert.equal(result.status, 1);
+    assert.match(
+        result.stderr,
+        /zsh is not installed, so no layout is written unverified/,
+    );
+    assert.equal(await read("a.zsh"), "(( x == 1 ))\n");
 });

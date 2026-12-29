@@ -92,6 +92,10 @@ the zsh job of chewygumxx/.github's shared CI, so
   tabs. A `# shuck: disable=<rule>` comment after a command covers the next
   command alone, and before the first command it covers the whole file.
 
+A repository mapping a `zsh` step of its own into the check hook should
+also replace or remove the shared one in the fix hook, which otherwise
+formats every Zsh script it finds with shuck.
+
 shuck comes from `tools.toml`, pinned at the shared CI's version. Until a
 repository's `check` runs this step, the shared CI's zsh job remains its
 only Zsh check, and `standard.yaml` keeps running that job even with

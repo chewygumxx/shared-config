@@ -151,6 +151,10 @@ old and the new anchor is unreleased.
   retries for up to 15 minutes. If it times out, run
   `gh run rerun <run-id> --failed` on the original Publish run to retry
   verification with the digest from the successful publish job.
+- If a release's Publish run never starts, as `release: published`
+  sometimes fails to start one, publish the release again: run
+  `gh release edit <tag> --draft=true`, then
+  `gh release edit <tag> --draft=false`. The tag stays where it was.
 - If the publish job failed, check its logs, the tag and npm before
   retrying the original run. If the verified bundle is missing, rerun
   the `release-artifacts` job via CI for that commit while GitHub still

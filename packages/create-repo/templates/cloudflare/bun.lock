@@ -6,10 +6,10 @@
       "name": "repo-tmpl",
       "devDependencies": {
         "@chewygumxx/agentic-library": "0.3.0",
-        "@chewygumxx/build-config": "0.3.9",
+        "@chewygumxx/build-config": "0.3.10",
         "@chewygumxx/common-config": "0.4.1",
         "@chewygumxx/doc-config": "0.1.0",
-        "@chewygumxx/validate-config": "0.3.9",
+        "@chewygumxx/validate-config": "0.3.10",
         "@cloudflare/vitest-plugin": "^1.10.3",
         "@cloudflare/workers-types": "^5.20261203.1",
         "vitest": "^5.1.2",
@@ -56,13 +56,13 @@
 
     "@chewygumxx/biome-config": ["@chewygumxx/biome-config@1.4.1", "", { "peerDependencies": { "@biomejs/biome": "^2.5.14" } }, "sha512-2ZeiXGIBsrtU88kEmuDwxeMbAKtHWPZ8UvEPBgMiJQxbrT2azZbHMAOhlXcp4p3hfmQ0HM4lmxlnD0FO7q+MXQ=="],
 
-    "@chewygumxx/build-config": ["@chewygumxx/build-config@0.3.9", "", { "dependencies": { "@chewygumxx/commitlint-config": "1.4.1", "@chewygumxx/compose-config": "0.3.0", "@chewygumxx/cz-commitlint": "1.0.2", "@chewygumxx/mise-tasks-config": "0.7.1", "@chewygumxx/vendir-config": "0.3.1", "@chewygumxx/worktrunk-config": "0.3.2", "commitizen": "4.3.2", "cz-git": "1.14.1" } }, "sha512-59JsxVNEwTmwNurZ+KKhmRew7akxX74je+Z3/JRwzwHbF2bdXLP8vftxrsLkES3vEh4MUzOaPBwMHnXTfT8J2A=="],
+    "@chewygumxx/build-config": ["@chewygumxx/build-config@0.3.10", "", { "dependencies": { "@chewygumxx/commitlint-config": "1.4.1", "@chewygumxx/compose-config": "0.3.1", "@chewygumxx/cz-commitlint": "1.0.2", "@chewygumxx/mise-tasks-config": "0.7.1", "@chewygumxx/vendir-config": "0.3.1", "@chewygumxx/worktrunk-config": "0.3.2", "commitizen": "4.3.2", "cz-git": "1.14.1" } }, "sha512-NDferlcENOK7xu303PZmedUaGy8ETcKQJif5nw3vwlxsggzYw5jYpJle2woK9JyAtY63/0LD0Keax5rCL5qemg=="],
 
     "@chewygumxx/commitlint-config": ["@chewygumxx/commitlint-config@1.4.1", "", { "dependencies": { "@commitlint/config-conventional": "^21.2.2", "@commitlint/load": "^21.2.3", "@commitlint/types": "^21.2.2", "conventional-changelog-conventionalcommits": "^10.4.0" }, "peerDependencies": { "@commitlint/cli": "^21.2.2" }, "bin": { "cgxx-commit-rules": "bin/cgxx-commit-rules.js" } }, "sha512-7RhVExv5G9ugmbxxt0H08qlmk7Yg/oLiMUun4PEyPLOwswW+ndiLEobK3GKietSAgi6J4Svs2jWa+TmTXc+67g=="],
 
     "@chewygumxx/common-config": ["@chewygumxx/common-config@0.4.1", "", { "dependencies": { "@chewygumxx/secretlint-rule-preset": "2.0.1", "secretlint": "14.1.0", "skills": "1.9.1", "sync-header-metadata": "2.4.3" } }, "sha512-lPG0umZb+O7n2X5stWhqvKlumtHnhMsnDOrkgDH7gl4jQu7rP5ZZXYDVYuBwiaa8Ou7x/ajoNpnDQ/1VYfZgOg=="],
 
-    "@chewygumxx/compose-config": ["@chewygumxx/compose-config@0.3.0", "", { "dependencies": { "smol-toml": "^1.9.1" }, "bin": { "cgxx-compose": "bin/cgxx-compose.js" } }, "sha512-Am79QKWn9PJpDvZ3J1UE6b80+vKcyyNENRmH18HL3h4+Py6btQGIHkNjuFEdori+lfaTX06iX9aZbO5GChuT3A=="],
+    "@chewygumxx/compose-config": ["@chewygumxx/compose-config@0.3.1", "", { "dependencies": { "smol-toml": "^1.9.1" }, "bin": { "cgxx-compose": "bin/cgxx-compose.js" } }, "sha512-Je4U2OGuS+H0vHHit3jnr3JYtKFwR0Q05gvoOTB20lCLxUYiudQAWVrkMxPHkSz7o9vk1xR7D6pzdPXGioHxOg=="],
 
     "@chewygumxx/cspell-config": ["@chewygumxx/cspell-config@1.2.4", "", { "peerDependencies": { "cspell": "^10.3.6" }, "bin": { "cgxx-cspell-words": "bin/cgxx-cspell-words.js" } }, "sha512-WCD5TyIFIuoCn4Mkave6/nTakpmQTgRzmN7KL4nUUp1TI2RgaS4dZvCOnv7AEwwSdwsXgH/+hGoxDhYtJ4dpnQ=="],
 
@@ -72,7 +72,7 @@
 
     "@chewygumxx/editorconfig-checker-config": ["@chewygumxx/editorconfig-checker-config@1.1.1", "", {}, "sha512-ey6Of5G5eO1fDda6Mxuo1Ujdcs9ZZkROvrn/jvYXp2e1ETfSCZf7In8ajV6TcisuEycMbvOCStE737lT10Y3qw=="],
 
-    "@chewygumxx/hk-config": ["@chewygumxx/hk-config@0.9.4", "", { "peerDependencies": { "@arethetypeswrong/cli": "^0.18.5", "@biomejs/biome": "2.6.8 || 2.6.9", "cspell": "^10.3.6", "knip": "^6.40.0", "markdownlint-cli2": ">=0.23.3 <0.25.0", "prettier": "^3.9.9", "publint": "^0.3.25", "remark-cli": "^12.0.1", "secretlint": "^13.0.7 || ^14.1.0", "sort-package-json": "^4.0.0", "sync-header-metadata": "^2.4.3", "typescript": "^7.0.2" }, "optionalPeers": ["@arethetypeswrong/cli", "@biomejs/biome", "cspell", "knip", "markdownlint-cli2", "prettier", "publint", "remark-cli", "secretlint", "sort-package-json", "sync-header-metadata", "typescript"], "bin": { "cgxx-lint-zsh": "bin/cgxx-lint-zsh", "cgxx-lint-emdash": "bin/cgxx-lint-emdash", "cgxx-lint-packages": "bin/cgxx-lint-packages" } }, "sha512-Kkj+air4ydRySxR/2hxw3SWpCDgwBPMoeTO4LTIuPXBH7DFpazClgOPUvJ9qVlo2bw5ZJwgE7MKo49ReuVxV2Q=="],
+    "@chewygumxx/hk-config": ["@chewygumxx/hk-config@0.9.5", "", { "peerDependencies": { "@arethetypeswrong/cli": "^0.18.5", "@biomejs/biome": "2.6.8 || 2.6.9", "cspell": "^10.3.6", "knip": "^6.40.0", "markdownlint-cli2": ">=0.23.3 <0.25.0", "prettier": "^3.9.9", "publint": "^0.3.25", "remark-cli": "^12.0.1", "secretlint": "^13.0.7 || ^14.1.0", "sort-package-json": "^4.0.0", "sync-header-metadata": "^2.4.3", "typescript": "^7.0.2" }, "optionalPeers": ["@arethetypeswrong/cli", "@biomejs/biome", "cspell", "knip", "markdownlint-cli2", "prettier", "publint", "remark-cli", "secretlint", "sort-package-json", "sync-header-metadata", "typescript"], "bin": { "cgxx-lint-zsh": "bin/cgxx-lint-zsh", "cgxx-lint-emdash": "bin/cgxx-lint-emdash", "cgxx-lint-packages": "bin/cgxx-lint-packages" } }, "sha512-qXlwIbw4Xd94+K3FXwkCpgbN8JgCF3ydnwz931MV7e0O9MTmbhjAwS2VBn+z/LWgLPDTePJRujz1oW2SCNPnAA=="],
 
     "@chewygumxx/jactionlint-config": ["@chewygumxx/jactionlint-config@0.3.3", "", {}, "sha512-eK5GtfZWqO0P/Af9VV0IA/TQOhnaucS8+Dux/Ij3PzC8SDY/dPEyLN0qCNgCDl3GYnAQsY3SYhIhjQWjg3ZH8A=="],
 
@@ -92,7 +92,7 @@
 
     "@chewygumxx/tsconfig": ["@chewygumxx/tsconfig@1.0.1", "", { "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-4mIj2tB1Q1O9yoNGKfYMBS3sQmX0guZvbAQFFKLVa5d0MrVKF4gx0hD70P2b1LMzVxG8VlpXfEBpDH/mL1FiPQ=="],
 
-    "@chewygumxx/validate-config": ["@chewygumxx/validate-config@0.3.9", "", { "dependencies": { "@arethetypeswrong/cli": "0.18.5", "@biomejs/biome": "2.6.9", "@chewygumxx/biome-config": "1.4.1", "@chewygumxx/commitlint-config": "1.4.1", "@chewygumxx/cspell-config": "1.2.4", "@chewygumxx/editorconfig-checker-config": "1.1.1", "@chewygumxx/hk-config": "0.9.4", "@chewygumxx/jactionlint-config": "0.3.3", "@chewygumxx/markdownlint-cli2-config": "1.2.0", "@chewygumxx/prettier-config": "1.0.2", "@chewygumxx/remark-preset": "1.2.0", "@chewygumxx/shellcheck-config": "1.1.1", "@chewygumxx/tombi-config": "0.0.3", "@chewygumxx/tsconfig": "1.0.1", "@chewygumxx/yamllint-config": "1.0.2", "@commitlint/cli": "21.3.0", "@types/bun": "1.4.5", "cspell": "10.6.0", "knip": "6.49.0", "markdownlint-cli2": "0.24.2", "prettier": "3.10.1", "publint": "0.3.25", "remark-cli": "12.0.1", "sort-package-json": "4.1.0", "typescript": "7.0.2" } }, "sha512-pnYfQOwWNyD5/j8TSoMX/Zg/hltn7q7gr+DpC3zBECTVj8mqDyqgKKUyw7CS1bo/UJvh5ttXPweqvXIdKMS3wA=="],
+    "@chewygumxx/validate-config": ["@chewygumxx/validate-config@0.3.10", "", { "dependencies": { "@arethetypeswrong/cli": "0.18.5", "@biomejs/biome": "2.6.9", "@chewygumxx/biome-config": "1.4.1", "@chewygumxx/commitlint-config": "1.4.1", "@chewygumxx/cspell-config": "1.2.4", "@chewygumxx/editorconfig-checker-config": "1.1.1", "@chewygumxx/hk-config": "0.9.5", "@chewygumxx/jactionlint-config": "0.3.3", "@chewygumxx/markdownlint-cli2-config": "1.2.0", "@chewygumxx/prettier-config": "1.0.2", "@chewygumxx/remark-preset": "1.2.0", "@chewygumxx/shellcheck-config": "1.1.1", "@chewygumxx/tombi-config": "0.0.3", "@chewygumxx/tsconfig": "1.0.1", "@chewygumxx/yamllint-config": "1.0.2", "@commitlint/cli": "21.3.0", "@types/bun": "1.4.5", "cspell": "10.6.0", "knip": "6.49.0", "markdownlint-cli2": "0.24.2", "prettier": "3.10.1", "publint": "0.3.25", "remark-cli": "12.0.1", "sort-package-json": "4.1.0", "typescript": "7.0.2" } }, "sha512-pwqoZ9n5IwTs59QYmgxmN334UW02pLp3AK5PAWk+pPZ8rITdhWlFTpRvtFNqEuzjzY8oVp+j00XER6dOtcAt3A=="],
 
     "@chewygumxx/vendir-config": ["@chewygumxx/vendir-config@0.3.1", "", { "bin": { "cgxx-vendir": "bin/cgxx-vendir.js" } }, "sha512-lChzsHcBqij7PcuX5F5t3h3fQBpESOnkeJBLPeP3rsJomL1weQ+svQxk6Dxd1qm3kK/pf+9Y0Kup3Ljg5VcYQw=="],
 

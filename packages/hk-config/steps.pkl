@@ -313,11 +313,25 @@ vendir: Config.Step = new {
     cache_inputs = inputs(List(".config/vendir.yml", "**/package.json", ".config/mise/**"))
 }
 
+// compose-config's command `mode`, or a pass without the package, unless
+// the repository declares sections of its own files in
+// .config/sections.toml: having opted in, it fails without the package.
+local function composeCommand(mode: String): String = """
+    if [ -e node_modules/.bin/cgxx-compose ]; then
+        bun run cgxx-compose \(mode)
+    elif [ -e .config/sections.toml ]; then
+        echo ".config/sections.toml declares sections, but @chewygumxx/compose-config is not installed" >&2
+        exit 1
+    fi
+    """
+
 /// The files compose-config writes from the shared files and the
-/// repository's overlays. A repository without compose-config passes.
+/// repository's overlays, and the sections of its own files that
+/// .config/sections.toml has it keep. A repository without compose-config
+/// passes, unless it declares sections.
 compose: Config.Step = new {
-    check = "test ! -e node_modules/.bin/cgxx-compose || bun run cgxx-compose check"
-    fix = "test ! -e node_modules/.bin/cgxx-compose || bun run cgxx-compose generate"
+    check = composeCommand("check")
+    fix = composeCommand("generate")
     exclusive = true
     cache = true
     cache_inputs = inputs(List("**/*"))

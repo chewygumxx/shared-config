@@ -92,7 +92,9 @@ repository's `check` package script run against the commit it pushed.
   `check: false` and `commitlint: false`, and is linted by `lint-format`.
 - **`check-lints: true` hands the lints to `check`.** It tells
   `lint-format` that the `check` script runs `@chewygumxx/hk-config`'s
-  lint steps, as `mise run check` does, so only the zsh lint runs there.
+  lint steps, as `mise run check` does, so none runs there, zsh's
+  included once the lockfile resolves hk-config 0.9.0 or later; before
+  that, the zsh lint still runs, with a notice to bump hk-config.
   Set it only when that holds, all the steps and not a subset, and
   something runs `check`: `check: true`, or a job of the repository's
   own, such as one varying its script for releases. Without it, every

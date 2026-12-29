@@ -202,3 +202,28 @@ test("cgxx-lint-zsh keeps Zsh as Zsh under a formatting-only config, root or nes
         assert.equal(run().status, 0);
     }
 });
+
+// shuck resolves a pattern against the configuration governing the file,
+// which may be nested, and may map the file to Zsh, or to sh. Neither the
+// mapping to Zsh nor the configuration's other settings may be lost, and a
+// mapping to sh is overridden. Neither script has a shebang to go by.
+test("cgxx-lint-zsh parses Zsh as Zsh beneath a nested config, keeping its settings", async () => {
+    const zshOnly = "(($+commands[git])) || return\nunused=1\n";
+    const { run } = await zshFixture({
+        "nest/.shuck.toml":
+            '[per-file-shell]\n"util/*" = "zsh"\n"other/*" = "sh"\n\n[lint]\nignore = ["C001"]\n',
+        "nest/util/a.zsh": zshOnly,
+        "nest/other/b": `# vim:set filetype=zsh:\n${zshOnly}`,
+    });
+    const result = run();
+    assert.equal(result.status, 0, result.output);
+});
+
+test("cgxx-lint-zsh matches a path holding glob characters as itself", async () => {
+    const { run } = await zshFixture({
+        "odd[1]/*x?.zsh": "unused=1\n",
+    });
+    const result = run();
+    assert.equal(result.status, 1);
+    assert.match(result.output, /C001/);
+});

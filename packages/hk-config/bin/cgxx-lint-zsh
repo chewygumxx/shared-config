@@ -56,6 +56,22 @@ is_zsh() {
     [[ $line == *=zsh ]]
 }
 
+# A shuck pattern matching exactly one file, by its absolute path: shuck
+# resolves a pattern against the configuration that governs the file, which
+# may be nested, so a path relative to here would match nothing beneath one.
+pattern() {
+    local path=$PWD/$1 char escaped=
+    while [[ -n $path ]]; do
+        char=${path:0:1}
+        path=${path:1}
+        case $char in
+        '*' | '?' | '[' | '{') escaped+="[$char]" ;;
+        *) escaped+=$char ;;
+        esac
+    done
+    printf '%s' "$escaped"
+}
+
 files=()
 shells=()
 for file in "$@"; do
@@ -63,7 +79,9 @@ for file in "$@"; do
     [[ -f $file && ! -L $file ]] || continue
     is_zsh "$file" || continue
     files+=("$file")
-    shells+=(--per-file-shell "$file:zsh")
+    # Added to the configuration's own mappings, not in place of them,
+    # which would also drop a nested configuration's.
+    shells+=(--extend-per-file-shell "$(pattern "$file"):zsh")
 done
 ((${#files[@]})) || exit 0
 

@@ -46,6 +46,7 @@ available and apply the repository's tool options and cache inputs.
 | `shfmt`             | Shell formatting                           | yes   |
 | `tombi`             | TOML, formatting included                  | yes   |
 | `yamllint`          | YAML                                       |       |
+| `zsh`               | Zsh scripts, formatting included, by shuck | yes   |
 | `compose`           | Files compose-config writes are current    | yes   |
 | `headers`           | Each file's repository and path header     | yes   |
 | `knip`              | Unused files and dependencies              |       |
@@ -70,6 +71,31 @@ package installed, as the validation collection does.
 `file:line:text` and, on GitHub Actions, also annotates it. The shared lint
 actions of [chewygumxx/.github](https://github.com/chewygumxx/.github) run
 it too, for repositories without this package.
+
+`zsh` runs `cgxx-lint-zsh`, which checks the Zsh scripts the same way as
+the zsh job of chewygumxx/.github's shared CI, so
+`mise run lint --all --step zsh` reproduces that job's verdict locally:
+
+- **Which files.** It takes every file and picks out the Zsh scripts by
+  extension, startup-file name, shebang or modeline, as the shared CI does.
+  hk's file types read no modeline, so a step relying on them would miss an
+  extensionless completion.
+- **Which dialect.** It parses each script as Zsh whatever a `.shuck.toml`
+  maps, so a configuration written for formatting alone cannot make shuck
+  read a completion as sh and rewrite `$+functions[x]` into arithmetic. It
+  gives shuck no other shell script: those stay with `shellcheck` and
+  `shfmt`.
+- **What it checks.** It runs `shuck check` and then `shuck format --diff`,
+  failing on either, and changes nothing; the `fix` hook formats instead.
+  Formatting follows the `.shuck.toml` nearest each script, nested ones
+  included. shuck reads no `.editorconfig`, so without one it indents with
+  tabs. A `# shuck: disable=<rule>` comment after a command covers the next
+  command alone, and before the first command it covers the whole file.
+
+shuck comes from `tools.toml`, pinned at the shared CI's version. Until a
+repository's `check` runs this step, the shared CI's zsh job remains its
+only Zsh check, and `standard.yaml` keeps running that job even with
+`check-lints: true`; a repository without this package keeps it unchanged.
 
 `hooks` holds the hooks a repository's `hk.pkl` takes whole: `check` and
 `fix`, which `mise run lint` and `mise run format` run; `pre-commit`, which

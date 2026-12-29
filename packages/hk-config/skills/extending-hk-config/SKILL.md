@@ -110,6 +110,13 @@ local cgxx = (shared) {
   root configuration files) widens lint and format to every file.
 - `packages` skips a private package; a published one must pass publint,
   and attw when it has `index.d.ts`.
+- `zsh` passing while the shared CI's zsh job fails, or the reverse, means
+  the two disagree on a file's selection, dialect or shuck version. The
+  step takes the same files as the job, parses them as Zsh and runs
+  `shuck format --diff` as well as `shuck check`. Compare `shuck --version`
+  with the pin in chewygumxx/.github's `actions/mise.toml`. A file indented
+  with spaces that shuck wants tabbed needs a `.shuck.toml` with `[format]`
+  settings, as shuck reads no `.editorconfig`.
 
 ## Bump hk or a linter
 

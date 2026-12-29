@@ -78,6 +78,8 @@ jobs:
         with:
             ref: ${{ needs.release-plan.outputs.changed == 'true' && github.sha || needs.standard.outputs.sha }}
             script: ${{ needs.release-plan.outputs.changed == 'true' && 'check:release' || 'check' }}
+            # hk-config's tests check cgxx-lint-zsh's guard, which runs zsh.
+            apt-packages: zsh
 
     release-artifacts:
         needs: [release-plan, check]

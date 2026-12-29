@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/yamllint-config",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Shared yamllint configuration for chewygumxx repositories",
     "keywords": [
         "yamllint",

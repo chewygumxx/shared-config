@@ -39,7 +39,9 @@
             "entry": ["test.js", "bin/*.js"]
         },
         "packages/hk-config": {
-            "entry": ["test.js"]
+            "entry": ["test.js"],
+            // The zsh step's linter, a mise tool its tools.toml pins.
+            "ignoreBinaries": ["shuck"]
         },
         "packages/cz-commitlint": {
             "entry": ["test.js"]

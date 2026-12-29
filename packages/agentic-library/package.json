@@ -13,6 +13,10 @@
         "directory": "packages/agentic-library"
     },
     "license": "GPL-3.0-only",
+    "files": [
+        "fragments/*.md",
+        "skills"
+    ],
     "publishConfig": {
         "access": "public",
         "provenance": true

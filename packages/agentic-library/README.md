@@ -31,6 +31,12 @@ miner of past sessions' corrections.
 A skill about a package's tool ships in that package's own `skills/`; this
 collection keeps those that span the agents themselves.
 
+`fragments/` holds practices that span repositories, for a repository's
+`AGENTS.md` to hold as sections that compose-config keeps current:
+`ci-verification.md`, the practice for verifying a change. A repository
+names each one it takes in `.config/sections.toml`, as
+[`@chewygumxx/compose-config`](./../compose-config) describes.
+
 ```sh
 bun add --dev --exact @chewygumxx/agentic-library
 ```

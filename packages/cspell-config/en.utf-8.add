@@ -27,6 +27,7 @@ cmdline
 commitizen
 commitlint
 commitlintrc
+compdef
 cyclable
 dotenv
 elif

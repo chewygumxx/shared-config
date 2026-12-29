@@ -440,15 +440,26 @@ export function main(argv, root = process.cwd()) {
         writeFileSync(path, text);
         layOut(declared, root);
     }
+    // Each file's sections are composed in turn on its text in memory, and
+    // a file is written only once all of every file's sections compose:
+    // any that cannot leaves every file as it was.
     const staleSections = [];
+    /** @type {Map<string, string>} */
+    const composed = new Map();
     for (const declared of sectionDeclarations(root)) {
-        const { text, current } = composeSection(declared, root);
-        if (current) continue;
-        if (command === "check") {
-            staleSections.push(`${declared.file}'s ${declared.id}`);
-            continue;
-        }
-        writeFileSync(join(root, declared.file), text);
+        const { text, current } = composeSection(
+            declared,
+            root,
+            composed.get(declared.file),
+        );
+        composed.set(declared.file, text);
+        if (!current) staleSections.push(`${declared.file}'s ${declared.id}`);
+    }
+    if (command === "generate") {
+        for (const [file, text] of composed)
+            if (readFileSync(join(root, file), "utf8") !== text)
+                writeFileSync(join(root, file), text);
+        staleSections.length = 0;
     }
     if (stale.length) {
         console.error(

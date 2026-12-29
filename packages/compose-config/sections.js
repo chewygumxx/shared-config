@@ -177,11 +177,16 @@ export const sectionDigest = (declared, root) =>
  * package's now.
  * @param {Section} declared
  * @param {string} root
+ * @param {string} [existing] the file's text, if not as on disk: as the
+ *     sections before this one in the same file leave it
  * @returns {{ text: string, current: boolean }}
  */
-export function composeSection(declared, root) {
+export function composeSection(
+    declared,
+    root,
+    existing = readText(join(root, declared.file)),
+) {
     const { id, file } = declared;
-    const existing = readText(join(root, file));
     if (existing === undefined)
         throw new Error(`${file} is missing, but holds the ${id} section`);
     const shared = sourceText(declared, root);

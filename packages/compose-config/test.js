@@ -481,3 +481,35 @@ test("digest prints what an exception records, for each section or those named",
         console.error = error;
     }
 });
+
+test("a file is written only once every section in it composes", () => {
+    main(["generate"], root);
+    writeFragment(practice);
+    write("node_modules/@o/guide/fragments/other.md", "Other practice.\n");
+    write(
+        ".config/sections.toml",
+        `[[section]]
+id = "ci-verification"
+file = "AGENTS.md"
+source = "@o/guide/fragments/ci-verification.md"
+
+[[section]]
+id = "other"
+file = "AGENTS.md"
+source = "@o/guide/fragments/other.md"
+`,
+    );
+    // The first section is stale; the second has no markers.
+    write("AGENTS.md", agents);
+    assert.throws(() => main(["generate"], root), /one <!-- section:other -->/);
+    assert.equal(read("AGENTS.md"), agents);
+    const both = `${agents}\n<!-- section:other -->\n<!-- /section:other -->\n`;
+    write("AGENTS.md", both);
+    assert.equal(main(["check"], root), 1);
+    assert.equal(main(["generate"], root), 0);
+    assert.match(
+        read("AGENTS.md"),
+        /Let the hooks run\.\n[\s\S]*Other practice\.\n<!-- \/section:other -->/,
+    );
+    assert.equal(main(["check"], root), 0);
+});

@@ -66,6 +66,12 @@ proposes each release from them.
 `mise install` installs the Git hooks. The pre-commit hook lints the
 staged files; the commit-msg hook runs commitlint.
 
+### Shared verification practice
+
+The `ci-verification` section that `.config/sections.toml` names holds the
+paragraph below, and `mise run format` keeps it current: edit around it,
+never inside.
+
 <!-- section:ci-verification -->
 Let the hooks run and fix reported failures. During development, run the
 smallest check that exercises the change. Leave routine full verification
@@ -73,15 +79,15 @@ to CI. When a job fails, identify which check failed and reproduce it
 where supported.
 <!-- /section:ci-verification -->
 
+### Repository checks
+
 Here, every push to `main` and every pull request runs
 `mise run check --all`: every lint step over every file, Zsh's included,
-and every test; the standard workflow's `lint-format` leaves its lints to
-it. Push rather than run it first, watch the run with `gh run watch`, and
-fix what it reports in a further commit. Reproduce a test with
+and every test; the standard workflow's `lint-format` leaves its lints
+to it. Push rather than run it first, watch the run with `gh run watch`,
+and fix what it reports in a further commit. Reproduce a test with
 `mise run test`, a lint step with `mise run lint --all --step <name>`,
-and the workflow with `mise run act`. The paragraph beginning "Let the
-hooks run" is the package's that `.config/sections.toml` names, kept
-current by `mise run format`: edit around it, never inside.
+and the workflow with `mise run act`.
 
 ## Skills and Sources
 

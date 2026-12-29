@@ -64,10 +64,17 @@ proposes each release from them.
 ## Hooks and CI
 
 `mise install` installs the Git hooks. The pre-commit hook lints the
-staged files; the commit-msg hook runs commitlint. The steps that check
-the whole project, and the tests, are left to CI, so run
-`mise run check --all` before pushing a change that may affect them. Fix
-what a hook reports; never skip it.
+staged files; the commit-msg hook runs commitlint. Fix what a hook
+reports; never skip it.
+
+CI checks the rest: every push to `main` and every pull request runs
+`mise run check --all`, each lint step over every file and every test.
+It is not a step to run before pushing: push, watch the run with
+`gh run watch`, and fix what it reports in a further commit. Locally,
+run only the narrowest task that covers the work at hand, to iterate on
+a change or reproduce a failure: `mise run test`, or
+`mise run lint --all --step <name>` for one step. To change what CI
+does, `mise run act` runs it in Docker.
 
 ## Skills and Sources
 

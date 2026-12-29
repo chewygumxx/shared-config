@@ -87,6 +87,17 @@ the zsh job of chewygumxx/.github's shared CI, so
   `shfmt`.
 - **What it checks.** It runs `shuck check` and then `shuck format --diff`,
   failing on either, and changes nothing; the `fix` hook formats instead.
+- **What it will not write.** shuck's formatter, at 0.2.3 and 0.2.7, can
+  change what a script means: it has rewritten `>>|` to `>>`, doubled the
+  pipe of a pipeline continued over backslashed lines, moved the brace of a
+  quoted pattern such as `${PS1//"\${x}"/}`, and mangled a quoted default
+  such as `"${*:-"..."}"`. The fix formats each script alone and, when zsh
+  no longer parses it or prints it back differently but for whitespace,
+  puts it back as it was, names it and fails: rewrite the construct. It
+  also deepens the indentation of a line continued inside a command
+  substitution nested in an expansion on every pass, so its check never
+  settles; hold such a substitution in a variable first. Without zsh, the
+  fix formats unverified, and says so.
   Formatting follows the `.shuck.toml` nearest each script, nested ones
   included. shuck reads no `.editorconfig`, so without one it indents with
   tabs. A `# shuck: disable=<rule>` comment after a command covers the next

@@ -117,6 +117,10 @@ local cgxx = (shared) {
   with the pin in chewygumxx/.github's `actions/mise.toml`. A file indented
   with spaces that shuck wants tabbed needs a `.shuck.toml` with `[format]`
   settings, as shuck reads no `.editorconfig`.
+- `zsh` fix naming a script "shuck's layout would change what it means"
+  left it alone: rewrite the construct the README lists, rather than
+  apply `shuck format` by hand. A check that fails again after every fix
+  is a continued line inside a nested substitution; hold it in a variable.
 
 ## Bump hk or a linter
 

@@ -227,3 +227,35 @@ test("cgxx-lint-zsh matches a path holding glob characters as itself", async () 
     assert.equal(result.status, 1);
     assert.match(result.output, /C001/);
 });
+
+// Each construct shuck's formatter has been seen to change the meaning of.
+const mislaid = {
+    "clobber.zsh": '#!/usr/bin/env zsh\ncat >>| "$1"\n',
+    "brace.zsh": '#!/usr/bin/env zsh\nPS1="${PS1//"\\${info}"/}"\n',
+    "default.zsh":
+        '#!/usr/bin/env zsh\nlocal m=(--message="${*:-"Lazy: $(date)"}")\n',
+    "pipe/pipe.zsh":
+        '#!/usr/bin/env zsh\nout="$(\n    herdr open --label "x" \\\n          --workspace "$W" \\\n          --path  "$p" \\\n          --no-focus | jq -r ".a"\n)"\nprint -r -- "$out"\n',
+    "pipe/.shuck.toml":
+        '[format]\nindent-style = "space"\nindent-width = 4\nkeep-padding = true\n',
+};
+
+test("cgxx-lint-zsh --fix leaves alone, and names, what shuck's layout would change", async () => {
+    const { run, read } = await zshFixture({
+        ...mislaid,
+        "plain.zsh": "#!/usr/bin/env zsh\nif (( $# )); then\n    :\nfi\n",
+    });
+    const result = run(["--fix"]);
+    assert.equal(result.status, 1, result.output);
+    for (const [path, text] of Object.entries(mislaid)) {
+        assert.equal(await read(path), text, path);
+        if (path.endsWith(".zsh"))
+            assert.match(
+                result.output,
+                new RegExp(
+                    `${path}: shuck's layout would change what it means`,
+                ),
+            );
+    }
+    assert.match(await read("plain.zsh"), /^if \(\(\$#\)\); then$/m);
+});

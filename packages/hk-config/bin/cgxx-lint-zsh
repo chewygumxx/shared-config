@@ -85,8 +85,48 @@ for file in "$@"; do
 done
 ((${#files[@]})) || exit 0
 
+# zsh's own canonical form of a script, its whitespace removed: zsh parses
+# the text as a function's body and prints that function back, its layout
+# normalised. Empty when zsh cannot.
+canonical() {
+    zsh -f -c '
+        emulate -L zsh
+        setopt extended_glob
+        eval "__cgxx_canonical() {
+$(<$1)
+}" 2>/dev/null || exit 1
+        functions __cgxx_canonical
+    ' zsh "$1" 2>/dev/null | tr -d ' \t\n' || true
+}
+
+# shuck's formatter can change what a script means: it has rewritten `>>|`
+# to `>>`, doubled a pipe, and moved a brace inside a quoted pattern. With
+# zsh at hand, each script is formatted alone, and put back as it was, and
+# named, when zsh no longer parses it or reads it differently.
 if [[ $fix == true ]]; then
-    exec shuck format --dialect zsh -- "${files[@]}"
+    if ! command -v zsh >/dev/null; then
+        echo "cgxx-lint-zsh: zsh is not installed, so shuck's layout goes unverified" >&2
+        exec shuck format --dialect zsh -- "${files[@]}"
+    fi
+    status=0
+    for file in "${files[@]}"; do
+        before=$(canonical "$file")
+        copy=$(mktemp)
+        cp -p -- "$file" "$copy"
+        shuck format --dialect zsh -- "$file" || status=1
+        if cmp -s -- "$file" "$copy"; then
+            rm -f -- "$copy"
+            continue
+        fi
+        after=$(canonical "$file")
+        if [[ $after != "$before" ]] || ! zsh -n -- "$file" 2>/dev/null; then
+            cp -p -- "$copy" "$file"
+            echo "$file: shuck's layout would change what it means, so it is left as it was; rewrite what shuck mislays" >&2
+            status=1
+        fi
+        rm -f -- "$copy"
+    done
+    exit "$status"
 fi
 
 output=()

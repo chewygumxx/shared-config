@@ -62,8 +62,8 @@ such as `AGENTS.md`, that a package owns, each between
 `<!-- section:<id> -->` and `<!-- /section:<id> -->`. Edit the text
 around a section freely; never inside it, which `mise run format`
 rewrites from the package. To differ from the package on purpose, add an
-`exception` with the digest of the package's text you reviewed and the
-reason, which the compose step's message gives when the text changes.
+`exception` with the reason and the digest of the package's text you
+reviewed, which `bun run cgxx-compose digest <id>` prints.
 
 ## When the compose step fails
 

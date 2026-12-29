@@ -102,7 +102,9 @@ the digest of the package's text it reviewed and why:
 exception = { digest = "sha256:…", reason = "Why this repository differs" }
 ```
 
-The section is then left as it is, until the package's text changes:
+`bun run cgxx-compose digest [id…]` prints the digest of each section's
+text as the package now gives it. The section is then left as it is, until
+the package's text changes:
 `check` and `generate` then fail until someone reviews the change and
 updates the digest. hk-config's `compose` step runs both, and fails when
 `.config/sections.toml` exists without this package.

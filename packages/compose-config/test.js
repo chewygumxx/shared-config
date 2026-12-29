@@ -457,3 +457,27 @@ ${practice}
         /<!-- section:ci-verification -->\nLet the hooks run\.\nLeave routine full verification to CI\.\n<!-- \/section/,
     );
 });
+
+test("digest prints what an exception records, for each section or those named", () => {
+    writeFragment(practice);
+    declareSection();
+    /** @type {string[]} */
+    const logged = [];
+    const log = console.log;
+    console.log = (/** @type {string} */ line) => logged.push(line);
+    try {
+        assert.equal(main(["digest"], root), 0);
+        assert.equal(main(["digest", "ci-verification"], root), 0);
+    } finally {
+        console.log = log;
+    }
+    const line = `AGENTS.md ci-verification ${digest(practice)}`;
+    assert.deepEqual(logged, [line, line]);
+    const error = console.error;
+    console.error = () => {};
+    try {
+        assert.equal(main(["digest", "nope"], root), 1);
+    } finally {
+        console.error = error;
+    }
+});

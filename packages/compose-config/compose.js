@@ -45,6 +45,7 @@ import { parse as parseToml, stringify as stringifyToml } from "smol-toml";
 import {
     composeSection,
     sectionDeclarations,
+    sectionDigest,
     sectionsFile,
 } from "./sections.js";
 
@@ -404,8 +405,25 @@ function layOut(declared, root) {
 /** @param {string[]} argv */
 export function main(argv, root = process.cwd()) {
     const [command, ...rest] = argv;
+    if (command === "digest") {
+        // Each declared section's, or those of the ids given.
+        const sections = sectionDeclarations(root).filter(
+            (declared) => !rest.length || rest.includes(declared.id),
+        );
+        if (!sections.length) {
+            console.error(
+                `No section in ${sectionsFile} is named ${rest.join(", ")}`,
+            );
+            return 1;
+        }
+        for (const declared of sections)
+            console.log(
+                `${declared.file} ${declared.id} ${sectionDigest(declared, root)}`,
+            );
+        return 0;
+    }
     if (rest.length || !["generate", "check"].includes(command ?? "")) {
-        console.error("Usage: cgxx-compose generate|check");
+        console.error("Usage: cgxx-compose generate|check|digest [id…]");
         return 2;
     }
     const stale = [];

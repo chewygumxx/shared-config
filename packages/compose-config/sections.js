@@ -162,6 +162,15 @@ export function fragmentBody(text) {
 }
 
 /**
+ * The digest of a section's text as its package now gives it, for an
+ * exception to record once the change is reviewed.
+ * @param {Section} declared
+ * @param {string} root
+ */
+export const sectionDigest = (declared, root) =>
+    digest(sourceText(declared, root));
+
+/**
  * What the section's file should hold, and whether it does. Throws where
  * writing cannot help: a missing file, source or marker, markers that are
  * ambiguous, or an exception reviewed against other text than the

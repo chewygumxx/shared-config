@@ -48,9 +48,13 @@ why rather than what.
 Release Please reads the commits since the last release: `feat` proposes
 a minor version, `fix` a patch, and a breaking change a major. Below 1.0,
 with `bump-minor-pre-major` as these repositories set it, a breaking
-change proposes a minor version. Other types release nothing
-on their own. In a monorepo, a commit belongs to the packages whose files
-it touches.
+change proposes a minor version. Which other types release is the
+repository's choice, by its `changelog-sections`: shared-config's lists
+`docs` and `ai` too, proposing a patch, as they change what a package
+publishes, its README and skills included. There, classify any change to
+published content, a skill's text included, as `feat`, `fix`, `docs` or
+`ai`. The remaining types release nothing on their own. In a monorepo, a
+commit belongs to the packages whose files it touches.
 
 Mark a breaking change with `!` after the type or scope, a footer, or
 both:

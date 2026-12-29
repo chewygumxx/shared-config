@@ -19,7 +19,7 @@
     },
     "packages/agentic-library": {
       "name": "@chewygumxx/agentic-library",
-      "version": "0.2.1",
+      "version": "0.3.0",
     },
     "packages/biome-config": {
       "name": "@chewygumxx/biome-config",
@@ -30,10 +30,10 @@
     },
     "packages/build-config": {
       "name": "@chewygumxx/build-config",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "dependencies": {
         "@chewygumxx/commitlint-config": "1.4.0",
-        "@chewygumxx/compose-config": "0.1.0",
+        "@chewygumxx/compose-config": "0.2.0",
         "@chewygumxx/cz-commitlint": "1.0.2",
         "@chewygumxx/mise-tasks-config": "0.7.1",
         "@chewygumxx/vendir-config": "0.3.1",
@@ -73,7 +73,7 @@
     },
     "packages/compose-config": {
       "name": "@chewygumxx/compose-config",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "bin": {
         "cgxx-compose": "bin/cgxx-compose.js",
       },
@@ -124,7 +124,7 @@
     },
     "packages/hk-config": {
       "name": "@chewygumxx/hk-config",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "bin": {
         "cgxx-lint-emdash": "bin/cgxx-lint-emdash",
         "cgxx-lint-packages": "bin/cgxx-lint-packages",
@@ -246,7 +246,7 @@
     },
     "packages/validate-config": {
       "name": "@chewygumxx/validate-config",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "dependencies": {
         "@arethetypeswrong/cli": "0.18.5",
         "@biomejs/biome": "2.6.9",
@@ -254,7 +254,7 @@
         "@chewygumxx/commitlint-config": "1.4.0",
         "@chewygumxx/cspell-config": "1.2.3",
         "@chewygumxx/editorconfig-checker-config": "1.1.0",
-        "@chewygumxx/hk-config": "0.9.1",
+        "@chewygumxx/hk-config": "0.9.2",
         "@chewygumxx/jactionlint-config": "0.3.2",
         "@chewygumxx/markdownlint-cli2-config": "1.2.0",
         "@chewygumxx/prettier-config": "1.0.1",

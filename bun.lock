@@ -83,7 +83,7 @@
     },
     "packages/create-repo": {
       "name": "@chewygumxx/create-repo",
-      "version": "4.8.0",
+      "version": "4.8.1",
       "bin": {
         "create-repo": "bin/create-repo.js",
       },
@@ -93,7 +93,7 @@
     },
     "packages/cspell-config": {
       "name": "@chewygumxx/cspell-config",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "bin": {
         "cgxx-cspell-words": "bin/cgxx-cspell-words.js",
       },
@@ -124,7 +124,7 @@
     },
     "packages/hk-config": {
       "name": "@chewygumxx/hk-config",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "bin": {
         "cgxx-lint-emdash": "bin/cgxx-lint-emdash",
         "cgxx-lint-packages": "bin/cgxx-lint-packages",
@@ -246,15 +246,15 @@
     },
     "packages/validate-config": {
       "name": "@chewygumxx/validate-config",
-      "version": "0.3.8",
+      "version": "0.3.9",
       "dependencies": {
         "@arethetypeswrong/cli": "0.18.5",
         "@biomejs/biome": "2.6.9",
         "@chewygumxx/biome-config": "1.4.1",
         "@chewygumxx/commitlint-config": "1.4.1",
-        "@chewygumxx/cspell-config": "1.2.3",
+        "@chewygumxx/cspell-config": "1.2.4",
         "@chewygumxx/editorconfig-checker-config": "1.1.1",
-        "@chewygumxx/hk-config": "0.9.3",
+        "@chewygumxx/hk-config": "0.9.4",
         "@chewygumxx/jactionlint-config": "0.3.3",
         "@chewygumxx/markdownlint-cli2-config": "1.2.0",
         "@chewygumxx/prettier-config": "1.0.2",

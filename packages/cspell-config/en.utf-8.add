@@ -81,6 +81,7 @@ rustup
 sarif
 SCRIPTDIR
 setext
+setopt
 shellcheck
 shfmt
 shiftwidth

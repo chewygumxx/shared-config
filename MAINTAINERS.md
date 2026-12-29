@@ -95,6 +95,13 @@ Bun lockfile together and proposes them in one commit. It refreshes the
 proposal when main advances. Its node-workspace plugin moves a
 collection's pin when a member releases, and releases the collection too.
 
+A package releases for each `feat`, `fix`, `perf`, `revert`, `docs` and
+`ai` commit touching it since its last release, as `changelog-sections` in
+`.config/release-please.json` lists them: its README and skills ship, so
+a change to them is a change to what it publishes. Classify such a change
+as one of those types; `chore`, `style`, `refactor`, `test`, `build`, `ci`,
+`tweak` and `release` release nothing on their own.
+
 With `gh` authenticated, run `mise run release:status` to inspect the open
 release PR or the current versions on remote main. Add `--main` to inspect
 main while a release PR is open, `--json` for machine-readable output, or

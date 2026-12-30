@@ -30,6 +30,7 @@ commitlintrc
 compdef
 cyclable
 dotenv
+Eemeli
 elif
 emdash
 emmylua

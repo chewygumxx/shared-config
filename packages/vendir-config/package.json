@@ -11,7 +11,7 @@
         "url": "git+https://github.com/chewygumxx/shared-config.git",
         "directory": "packages/vendir-config"
     },
-    "license": "0BSD OR CC0-1.0",
+    "license": "(0BSD OR CC0-1.0)",
     "type": "module",
     "exports": {
         "./tasks.toml": "./tasks.toml"

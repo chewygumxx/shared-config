@@ -15,7 +15,7 @@ compatibility: >-
   and npm 11.5.1 or later publish by OIDC; npm trust needs npm 11.15 or
   later and an account with 2FA. The script needs Node 18 or later alone,
   and network access to the registry.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

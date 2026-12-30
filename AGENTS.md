@@ -1,5 +1,5 @@
 ---
-spdx: 0BSD OR CC0-1.0
+spdx: (0BSD OR CC0-1.0)
 title: Repository Agentic Instructions
 ---
 

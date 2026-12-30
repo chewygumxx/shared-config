@@ -1,7 +1,7 @@
 ---
 ctime: 2026-09-29
 mtime: 2026-11-29
-spdx: 0BSD OR CC0-1.0
+spdx: (0BSD OR CC0-1.0)
 title: "@chewygumxx/create-repo"
 description: >-
   Creates a GitHub repository from one of the templates bundled in this package,

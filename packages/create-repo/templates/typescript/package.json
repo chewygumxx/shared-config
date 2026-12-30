@@ -13,7 +13,7 @@
         "type": "git",
         "url": "git+https://github.com/chewygumxx/repo-tmpl.git"
     },
-    "license": "0BSD OR CC0-1.0",
+    "license": "(0BSD OR CC0-1.0)",
     "type": "module",
     "scripts": {
         "check": "mise run check --all",

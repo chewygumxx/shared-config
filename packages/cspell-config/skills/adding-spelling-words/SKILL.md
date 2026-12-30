@@ -7,7 +7,7 @@ description: >-
   list every repository shares, with `mise run words:add`. Use when
   `mise run lint` or CI reports "Unknown word", or when introducing a
   name, tool or term the spell check does not know.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

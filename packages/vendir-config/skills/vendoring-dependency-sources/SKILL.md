@@ -7,7 +7,7 @@ description: >-
   worktrunk. Use when you need how a tool actually behaves at the pinned
   version, when vendor/ is missing or stale, when the vendir lint step
   fails, or when vendoring another repository's source.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

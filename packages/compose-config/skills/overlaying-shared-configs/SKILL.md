@@ -7,7 +7,7 @@ description: >-
   directive, an editorconfig-checker exclusion or a worktrunk hook is
   needed, when one of those files is about to be edited, or when the
   compose lint step fails.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

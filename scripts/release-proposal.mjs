@@ -1,5 +1,5 @@
 // vim:set expandtab shiftwidth=4 filetype=javascript:
-// SPDX-License-Identifier: 0BSD OR CC0-1.0
+// SPDX-License-Identifier: (0BSD OR CC0-1.0)
 
 //
 // ~chewygumxx/shared-config.git

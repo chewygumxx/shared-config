@@ -1,7 +1,7 @@
 ---
 ctime: 2026-11-29
 mtime: 2026-12-26
-spdx: 0BSD OR CC0-1.0
+spdx: (0BSD OR CC0-1.0)
 title: "@chewygumxx/vendir-config"
 description: >-
   vendir tasks that vendor the source of chewygumxx repositories' tools

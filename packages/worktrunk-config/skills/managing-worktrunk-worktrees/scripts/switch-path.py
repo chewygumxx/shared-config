@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # vim:set expandtab shiftwidth=4 filetype=python:
-# SPDX-License-Identifier: 0BSD OR CC0-1.0
+# SPDX-License-Identifier: (0BSD OR CC0-1.0)
 
 #
 #

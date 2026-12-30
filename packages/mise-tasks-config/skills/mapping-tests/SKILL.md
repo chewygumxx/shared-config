@@ -8,7 +8,7 @@ description: >-
   tasks; when a test file passes 20 KiB or holds several subjects'
   tests; or when mapping a repository's tests for `mise tasks` and `mise
   mcp`.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

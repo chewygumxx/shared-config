@@ -1,7 +1,7 @@
 ---
 ctime: 2026-11-29
 mtime: 2026-11-29
-spdx: 0BSD OR CC0-1.0
+spdx: (0BSD OR CC0-1.0)
 title: "@chewygumxx/worktrunk-config"
 description: >-
   worktrunk hooks that provision each new worktree of a chewygumxx

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: 0BSD OR CC0-1.0
+# SPDX-License-Identifier: (0BSD OR CC0-1.0)
 
 #
 #

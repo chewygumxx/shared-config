@@ -10,7 +10,7 @@ compatibility: >-
   Requires Worktrunk and Git 2.43 or newer to run commands. Examples
   were verified on Worktrunk v0.82.0. The optional headless switch helper
   uses the Python 3 standard library.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

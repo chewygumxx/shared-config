@@ -32,6 +32,15 @@ The packages ship agent skills for their own areas, linked into
 pin. A change to a package's behaviour belongs in its README and, where an
 agent would act on it, in its skill.
 
+## Licensing
+
+`REUSE.toml` gives every file `(0BSD OR CC0-1.0)` unless an annotation there
+says otherwise, and each package carries the root's `LICENSE` and the texts
+in `LICENSES/` it needs. Anything not chewygumxx's own, such as bundled
+third-party code, needs an annotation of its own and its licence's text in
+`LICENSES/`: the `reuse` step checks that the texts are there, not who wrote
+what.
+
 ## Commit Granularity and Message Linting
 
 Continuously granularly commit as you work. Compose single-line commit messages

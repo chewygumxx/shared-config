@@ -1,5 +1,5 @@
 // vim:set expandtab shiftwidth=4 filetype=javascript:
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 //
 //
@@ -51,7 +51,7 @@ const read = (path) => readFileSync(join(root, path), "utf8");
 const readToml = (path) => JSON.parse(JSON.stringify(parseToml(read(path))));
 
 const rc = `# vim:set expandtab shiftwidth=4 filetype=conf:
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 #
 #

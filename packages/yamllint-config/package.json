@@ -13,7 +13,7 @@
         "url": "git+https://github.com/chewygumxx/shared-config.git",
         "directory": "packages/yamllint-config"
     },
-    "license": "GPL-3.0-only",
+    "license": "0BSD OR CC0-1.0",
     "exports": {
         ".": "./config.yaml",
         "./config.yaml": "./config.yaml"

@@ -8,7 +8,7 @@ description: >-
   when bumping a @chewygumxx collection or a tool, when such a
   repository's checks, hooks or CI fail, or when bringing an existing
   repository to the setup.
-license: GPL-3.0-only
+license: 0BSD OR CC0-1.0
 ---
 
 <!--

@@ -1,7 +1,7 @@
 ---
 ctime: 2026-12-10
 mtime: 2026-12-10
-spdx: GPL-3.0-only
+spdx: 0BSD OR CC0-1.0
 title: "@chewygumxx/compose-config"
 description: >-
   Generates the configuration files a tool cannot extend, from shared files and

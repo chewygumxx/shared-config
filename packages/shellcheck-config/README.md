@@ -1,7 +1,7 @@
 ---
 ctime: 2026-10-05
 mtime: 2026-10-05
-spdx: GPL-3.0-only
+spdx: 0BSD OR CC0-1.0
 title: "@chewygumxx/shellcheck-config"
 description: >-
   ShellCheck's default checks plus the optional ones that catch mistakes rather

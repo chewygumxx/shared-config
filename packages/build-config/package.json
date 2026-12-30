@@ -12,7 +12,7 @@
         "url": "git+https://github.com/chewygumxx/shared-config.git",
         "directory": "packages/build-config"
     },
-    "license": "GPL-3.0-only",
+    "license": "0BSD OR CC0-1.0",
     "dependencies": {
         "@chewygumxx/commitlint-config": "1.4.1",
         "@chewygumxx/compose-config": "0.3.1",

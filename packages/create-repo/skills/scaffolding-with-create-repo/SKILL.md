@@ -8,7 +8,7 @@ description: >-
   scaffold a chewygumxx repository, to choose a template or its flags, or
   when a creation stops partway or the new repository's first CI run
   fails.
-license: GPL-3.0-only
+license: 0BSD OR CC0-1.0
 ---
 
 <!--

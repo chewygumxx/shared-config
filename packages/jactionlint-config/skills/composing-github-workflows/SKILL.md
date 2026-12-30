@@ -11,7 +11,7 @@ description: >-
   or ShellCheck (SC) finding in a workflow, or when a workflow behaves
   differently on GitHub than expected; not for a test or build that merely
   fails in CI.
-license: GPL-3.0-only
+license: 0BSD OR CC0-1.0
 ---
 
 <!--

@@ -1,5 +1,5 @@
 ---
-spdx: GPL-3.0-only
+spdx: 0BSD OR CC0-1.0
 title: Repository Agentic Instructions
 ---
 

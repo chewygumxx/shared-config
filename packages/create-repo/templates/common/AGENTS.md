@@ -103,8 +103,8 @@ pinned versions. Read it rather than guessing at a tool's behaviour.
 
 ## Repository Metadata
 
-`.repo-metadata.jsonc` holds the GitHub repository's description, topics
-and licence. CI applies it on every push to `main`, so edit those
+`.repo-metadata.jsonc` holds the GitHub repository's description and
+topics. CI applies it on every push to `main`, so edit those
 settings there, never in GitHub's web interface: nothing rejects a web
 edit, and the next push silently reverts it.
 

@@ -1,5 +1,5 @@
 // vim:set expandtab shiftwidth=4 filetype=jsonc:
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 //
 //
@@ -17,11 +17,7 @@
     "description": "Repository Template",
     "category": "repository",
     "is_template": true,
-    "topics": ["repo", "template", "repository"],
-    "license": {
-        "filepath": "./LICENSE",
-        "spdx_id": "GPL-3.0-only",
-        "full_name": "GNU General Public License v3.0 only",
-        "url": "https://spdx.org/licenses/GPL-3.0-only"
-    }
+    "topics": ["repo", "template", "repository"]
+    // No "license": the schema's spdx_id takes a single identifier, not
+    // the expression 0BSD OR CC0-1.0 that LICENSE and package.json carry.
 }

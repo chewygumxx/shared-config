@@ -1,0 +1,26 @@
+# vim:set expandtab shiftwidth=4 filetype=toml:
+# SPDX-License-Identifier: (0BSD OR CC0-1.0)
+
+#
+#
+# ~chewygumxx/repo-tmpl.git
+# ::: :/REUSE.toml
+#
+#
+
+#
+# https://reuse.software/spec-3.3/
+#
+# The copyright and licence of every file, whether or not its header says
+# so: many files, such as JSON, cannot hold one. Each licence's text is in
+# LICENSES/, and the reuse step of `mise run lint` checks them all. Give
+# what is not this repository's own, such as vendored code, an annotation
+# of its own, and its licence's text.
+#
+
+version = 1
+
+[[annotations]]
+path                    = "**"
+SPDX-FileCopyrightText  = "2026 chewygumxx"
+SPDX-License-Identifier = "(0BSD OR CC0-1.0)"

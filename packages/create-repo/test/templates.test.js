@@ -363,7 +363,7 @@ test("publish replaces the package, adds the build and the workflow", () => {
     );
     assert.ok(!("private" in pkg));
     assert.equal(pkg.name, "@chewygumxx/repo-tmpl");
-    assert.deepEqual(pkg.files, ["dist"]);
+    assert.deepEqual(pkg.files, ["dist", "LICENSES"]);
     assert.equal(pkg.scripts.prepack, "tsc -p tsconfig.build.json");
     assert.equal(pkg.publishConfig.provenance, true);
     assert.match(

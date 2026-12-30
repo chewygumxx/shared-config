@@ -19,5 +19,6 @@
     "is_template": true,
     "topics": ["repo", "template", "repository"]
     // No "license": the schema's spdx_id takes a single identifier, not
-    // the expression (0BSD OR CC0-1.0) that LICENSE and package.json carry.
+    // the expression (0BSD OR CC0-1.0) that REUSE.toml and package.json
+    // carry.
 }

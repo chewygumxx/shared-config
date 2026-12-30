@@ -34,6 +34,7 @@ import { parse } from "jsonc-parser";
 import {
     bunLock,
     commitlintScopes,
+    copyright,
     disableMetadataSync,
     headers,
     init,
@@ -61,6 +62,7 @@ const IDENTITY = {
 /** The standard template's edits. */
 const EDITS = [
     headers,
+    copyright,
     repoMetadata,
     packageJson,
     bunLock,
@@ -147,6 +149,39 @@ test("bunLock keeps the lock's layout", () =>
         assert.match(lock, /^ {6}"name": "derived-repo",$/m);
         assert.match(lock, /,\n {2}\},\n/);
     }));
+
+test("the owner holds the copyright, as of this year", () =>
+    initialised((dir) => {
+        assert.match(
+            read(dir, "LICENSE"),
+            /^Copyright \(C\) 2026 by example\n/,
+        );
+        const reuse = read(dir, "REUSE.toml");
+        assert.match(reuse, /^SPDX-FileCopyrightText\s*= "2026 example"$/m);
+        assert.match(
+            reuse,
+            /^SPDX-License-Identifier = "\(0BSD OR CC0-1\.0\)"$/m,
+        );
+        assert.doesNotMatch(read(dir, "LICENSE") + reuse, /chewygumxx/);
+    }));
+
+test("copyright fails without a copyright line in LICENSE", () => {
+    assert.throws(
+        () =>
+            initialised(
+                () => {},
+                {},
+                (dir) =>
+                    writeFileSync(
+                        join(dir, "LICENSE"),
+                        read(dir, "LICENSE").replace(/^Copyright .*\n/m, ""),
+                    ),
+            ),
+        (error) =>
+            error instanceof TemplateError &&
+            /the copyright line in LICENSE not found/.test(error.message),
+    );
+});
 
 test("bunLock fails when the lock has no root workspace name", () => {
     assert.throws(

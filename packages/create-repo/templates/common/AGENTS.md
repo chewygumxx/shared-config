@@ -101,6 +101,14 @@ and commit the lock.
 `vendor/` holds the source of the tools this repository pins, at the
 pinned versions. Read it rather than guessing at a tool's behaviour.
 
+## Licensing
+
+`REUSE.toml` gives every file `(0BSD OR CC0-1.0)` unless an annotation there
+says otherwise, and `LICENSES/` holds each licence's text. Anything that is
+not this repository's own, such as vendored code, needs an annotation of its
+own and its licence's text in `LICENSES/`: the `reuse` step checks that the
+texts are there, not who wrote what.
+
 ## Repository Metadata
 
 `.repo-metadata.jsonc` holds the GitHub repository's description and

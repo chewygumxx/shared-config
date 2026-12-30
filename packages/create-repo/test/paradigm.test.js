@@ -97,8 +97,13 @@ function schemaOf(file) {
     }[file];
 }
 
-/** TOML files whose tools publish no schema: compose-config's sections too. */
-const SCHEMALESS = new Set([".moxide.toml", ".config/sections.toml"]);
+/** TOML files whose tools publish no schema: compose-config's sections and
+ * REUSE.toml too. */
+const SCHEMALESS = new Set([
+    ".moxide.toml",
+    ".config/sections.toml",
+    "REUSE.toml",
+]);
 
 // tombi validates each TOML file by the schema it names, rather than
 // leaving tombi to look one up by name.

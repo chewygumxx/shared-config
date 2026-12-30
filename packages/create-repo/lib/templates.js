@@ -19,6 +19,7 @@ import { UsageError } from "./args.js";
 import {
     bunLock,
     commitlintScopes,
+    copyright,
     headers,
     packageJson,
     readme,
@@ -131,6 +132,7 @@ function workerName({ name }) {
 /** The identity edits every bun template makes. */
 const BUN_EDITS = [
     headers,
+    copyright,
     repoMetadata,
     packageJson,
     bunLock,

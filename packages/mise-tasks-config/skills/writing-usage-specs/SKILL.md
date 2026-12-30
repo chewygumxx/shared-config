@@ -8,7 +8,7 @@ description: >-
   shebang, or a mise task's usage field; or when generating shell
   completions, Markdown, man pages, SDKs or a breaking-change check from
   one with the usage CLI.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

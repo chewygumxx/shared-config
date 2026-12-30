@@ -1,7 +1,7 @@
 ---
 ctime: 2026-11-20
 mtime: 2026-11-29
-spdx: 0BSD OR CC0-1.0
+spdx: (0BSD OR CC0-1.0)
 title: "@chewygumxx/hk-config"
 description: >-
   Shared hk steps that lint and format chewygumxx repositories, for hk.pkl to

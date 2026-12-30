@@ -1,7 +1,7 @@
 ---
 ctime: 2026-09-29
 mtime: 2026-10-05
-spdx: 0BSD OR CC0-1.0
+spdx: (0BSD OR CC0-1.0)
 title: "@chewygumxx/yamllint-config"
 description: >-
   yamllint configuration that conforms to prettier's YAML output

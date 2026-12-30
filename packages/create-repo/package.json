@@ -13,7 +13,7 @@
         "url": "git+https://github.com/chewygumxx/shared-config.git",
         "directory": "packages/create-repo"
     },
-    "license": "0BSD OR CC0-1.0",
+    "license": "(0BSD OR CC0-1.0)",
     "type": "module",
     "bin": {
         "create-repo": "bin/create-repo.js"

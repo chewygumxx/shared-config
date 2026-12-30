@@ -1,5 +1,5 @@
 ---
-spdx: 0BSD OR CC0-1.0
+spdx: (0BSD OR CC0-1.0)
 title: composing-github-workflows evaluation
 description: >-
   The first evaluation of the composing-github-workflows skill: a review by

@@ -1,6 +1,6 @@
 #!/usr/bin/env -S usage bash
 # shellcheck shell=bash
-# SPDX-License-Identifier: 0BSD OR CC0-1.0
+# SPDX-License-Identifier: (0BSD OR CC0-1.0)
 
 #
 #

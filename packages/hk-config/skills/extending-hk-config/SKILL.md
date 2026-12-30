@@ -8,7 +8,7 @@ description: >-
   or a linter the steps run. Use when editing .config/hk.pkl, when
   `mise run lint` or the pre-commit hook fails or skips something
   unexpectedly, or when upgrading hk, Biome or another linter.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

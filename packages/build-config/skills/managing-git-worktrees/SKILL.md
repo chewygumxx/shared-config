@@ -7,7 +7,7 @@ description: >-
   repairing or removing a git worktree, or when a worktree lacks
   dependencies, git hooks, skills or ignored files such as .env that the
   main checkout has.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

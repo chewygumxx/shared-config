@@ -9,7 +9,7 @@ description: >-
   or does the wrong thing, when giving a repository a task of its own,
   replacing a shipped one, or changing a tool pin, and when a fresh clone
   or worktree is not yet provisioned.
-license: 0BSD OR CC0-1.0
+license: (0BSD OR CC0-1.0)
 ---
 
 <!--

@@ -7,7 +7,7 @@ description: >-
   Release-As footer that chooses a version. Use when committing in a
   chewygumxx repository, when the commit-msg hook rejects a message, when
   adding a commit scope, or when a release needs a particular version.
-license: GPL-3.0-only
+license: 0BSD OR CC0-1.0
 ---
 
 <!--

@@ -1,7 +1,7 @@
 ---
 ctime: 2026-10-04
 mtime: 2026-10-05
-spdx: GPL-3.0-only
+spdx: 0BSD OR CC0-1.0
 title: "@chewygumxx/remark-preset"
 description: >-
   remark-lint's recommended and consistency presets, with frontmatter, GFM, -

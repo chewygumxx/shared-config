@@ -1,7 +1,7 @@
 ---
 ctime: 2026-12-30
 mtime: 2026-12-30
-spdx: GPL-3.0-only
+spdx: 0BSD OR CC0-1.0
 title: CI verification
 description: >-
   The shared practice for verifying changes, which a repository's AGENTS.md

@@ -7,7 +7,7 @@ description: >-
   worktree hooks reach them. Use when adding, renaming, reviewing or
   laying out a repository's tasks, deciding what belongs in package.json
   scripts or the runtime's equivalent, or wiring hooks through mise.
-license: GPL-3.0-only
+license: 0BSD OR CC0-1.0
 ---
 
 <!--

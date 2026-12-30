@@ -1,7 +1,7 @@
 ---
 ctime: 2026-11-20
 mtime: 2026-11-29
-spdx: GPL-3.0-only
+spdx: 0BSD OR CC0-1.0
 title: "@chewygumxx/mise-tasks-config"
 description: >-
   The standard mise tasks of chewygumxx repositories, and the cgxx: templates

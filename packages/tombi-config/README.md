@@ -1,7 +1,7 @@
 ---
 ctime: 2026-11-20
 mtime: 2026-11-20
-spdx: GPL-3.0-only
+spdx: 0BSD OR CC0-1.0
 title: "@chewygumxx/tombi-config"
 description: >-
   Shared tombi configuration for chewygumxx repositories

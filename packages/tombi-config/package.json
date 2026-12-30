@@ -19,7 +19,8 @@
         "./tombi.toml": "./tombi.toml"
     },
     "files": [
-        "tombi.toml"
+        "tombi.toml",
+        "LICENSES"
     ],
     "publishConfig": {
         "access": "public",

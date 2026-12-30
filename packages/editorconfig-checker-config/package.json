@@ -18,7 +18,8 @@
         "./config.json": "./config.json"
     },
     "files": [
-        "config.json"
+        "config.json",
+        "LICENSES"
     ],
     "publishConfig": {
         "access": "public",

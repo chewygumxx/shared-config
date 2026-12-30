@@ -29,7 +29,8 @@
         "bin",
         "skills",
         "std.task.toml",
-        "validate.task.toml"
+        "validate.task.toml",
+        "LICENSES"
     ],
     "publishConfig": {
         "access": "public",

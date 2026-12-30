@@ -19,7 +19,8 @@
     "files": [
         "skills",
         "tools.toml",
-        "wt.toml"
+        "wt.toml",
+        "LICENSES"
     ],
     "publishConfig": {
         "access": "public",

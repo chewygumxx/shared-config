@@ -25,7 +25,8 @@
     "files": [
         "base.markdownlint-cli2.jsonc",
         "config.jsonc",
-        "relative-link-prefix.js"
+        "relative-link-prefix.js",
+        "LICENSES"
     ],
     "devDependencies": {
         "markdownlint": "^0.42.2"

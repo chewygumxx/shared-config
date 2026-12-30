@@ -22,7 +22,8 @@
         "bin",
         "compose.js",
         "sections.js",
-        "skills"
+        "skills",
+        "LICENSES"
     ],
     "dependencies": {
         "smol-toml": "^1.9.1"

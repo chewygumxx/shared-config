@@ -22,7 +22,8 @@
     },
     "files": [
         "tsconfig.json",
-        "bun.json"
+        "bun.json",
+        "LICENSES"
     ],
     "peerDependencies": {
         "typescript": "^7.0.2"

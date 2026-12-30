@@ -19,7 +19,8 @@
     },
     "files": [
         "config.yaml",
-        "skills"
+        "skills",
+        "LICENSES"
     ],
     "publishConfig": {
         "access": "public",

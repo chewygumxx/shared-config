@@ -23,7 +23,8 @@
         "bin",
         "skills",
         "tasks.toml",
-        "vendir.js"
+        "vendir.js",
+        "LICENSES"
     ],
     "publishConfig": {
         "access": "public",

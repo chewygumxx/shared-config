@@ -19,7 +19,8 @@
     "exports": "./index.js",
     "files": [
         "index.js",
-        "no-em-dash.js"
+        "no-em-dash.js",
+        "LICENSES"
     ],
     "dependencies": {
         "remark-frontmatter": "^5.0.0",

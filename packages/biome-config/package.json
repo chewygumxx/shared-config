@@ -19,7 +19,8 @@
     },
     "files": [
         "biome-manifest.json",
-        "config.json"
+        "config.json",
+        "LICENSES"
     ],
     "peerDependencies": {
         "@biomejs/biome": "^2.5.14"

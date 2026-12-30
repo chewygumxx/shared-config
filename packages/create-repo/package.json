@@ -22,7 +22,8 @@
         "bin",
         "lib",
         "skills",
-        "templates"
+        "templates",
+        "LICENSES"
     ],
     "dependencies": {
         "jsonc-parser": "^3.3.1"

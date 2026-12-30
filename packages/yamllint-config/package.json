@@ -19,7 +19,8 @@
         "./config.yaml": "./config.yaml"
     },
     "files": [
-        "config.yaml"
+        "config.yaml",
+        "LICENSES"
     ],
     "publishConfig": {
         "access": "public",

@@ -16,7 +16,8 @@
     "type": "module",
     "exports": "./index.js",
     "files": [
-        "index.js"
+        "index.js",
+        "LICENSES"
     ],
     "peerDependencies": {
         "prettier": "^3.9.9"

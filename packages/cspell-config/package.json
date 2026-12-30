@@ -28,7 +28,8 @@
         "config.yaml",
         "en.utf-8.add",
         "skills",
-        "words.js"
+        "words.js",
+        "LICENSES"
     ],
     "peerDependencies": {
         "cspell": "^10.3.6"

@@ -30,7 +30,8 @@
         "bin",
         "skills",
         "steps.pkl",
-        "tools.toml"
+        "tools.toml",
+        "LICENSES"
     ],
     "peerDependencies": {
         "@arethetypeswrong/cli": "^0.18.5",

@@ -18,7 +18,8 @@
     "type": "module",
     "exports": "./index.js",
     "files": [
-        "index.js"
+        "index.js",
+        "LICENSES"
     ],
     "dependencies": {
         "@secretlint/core": "^14.1.0",

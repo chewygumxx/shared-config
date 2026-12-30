@@ -19,7 +19,8 @@
         "./config.shellcheckrc": "./config.shellcheckrc"
     },
     "files": [
-        "config.shellcheckrc"
+        "config.shellcheckrc",
+        "LICENSES"
     ],
     "publishConfig": {
         "access": "public",

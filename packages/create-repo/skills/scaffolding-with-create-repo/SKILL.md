@@ -78,6 +78,10 @@ print a key or pass it on a command line.
 - A new `typescript --with publish` package publishes from its first
   release, once its first version is on npm and npm trusts its
   `publish.yaml`: see its README.
+- The repository starts under `(0BSD OR CC0-1.0)`, its owner holding the
+  copyright, declared in `REUSE.toml`, `LICENSES/` and `LICENSE`. For a
+  different licence or holder, change all three and `package.json`
+  together; `mise run lint` runs `reuse lint` over them.
 
 Keeping the new repository working afterwards, its pins, hooks and CI,
 is for the skills its own packages ship; consult them, if installed.

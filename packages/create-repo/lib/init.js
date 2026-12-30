@@ -320,6 +320,31 @@ export function headers({ dir, files, template, slug }) {
     if (count === 0) fail(`no file header naming ~${template}.git found`);
 }
 
+/**
+ * The copyright holder, the owner, as of this year: in LICENSE's copyright
+ * line and in REUSE.toml, which gives every file its copyright.
+ * @param {EditContext} context
+ */
+export function copyright({ dir, identity: { owner }, today }) {
+    const year = today.slice(0, 4);
+    editText(join(dir, "LICENSE"), (text) =>
+        replace(
+            text,
+            /^Copyright \(C\) \d{4} by .+$/m,
+            () => `Copyright (C) ${year} by ${owner}`,
+            "the copyright line in LICENSE",
+        ),
+    );
+    editText(join(dir, "REUSE.toml"), (text) =>
+        replace(
+            text,
+            /^(SPDX-FileCopyrightText\s*=\s*")[^"]*"$/m,
+            (_match, key) => `${key}${year} ${owner}"`,
+            "SPDX-FileCopyrightText in REUSE.toml",
+        ),
+    );
+}
+
 /** @param {EditContext} context */
 export function repoMetadata({
     dir,

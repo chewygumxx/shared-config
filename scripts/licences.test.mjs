@@ -46,3 +46,24 @@ for (const dir of packages) {
             assert.ok(pkg.files.includes("LICENSES"), "files omits LICENSES");
     });
 }
+
+// create-repo's templates start a repository under the root's licence: the
+// common layer holds the texts, and init names the new holder.
+test("the templates carry the root's LICENSE and its licences' texts", () => {
+    const templates = join("packages", "create-repo", "templates");
+    const { license } = JSON.parse(read(templates, "bun", "package.json"));
+    assert.equal(license, JSON.parse(read("package.json")).license);
+    assert.equal(read(templates, "common", "LICENSE"), read("LICENSE"));
+    const ids = licenceIds(license);
+    assert.deepEqual(
+        readdirSync(join(root, templates, "common", "LICENSES")).sort(),
+        ids.map((id) => `${id}.txt`).sort(),
+    );
+    for (const id of ids) {
+        assert.equal(
+            read(templates, "common", "LICENSES", `${id}.txt`),
+            read("LICENSES", `${id}.txt`),
+            `${id}.txt differs from the root's`,
+        );
+    }
+});

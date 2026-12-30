@@ -93,13 +93,15 @@ the zsh job of chewygumxx/.github's shared CI, so
   quoted pattern such as `${PS1//"\${x}"/}`, and mangled a quoted default
   such as `"${*:-"..."}"`. The fix formats each script alone, and keeps the
   result only when zsh parses it and prints it back as before, but for
-  whitespace outside quotes, `${…}` and `$'…'`, where it is not data. It
-  leaves the script as it was, names it and fails when the layout differs
-  otherwise, when shuck fails, when zsh cannot read the script, or when zsh
-  is missing; the check, without `--fix`, still shows shuck's diff. This
-  catches each mislaid construct above, but proves no equivalence: a
-  change of whitespace inside arithmetic, such as `a - -1` to `a--1`,
-  would pass.
+  whitespace outside quotes, `${…}` and `$'…'`. It leaves the script as it
+  was, names it and fails when the layout differs otherwise, when shuck
+  fails, when zsh cannot read the script, or when zsh is missing; the
+  check, without `--fix`, still shows shuck's diff. This catches each
+  mislaid construct above, but proves no equivalence: the comparison can
+  miss changes to argument boundaries, such as `print -- a b` becoming
+  `print -- ab`, to literal here-document text, or to whitespace inside
+  arithmetic, such as `a - -1` becoming `a--1`. Review the diff after
+  formatting.
   shuck also deepens the indentation of a line continued inside a command
   substitution nested in an expansion on every pass, so its check never
   settles; hold such a substitution in a variable first.

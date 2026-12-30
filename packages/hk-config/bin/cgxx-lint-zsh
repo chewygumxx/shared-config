@@ -86,9 +86,11 @@ done
 ((${#files[@]})) || exit 0
 
 # The whitespace zsh's printed form keeps as the source had it, removed
-# where it is not data: outside quotes and parameter expansions, as in an
-# arithmetic expression or a command substitution's text, which zsh prints
-# verbatim. Inside quotes, `${…}` and `$'…'`, every character stays.
+# outside quotes and parameter expansions, as in an arithmetic expression
+# or a command substitution's text, which zsh prints verbatim. Inside
+# quotes, `${…}` and `$'…'`, every character stays. Removing it elsewhere
+# can hide a change of argument boundaries or of a here-document's text:
+# this is a regression check, not proof that a layout means the same.
 read -r -d '' unpadded <<'AWK' || true
 BEGIN { RS = "\001" }
 {

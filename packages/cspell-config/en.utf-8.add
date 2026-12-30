@@ -69,6 +69,7 @@ nullary
 nvim
 oneline
 pipefail
+pipx
 precommand
 publint
 pypi

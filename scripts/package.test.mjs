@@ -58,7 +58,7 @@ beforeEach(async () => {
     await mkdir(join(root, "packages/set"));
     await writeFile(
         join(root, "package.json"),
-        json({ repository: "github:o/r", license: "GPL-3.0-only" }),
+        json({ repository: "github:o/r", license: "0BSD OR CC0-1.0" }),
     );
     await writeFile(join(root, "LICENSE"), "licence\n");
     await writeFile(join(root, "README.md"), readme);
@@ -121,8 +121,10 @@ test("new creates a package at 0.0.0 and registers it", async () => {
         "https://github.com/o/r/tree/main/packages/c-config#readme",
     );
     assert.deepEqual(pkg.publishConfig, { access: "public", provenance: true });
+    assert.equal(pkg.license, "0BSD OR CC0-1.0");
     assert.equal(await read("packages/c-config/LICENSE"), "licence\n");
     const text = await read("packages/c-config/README.md");
+    assert.match(text, /^spdx: 0BSD OR CC0-1\.0$/m);
     assert.match(text, /^# @o\/c-config$/m);
     assert.match(text, /::: :\/packages\/c-config\/README\.md/);
     assert.match(text, /^ {2}- c$/m);

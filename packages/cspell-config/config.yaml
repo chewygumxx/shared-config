@@ -24,6 +24,8 @@ useGitignore: true
 
 ignorePaths:
     - "**/LICENSE"
+    # REUSE's verbatim licence texts.
+    - "**/LICENSES/**"
     - "**/*.lock"
     - "**/package-lock.json"
     - "**/lazy-lock.json"

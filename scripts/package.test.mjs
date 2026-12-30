@@ -8,7 +8,14 @@
 
 import { afterEach, beforeEach, test } from "bun:test";
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+    mkdir,
+    mkdtemp,
+    readdir,
+    readFile,
+    rm,
+    writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -17,6 +24,7 @@ import {
     checkCollections,
     compose,
     createPackage,
+    licenceIds,
     trustListed,
     wrap,
 } from "./package.mjs";
@@ -61,6 +69,9 @@ beforeEach(async () => {
         json({ repository: "github:o/r", license: "(0BSD OR CC0-1.0)" }),
     );
     await writeFile(join(root, "LICENSE"), "licence\n");
+    await mkdir(join(root, "LICENSES"));
+    for (const id of ["0BSD", "CC0-1.0", "ISC"])
+        await writeFile(join(root, "LICENSES", `${id}.txt`), `${id} text\n`);
     await writeFile(join(root, "README.md"), readme);
     await writeFile(join(root, ".commitlintrc.mts"), commitlint);
     await writeFile(
@@ -123,6 +134,14 @@ test("new creates a package at 0.0.0 and registers it", async () => {
     assert.deepEqual(pkg.publishConfig, { access: "public", provenance: true });
     assert.equal(pkg.license, "(0BSD OR CC0-1.0)");
     assert.equal(await read("packages/c-config/LICENSE"), "licence\n");
+    assert.deepEqual(
+        (await readdir(join(root, "packages/c-config/LICENSES"))).sort(),
+        ["0BSD.txt", "CC0-1.0.txt"],
+    );
+    assert.equal(
+        await read("packages/c-config/LICENSES/CC0-1.0.txt"),
+        "CC0-1.0 text\n",
+    );
     const text = await read("packages/c-config/README.md");
     assert.match(text, /^spdx: \(0BSD OR CC0-1\.0\)$/m);
     assert.match(text, /^# @o\/c-config$/m);
@@ -275,4 +294,17 @@ test("sync re-pins workspace members and lists their skills", async () => {
         tool: "2.0.0",
     });
     assert.deepEqual(pkg.skills, ["npm:@o/a-config"]);
+});
+
+test("licenceIds names each licence and exception once", () => {
+    assert.deepEqual(licenceIds("(0BSD OR CC0-1.0)"), ["0BSD", "CC0-1.0"]);
+    assert.deepEqual(licenceIds("(0BSD OR CC0-1.0) AND ISC"), [
+        "0BSD",
+        "CC0-1.0",
+        "ISC",
+    ]);
+    assert.deepEqual(
+        licenceIds("GPL-2.0-only WITH Classpath-exception-2.0 OR MIT or MIT"),
+        ["GPL-2.0-only", "Classpath-exception-2.0", "MIT"],
+    );
 });

@@ -18,8 +18,9 @@
 //   package.mjs check
 //   package.mjs bootstrap [<name>...]
 //
-// A new package starts at 0.0.0 and is registered with Release Please, the
-// commit scopes and the README's table. A collection pins each member
+// A new package starts at 0.0.0, under the root's licence, with its LICENSE
+// and the texts in LICENSES/ that the licence names, and is registered with
+// Release Please, the commit scopes and the README's table. A collection pins each member
 // exactly: a workspace package at its workspace version, any other at the
 // version bun.lock resolves, else npm's latest. Members that ship agent
 // skills are listed in the collection's `skills` field, which the skills
@@ -61,6 +62,18 @@ const sorted = (record) =>
     Object.fromEntries(
         Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
     );
+
+/**
+ * The licence and exception identifiers in an SPDX expression, each of
+ * which has its text in LICENSES/, as REUSE keeps them.
+ * @param {string} expression
+ */
+export function licenceIds(expression) {
+    const ids = expression
+        .split(/[\s()]+/)
+        .filter((token) => token && !/^(?:AND|OR|WITH)$/i.test(token));
+    return [...new Set(ids)];
+}
 
 /**
  * Wraps words greedily to lines of at most `width` characters, each
@@ -238,6 +251,13 @@ export async function createPackage(root, options) {
         ].join("\n"),
     );
     await cp(join(root, "LICENSE"), join(dir, "LICENSE"));
+    const ids = typeof license === "string" ? licenceIds(license) : [];
+    if (ids.length) await mkdir(join(dir, "LICENSES"));
+    for (const id of ids)
+        await cp(
+            join(root, "LICENSES", `${id}.txt`),
+            join(dir, "LICENSES", `${id}.txt`),
+        );
 
     const config = await readJson(join(root, releaseConfig));
     config.packages = sorted({

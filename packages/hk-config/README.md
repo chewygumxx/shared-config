@@ -51,15 +51,22 @@ available and apply the repository's tool options and cache inputs.
 | `headers`           | Each file's repository and path header     | yes   |
 | `knip`              | Unused files and dependencies              |       |
 | `packages`          | publint, and attw for typed packages       |       |
+| `reuse`             | REUSE compliance, by `reuse lint`          |       |
 | `sort_package_json` | `package.json` key order                   | yes   |
 | `tsc`               | Types                                      |       |
 | `vendir`            | `.config/vendir.yml` is current            | yes   |
 
-The last seven check the whole project on every run. The rest take the
+The last eight check the whole project on every run. The rest take the
 selected files. `lint` maps every step and `format` every step that fixes.
 `packages` skips a private package, `vendir` passes without
-`.config/vendir.yml`, and `compose` without
+`.config/vendir.yml`, `reuse` without `REUSE.toml`, and `compose` without
 [`@chewygumxx/compose-config`](./../compose-config).
+
+`reuse` checks that every file has a copyright holder and a licence,
+whether in its own header or from `REUSE.toml`, and that `LICENSES/` holds
+the text of each licence used. A repository opts in by adding
+`REUSE.toml`; `tools.toml` pins [reuse](https://reuse.software) through uv,
+as it does yamllint.
 
 `markdownlint` runs markdownlint-cli2 with the base options of
 [`@chewygumxx/markdownlint-cli2-config`](./../markdownlint-cli2-config),

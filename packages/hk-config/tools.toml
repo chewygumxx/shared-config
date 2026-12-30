@@ -26,5 +26,6 @@ shfmt                   = "3.14.1"
 tombi                   = "1.11.3"
 uv                      = "0.12.19"
 yamllint                = { version = "1.38.0", depends = [ "uv" ] }
+"pipx:reuse"            = { version = "6.3.0", depends = [ "uv" ] }
 # The zsh step's linter and formatter, at chewygumxx/.github's pin.
 "github:ewhauser/shuck" = "0.2.3"

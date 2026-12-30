@@ -25,7 +25,8 @@ editorconfig-checker's defaults with the indent size check off, which the
 shared CI of chewygumxx/.github takes from this package: YAML sequences,
 Markdown list continuations and verbatim licence text break it
 legitimately, and the formatters own indentation. Indent style, charset,
-line endings, trailing whitespace and final newlines are still checked.
+line endings, trailing whitespace and final newlines are still checked,
+except in `LICENSES/`, where REUSE keeps each licence's text as published.
 
 ## Usage
 

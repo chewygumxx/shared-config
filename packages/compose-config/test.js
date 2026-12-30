@@ -214,6 +214,19 @@ enable=require-double-brackets
     });
 });
 
+test("a new target carries the repository's licence expression whole", () => {
+    write(
+        "package.json",
+        JSON.stringify({ name: "repo", license: "0BSD OR CC0-1.0" }),
+    );
+    assert.equal(main(["generate"], root), 0);
+    assert.match(
+        read(".rc"),
+        /^# vim:.*\n# SPDX-License-Identifier: 0BSD OR CC0-1\.0\n\n/,
+    );
+    assert.equal(main(["check"], root), 0);
+});
+
 test("an overlay is appended, merged, or made a pipeline", () => {
     write(".config/overlay/rc", "# Why.\ndisable=SC1007\n");
     write(".config/overlay/ec.json", '{ "Exclude": ["b"] }');

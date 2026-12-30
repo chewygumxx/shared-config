@@ -315,9 +315,13 @@ vendir: Config.Step = new {
 
 /// REUSE compliance: each file's copyright and licence declared, by its
 /// header or REUSE.toml, and each licence's text in LICENSES/. A
-/// repository without REUSE.toml passes.
+/// repository without REUSE.toml passes. reuse reads every file git does
+/// not ignore, so the step runs alone: alongside, it can list a file
+/// another step writes and removes, as `attw --pack` does its tarball for
+/// `packages`, and then fail to read it.
 reuse: Config.Step = new {
     check = "test ! -f REUSE.toml || reuse lint --lines"
+    exclusive = true
     cache = true
     cache_inputs = inputs(List("**/*"))
 }

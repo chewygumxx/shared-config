@@ -66,7 +66,10 @@ selected files. `lint` maps every step and `format` every step that fixes.
 whether in its own header or from `REUSE.toml`, and that `LICENSES/` holds
 the text of each licence used. A repository opts in by adding
 `REUSE.toml`; `tools.toml` pins [reuse](https://reuse.software) through uv,
-as it does yamllint.
+as it does yamllint. reuse reads every file git does not ignore, so the step
+runs alone, with no other step writing files beside it. Ignore what other
+processes write into the tree, such as `*.tgz` for npm's tarballs, since
+the step cannot wait for them.
 
 `markdownlint` runs markdownlint-cli2 with the base options of
 [`@chewygumxx/markdownlint-cli2-config`](./../markdownlint-cli2-config),

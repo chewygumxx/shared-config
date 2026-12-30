@@ -41,4 +41,8 @@ names each one it takes in `.config/sections.toml`, as
 bun add --dev --exact @chewygumxx/agentic-library
 ```
 
+The checker script bundles [yaml](https://eemeli.org/yaml/), which is ISC,
+with its notice in `yaml.LICENSE` beside it. So the package, and the skill, are
+`(0BSD OR CC0-1.0) AND ISC`, where every other package is `(0BSD OR CC0-1.0)`.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

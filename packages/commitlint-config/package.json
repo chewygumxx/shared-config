@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/commitlint-config",
-    "version": "1.4.1",
+    "version": "1.5.0",
     "description": "Shared commitlint configuration for chewygumxx repositories",
     "keywords": [
         "commitlint",

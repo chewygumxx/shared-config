@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/prettier-config",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "description": "Shared Prettier configuration for chewygumxx repositories",
     "keywords": [
         "prettier",

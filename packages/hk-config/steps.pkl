@@ -313,6 +313,15 @@ vendir: Config.Step = new {
     cache_inputs = inputs(List(".config/vendir.yml", "**/package.json", ".config/mise/**"))
 }
 
+/// REUSE compliance: each file's copyright and licence declared, by its
+/// header or REUSE.toml, and each licence's text in LICENSES/. A
+/// repository without REUSE.toml passes.
+reuse: Config.Step = new {
+    check = "test ! -f REUSE.toml || reuse lint --lines"
+    cache = true
+    cache_inputs = inputs(List("**/*"))
+}
+
 // compose-config's command `mode`, or a pass without the package, unless
 // the repository declares sections of its own files in
 // .config/sections.toml: having opted in, it fails without the package.
@@ -355,6 +364,7 @@ lint: Mapping<String, Config.Step> = new {
     ["packages"] = packages
     ["prettier"] = prettier
     ["remark"] = remark
+    ["reuse"] = reuse
     ["secretlint"] = secretlint
     ["shellcheck"] = shellcheck
     ["shfmt"] = shfmt
@@ -388,7 +398,7 @@ format: Mapping<String, Config.Step> = new {
 
 /// The steps the pre-commit hook skips: those that check the whole project
 /// rather than the staged files. CI runs them, with the tests.
-hidden preCommitSkip: List<String> = List("compose", "headers", "knip", "packages", "sort_package_json", "tsc", "vendir")
+hidden preCommitSkip: List<String> = List("compose", "headers", "knip", "packages", "reuse", "sort_package_json", "tsc", "vendir")
 
 /// Further steps for the pre-commit hook to skip, such as a repository's
 /// own slow ones.

@@ -99,4 +99,20 @@ template dependencies and opens a separate PR for the scaffolder.
 See the [maintainer runbook](./MAINTAINERS.md) for focused checks, release
 status, CI rehearsal and recovery.
 
+## Licence
+
+What chewygumxx holds the rights to here is offered under
+`(0BSD OR CC0-1.0)`, at your option: the OSI-approved
+[Zero-Clause BSD licence](./LICENSES/0BSD.txt), or the
+[CC0 1.0 Universal](./LICENSES/CC0-1.0.txt) public domain dedication. To the
+extent possible under law, chewygumxx has waived all copyright and related
+or neighboring rights to this work.
+
+[`REUSE.toml`](./REUSE.toml) gives the copyright and licence of every file,
+and [`LICENSES/`](./LICENSES) each licence's text, as the
+[REUSE](https://reuse.software) specification has it. Third-party material
+keeps its own licence: the yaml that `agentic-library` bundles is ISC.
+`LICENSE` holds the 0BSD text alone, for GitHub to recognise, and each
+package ships `LICENSE` and `LICENSES/` as here.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

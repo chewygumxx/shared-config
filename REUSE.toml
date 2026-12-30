@@ -1,0 +1,43 @@
+# vim:set expandtab shiftwidth=4 filetype=toml:
+# SPDX-License-Identifier: (0BSD OR CC0-1.0)
+
+#
+#
+# ~chewygumxx/shared-config.git
+# ::: :/REUSE.toml
+#
+#
+
+#
+# https://reuse.software/spec-3.3/
+#
+# The copyright and licence of every file, whether or not its header says
+# so: many files, such as JSON, cannot hold one. A file's own header still
+# counts, unless an annotation below overrides it. Each licence's text is in
+# LICENSES/, and the reuse step of `mise run lint` checks them all.
+#
+
+version = 1
+
+[[annotations]]
+path                    = "**"
+SPDX-FileCopyrightText  = "2026 chewygumxx"
+SPDX-License-Identifier = "(0BSD OR CC0-1.0)"
+
+# yaml, bundled for check-skill.mjs, is its author's, under ISC.
+[[annotations]]
+path                    = [
+    "packages/agentic-library/skills/authoring-agent-skills/scripts/vendor/yaml.LICENSE",
+    "packages/agentic-library/skills/authoring-agent-skills/scripts/vendor/yaml.mjs",
+]
+precedence              = "override"
+SPDX-FileCopyrightText  = "Eemeli Aro <eemeli@gmail.com>"
+SPDX-License-Identifier = "ISC"
+
+# compose-config writes SPDX headers, so its code and tests hold strings that
+# reuse would take for licences of their own.
+[[annotations]]
+path                    = [ "packages/compose-config/compose.js", "packages/compose-config/test.js" ]
+precedence              = "override"
+SPDX-FileCopyrightText  = "2026 chewygumxx"
+SPDX-License-Identifier = "(0BSD OR CC0-1.0)"

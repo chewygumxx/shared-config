@@ -15,7 +15,7 @@ compatibility: >-
   Any client of the Agent Skills format. The scripts need Node 18.3 or
   later and nothing else; the miner reads Claude Code and Codex
   transcripts.
-license: (0BSD OR CC0-1.0)
+license: (0BSD OR CC0-1.0) AND ISC
 ---
 
 <!--

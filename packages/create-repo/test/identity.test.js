@@ -48,7 +48,6 @@ function initialised(template, features, identity, body) {
             {
                 edits: TEMPLATES[template].edits,
                 features,
-                today: "2026-10-01",
             },
         );
         body((file) => readFileSync(join(dir, file), "utf8"));

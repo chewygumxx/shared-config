@@ -177,18 +177,6 @@ function paragraph(text) {
 }
 
 /**
- * A YAML frontmatter entry: a quoted scalar when it fits in 80 columns,
- * otherwise a `>-` folded scalar wrapped under a two-space indent.
- * @param {string} key
- * @param {string} value
- */
-function yamlEntry(key, value) {
-    const line = `${key}: ${JSON.stringify(value)}`;
-    if (line.length <= 80) return line;
-    return `${key}: >-\n${wrap(value, 78).replace(/^/gm, "  ")}`;
-}
-
-/**
  * What an edit works on.
  * @typedef {object} EditContext
  * @property {string} dir the copy
@@ -198,7 +186,6 @@ function yamlEntry(key, value) {
  * @property {string} slug the new repository's `owner/name`
  * @property {string} template the template's own slug, from its
  *     .repo-metadata.jsonc
- * @property {string} today YYYY-MM-DD
  */
 
 /** @typedef {(context: EditContext) => void} Edit */
@@ -243,8 +230,8 @@ function namesTemplate({ owner, name, description, topics, scopes }) {
  * @param {string} dir the copy
  * @param {Identity} identity
  * @param {string[]} files the copy's files, relative to `dir`
- * @param {{ edits: Edit[], features?: string[], today?: string }} options
- *     the template's edits, its chosen features, and `today` as YYYY-MM-DD
+ * @param {{ edits: Edit[], features?: string[] }} options
+ *     the template's edits and its chosen features
  * @throws {TemplateError} for any failure, a missing or unreadable file
  *     included, and when the template's identity remains after the edits
  */
@@ -264,14 +251,9 @@ export function init(dir, identity, files, options) {
  * @param {string} dir
  * @param {Identity} identity
  * @param {string[]} files
- * @param {{ edits: Edit[], features?: string[], today?: string }} options
+ * @param {{ edits: Edit[], features?: string[] }} options
  */
-function rewrite(
-    dir,
-    identity,
-    files,
-    { edits, features = [], today = new Date().toISOString().slice(0, 10) },
-) {
+function rewrite(dir, identity, files, { edits, features = [] }) {
     const template = parse(
         readFileSync(join(dir, ".repo-metadata.jsonc"), "utf8"),
     )?.slug;
@@ -286,7 +268,6 @@ function rewrite(
         features: new Set(features),
         slug: `${identity.owner}/${identity.name}`,
         template,
-        today,
     };
     for (const edit of edits) edit(context);
     const remaining = namesTemplate(identity);
@@ -455,45 +436,19 @@ export function wranglerName({ dir, identity: { name } }) {
 }
 
 /**
- * The frontmatter, and the heading, introduction and "Using this template"
- * section, which become the name and the description.
+ * The heading, introduction and "Using this template" section, which
+ * become the name and the description.
  * @param {EditContext} context
  */
-export function readme({
-    dir,
-    identity: { name, description, topics },
-    today,
-}) {
-    editText(join(dir, "README.md"), (text) => {
-        const tags = topics.length
-            ? `tags:\n${topics.map((topic) => `  - ${topic}\n`).join("")}`
-            : "tags: []\n";
-        // An entry is its key line plus any more-indented continuation
-        // lines, so a folded scalar is replaced whole.
-        const entry = (/** @type {string} */ key) =>
-            new RegExp(`^${key}:.*(?:\\n {2}.*)*$`, "m");
-        text = replace(text, /^ctime: .*$/m, () => `ctime: ${today}`, "ctime");
-        text = replace(text, /^mtime: .*$/m, () => `mtime: ${today}`, "mtime");
-        text = replace(
-            text,
-            entry("title"),
-            () => yamlEntry("title", name),
-            "title",
-        );
-        text = replace(
-            text,
-            entry("description"),
-            () => yamlEntry("description", description),
-            "description",
-        );
-        text = replace(text, /^tags:\n(?: {2}- .*\n)+/m, () => tags, "tags");
-        return replace(
+export function readme({ dir, identity: { name, description } }) {
+    editText(join(dir, "README.md"), (text) =>
+        replace(
             text,
             /^# repo-tmpl\n\n[\s\S]*?\n## Using this template\n[\s\S]*?\n(?=## )/m,
             () => `# ${name}\n\n${paragraph(description)}\n\n`,
             'the heading, intro and "Using this template" in README.md',
-        );
-    });
+        ),
+    );
 }
 
 /**

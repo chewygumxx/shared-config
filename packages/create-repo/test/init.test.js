@@ -11,8 +11,7 @@
 // @ts-check
 
 // The description has quotes, a colon, a bare URL and more than 80
-// characters, so the README frontmatter's folded scalar, the body's links and
-// its wrapping are exercised.
+// characters, so the README body's links and its wrapping are exercised.
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -93,7 +92,6 @@ function initialised(body, changes = {}, before = () => {}, features = []) {
         init(dir, { ...IDENTITY, ...changes }, files, {
             edits: EDITS,
             features,
-            today: "2026-10-01",
         });
         body(dir, files);
     } finally {
@@ -234,7 +232,6 @@ function withWrangler(text) {
         writeFileSync(join(dir, "wrangler.jsonc"), text);
         init(dir, IDENTITY, [...files, "wrangler.jsonc"], {
             edits: [...EDITS, wranglerName],
-            today: "2026-10-01",
         });
         return read(dir, "wrangler.jsonc");
     } finally {
@@ -264,13 +261,10 @@ test("wranglerName fails when wrangler.jsonc has no name", () => {
     );
 });
 
-test("README frontmatter, heading and body", () =>
+test("README heading and body, with no frontmatter", () =>
     initialised((dir) => {
         const readme = read(dir, "README.md");
-        assert.match(readme, /^ctime: 2026-10-01$/m);
-        assert.match(readme, /^mtime: 2026-10-01$/m);
-        assert.match(readme, /^description: >-$/m);
-        assert.match(readme, /^tags:\n {2}- alpha\n {2}- beta\n/m);
+        assert.match(readme, /^<!--\n/);
         assert.match(readme, /^# derived-repo$/m);
         assert.match(readme, /<https:\/\/example\.com\/docs>/);
     }));
@@ -361,10 +355,13 @@ test("scopes are added after the template's own", () =>
         assert.match(config, /fullName: "Command Line"/);
     }));
 
-test("no topics leaves empty tags; no scopes leaves commitlint alone", () =>
+test("no topics leaves no keywords; no scopes leaves commitlint alone", () =>
     initialised(
         (dir) => {
-            assert.match(read(dir, "README.md"), /^tags: \[\]$/m);
+            assert.deepEqual(
+                JSON.parse(read(dir, "package.json")).keywords,
+                [],
+            );
             assert.equal(
                 read(dir, ".commitlintrc.mts"),
                 read(
@@ -388,12 +385,17 @@ test("a template change init does not know about fails", () => {
                 (dir) =>
                     writeFileSync(
                         join(dir, "README.md"),
-                        read(dir, "README.md").replace(/^ctime: .*\n/m, ""),
+                        read(dir, "README.md").replace(
+                            "## Using this template",
+                            "## Use",
+                        ),
                     ),
             ),
         (error) =>
             error instanceof TemplateError &&
-            /ctime not found/.test(error.message),
+            /the heading, intro and "Using this template" in README\.md not found/.test(
+                error.message,
+            ),
     );
 });
 
@@ -463,13 +465,11 @@ test("each edit sees the identity, features and both slugs", () =>
                 },
             ],
             features: ["publish"],
-            today: "2026-10-01",
         });
         assert.equal(seen.length, 1);
         assert.equal(seen[0].slug, "example/derived-repo");
         assert.equal(seen[0].template, "someone/tmpl");
         assert.deepEqual([...seen[0].features], ["publish"]);
-        assert.equal(seen[0].today, "2026-10-01");
     }));
 
 test("the template's identity left in a file fails, naming it", () =>

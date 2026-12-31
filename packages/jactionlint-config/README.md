@@ -1,18 +1,3 @@
----
-ctime: 2026-12-10
-mtime: 2026-12-10
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/jactionlint-config"
-description: >-
-  jactionlint's correctness checks for GitHub workflows, composite actions and
-  Dependabot's configuration.
-tags:
-  - npm
-  - config
-  - jactionlint
-  - github-actions
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

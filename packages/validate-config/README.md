@@ -1,19 +1,3 @@
----
-ctime: 2026-11-29
-mtime: 2026-11-29
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/validate-config"
-description: >-
-  The validation tooling of chewygumxx repositories in one devDependency:
-  the configurations hk runs its steps by, the steps, and the CLIs they run.
-tags:
-  - npm
-  - config
-  - collection
-  - lint
-  - format
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

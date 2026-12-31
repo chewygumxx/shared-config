@@ -1,17 +1,3 @@
----
-ctime: 2026-10-04
-mtime: 2026-10-05
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/biome-config"
-description: >-
-  Biome settings taking indentation and line endings from .editorconfig, with
-  the recommended rules and import sorting.
-tags:
-  - npm
-  - config
-  - biome
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

@@ -1,18 +1,3 @@
----
-ctime: 2026-10-04
-mtime: 2026-10-05
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/cz-commitlint"
-description: >-
-  @commitlint/cz-commitlint, listing each type and scope by the title its prompt
-  configuration gives it.
-tags:
-  - npm
-  - config
-  - commitlint
-  - commitizen
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

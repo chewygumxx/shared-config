@@ -1,18 +1,3 @@
----
-ctime: 2026-10-04
-mtime: 2026-10-05
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/remark-preset"
-description: >-
-  remark-lint's recommended and consistency presets, with frontmatter, GFM, -
-  bullets and an 80-column prose limit.
-tags:
-  - npm
-  - config
-  - remark
-  - markdown
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

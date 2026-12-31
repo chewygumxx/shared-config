@@ -1,18 +1,3 @@
----
-ctime: 2026-11-29
-mtime: 2026-11-29
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/agentic-library"
-description: >-
-  Agent assets for chewygumxx repositories beyond those the configuration
-  packages ship with their tools: the skill for writing agent skills.
-tags:
-  - npm
-  - config
-  - collection
-  - agents
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

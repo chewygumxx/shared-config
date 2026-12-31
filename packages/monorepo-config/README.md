@@ -1,17 +1,3 @@
----
-ctime: 2026-11-29
-mtime: 2026-11-29
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/monorepo-config"
-description: >-
-  Monorepository tooling for chewygumxx repositories, reserved and empty for now.
-tags:
-  - npm
-  - config
-  - collection
-  - monorepo
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

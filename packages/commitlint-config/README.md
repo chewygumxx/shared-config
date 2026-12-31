@@ -1,17 +1,3 @@
----
-ctime: 2026-10-04
-mtime: 2026-10-05
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/commitlint-config"
-description: >-
-  Conventional Commits with a 50-character header, a 72-character body, fixed
-  types and optional scopes.
-tags:
-  - npm
-  - config
-  - commitlint
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

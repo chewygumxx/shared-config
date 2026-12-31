@@ -1,17 +1,3 @@
----
-ctime: 2026-10-05
-mtime: 2026-10-05
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/secretlint-rule-preset"
-description: >-
-  secretlint's recommended preset, plus two rules for what a repository should
-  never track.
-tags:
-  - npm
-  - config
-  - secretlint
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

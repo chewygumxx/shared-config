@@ -1,18 +1,3 @@
----
-ctime: 2026-11-29
-mtime: 2026-11-29
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/build-config"
-description: >-
-  The development environment of chewygumxx repositories in one
-  devDependency: the mise tasks, commits, worktrees and vendored sources.
-tags:
-  - npm
-  - config
-  - collection
-  - tasks
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

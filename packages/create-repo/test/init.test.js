@@ -150,12 +150,15 @@ test("bunLock keeps the lock's layout", () =>
         assert.match(lock, /,\n {2}\},\n/);
     }));
 
-test("the owner holds the copyright, as of this year", () =>
+test("the repository's contributors hold the copyright", () =>
     initialised((dir) => {
         assert.match(read(dir, "LICENSE"), /^BSD Zero Clause License\n\n/);
         assert.doesNotMatch(read(dir, "LICENSE"), /Copyright/);
         const reuse = read(dir, "REUSE.toml");
-        assert.match(reuse, /^SPDX-FileCopyrightText\s*= "2026 example"$/m);
+        assert.match(
+            reuse,
+            /^SPDX-FileCopyrightText\s*= "Contributors to derived-repo"$/m,
+        );
         assert.match(
             reuse,
             /^SPDX-License-Identifier = "\(0BSD OR CC0-1\.0\)"$/m,

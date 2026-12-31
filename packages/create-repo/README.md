@@ -100,9 +100,10 @@ shared configuration packages:
 - **The licence**, `(0BSD OR CC0-1.0)`, declared as
   [REUSE](https://reuse.software) has it: `REUSE.toml` gives every file
   its copyright and licence, `LICENSES/` holds both texts, and `LICENSE`
-  holds 0BSD's alone, for GitHub to recognise. The owner holds the
-  copyright, as of the year the repository is created, and hk-config's
-  `reuse` step keeps the declarations whole.
+  holds 0BSD's alone, for GitHub to recognise. `REUSE.toml` names the
+  repository's contributors, as `Contributors to <name>`, as the
+  copyright holder, and hk-config's `reuse` step keeps the declarations
+  whole.
 
 `--template` chooses one, `standard` by default, and `--with` turns on its
 optional features; `--help` lists both. A package version always creates
@@ -124,8 +125,8 @@ that holds a `package.json` holds its `bun.lock`; regenerate it with
 The templates' identity stays `chewygumxx/repo-tmpl`:
 `~chewygumxx/repo-tmpl.git` in every file header and the slug in
 `.repo-metadata.jsonc` are what `lib/init.js` finds and rewrites for each
-new repository, as it does the holder, `chewygumxx`, and the year in
-`REUSE.toml`. They look stale but are not, so `.gitattributes` keeps the
+new repository, as it does the holder in `REUSE.toml`, `Contributors to
+repo-tmpl`. They look stale but are not, so `.gitattributes` keeps the
 header sync out of `templates/`. After its edits, init fails if
 `repo-tmpl`, or the identifier form `repo_tmpl`, remains anywhere.
 

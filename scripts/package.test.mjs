@@ -121,7 +121,6 @@ test("new creates a package at 0.0.0 and registers it", async () => {
         scope: "c",
         title: "C",
         keywords: ["c"],
-        date: "2026-01-02",
     });
     const pkg = await readJson("packages/c-config/package.json");
     assert.equal(pkg.name, "@o/c-config");
@@ -143,10 +142,10 @@ test("new creates a package at 0.0.0 and registers it", async () => {
         "CC0-1.0 text\n",
     );
     const text = await read("packages/c-config/README.md");
-    assert.match(text, /^spdx: \(0BSD OR CC0-1\.0\)$/m);
+    assert.match(text, /^<!--\n/);
     assert.match(text, /^# @o\/c-config$/m);
     assert.match(text, /::: :\/packages\/c-config\/README\.md/);
-    assert.match(text, /^ {2}- c$/m);
+    assert.deepEqual(pkg.keywords, ["c"]);
 
     const config = await readJson(".config/release-please.json");
     assert.deepEqual(Object.keys(config.packages), [

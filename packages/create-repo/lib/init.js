@@ -321,17 +321,16 @@ export function headers({ dir, files, template, slug }) {
 }
 
 /**
- * The copyright holder, the owner, as of this year, in REUSE.toml, which
+ * The copyright holder, the repository's contributors, in REUSE.toml, which
  * gives every file its copyright. LICENSE names no holder.
  * @param {EditContext} context
  */
-export function copyright({ dir, identity: { owner }, today }) {
-    const year = today.slice(0, 4);
+export function copyright({ dir, identity: { name } }) {
     editText(join(dir, "REUSE.toml"), (text) =>
         replace(
             text,
             /^(SPDX-FileCopyrightText\s*=\s*")[^"]*"$/m,
-            (_match, key) => `${key}${year} ${owner}"`,
+            (_match, key) => `${key}Contributors to ${name}"`,
             "SPDX-FileCopyrightText in REUSE.toml",
         ),
     );

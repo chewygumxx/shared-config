@@ -22,5 +22,5 @@ version = 1
 
 [[annotations]]
 path                    = "**"
-SPDX-FileCopyrightText  = "2026 chewygumxx"
+SPDX-FileCopyrightText  = "Contributors to repo-tmpl"
 SPDX-License-Identifier = "(0BSD OR CC0-1.0)"

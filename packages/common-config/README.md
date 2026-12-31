@@ -38,7 +38,9 @@ bun add --dev --exact @chewygumxx/common-config
 Bun installs each member at the top of `node_modules`, so each
 configuration, CLI and skill is where it would be as a dependency of the
 repository's own. The members' versions move with the collection: a
-release of a member releases the collection with its new pin.
+release of a member releases the collection with its new pin. A new pin of
+secretlint, sync-header-metadata or the skills CLI, which are not
+shared-config's, arrives with the collection's next release.
 
 The collection's own skills, under `skills/`:
 

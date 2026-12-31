@@ -27,7 +27,7 @@
     "devDependencies": {
         "@chewygumxx/agentic-library": "0.4.0",
         "@chewygumxx/build-config": "0.4.0",
-        "@chewygumxx/common-config": "0.5.0",
+        "@chewygumxx/common-config": "0.5.1",
         "@chewygumxx/doc-config": "0.2.0",
         "@chewygumxx/validate-config": "0.4.2",
         "@cloudflare/vitest-plugin": "^1.13.2",

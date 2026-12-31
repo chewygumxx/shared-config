@@ -152,10 +152,8 @@ test("bunLock keeps the lock's layout", () =>
 
 test("the owner holds the copyright, as of this year", () =>
     initialised((dir) => {
-        assert.match(
-            read(dir, "LICENSE"),
-            /^Copyright \(C\) 2026 by example\n/,
-        );
+        assert.match(read(dir, "LICENSE"), /^BSD Zero Clause License\n\n/);
+        assert.doesNotMatch(read(dir, "LICENSE"), /Copyright/);
         const reuse = read(dir, "REUSE.toml");
         assert.match(reuse, /^SPDX-FileCopyrightText\s*= "2026 example"$/m);
         assert.match(
@@ -165,7 +163,7 @@ test("the owner holds the copyright, as of this year", () =>
         assert.doesNotMatch(read(dir, "LICENSE") + reuse, /chewygumxx/);
     }));
 
-test("copyright fails without a copyright line in LICENSE", () => {
+test("copyright fails without a holder in REUSE.toml", () => {
     assert.throws(
         () =>
             initialised(
@@ -173,13 +171,18 @@ test("copyright fails without a copyright line in LICENSE", () => {
                 {},
                 (dir) =>
                     writeFileSync(
-                        join(dir, "LICENSE"),
-                        read(dir, "LICENSE").replace(/^Copyright .*\n/m, ""),
+                        join(dir, "REUSE.toml"),
+                        read(dir, "REUSE.toml").replace(
+                            /^SPDX-FileCopyrightText.*\n/m,
+                            "",
+                        ),
                     ),
             ),
         (error) =>
             error instanceof TemplateError &&
-            /the copyright line in LICENSE not found/.test(error.message),
+            /SPDX-FileCopyrightText in REUSE\.toml not found/.test(
+                error.message,
+            ),
     );
 });
 

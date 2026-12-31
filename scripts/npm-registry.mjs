@@ -84,6 +84,49 @@ export async function registryState(
     return "downloadable";
 }
 
+/** The Accept header npm and Bun send for a package's document. */
+const installAccept =
+    "application/vnd.npm.install-v1+json; q=1.0, application/json; q=0.8, */*";
+
+/**
+ * Whether an install resolving a range would find the version. npm and Bun
+ * read the package's abbreviated document, which the registry's CDN caches
+ * for up to five minutes, apart from the version's own document. So a
+ * version can be downloadable before an install can find it. The request
+ * is made as theirs are, to see what they see.
+ * @param {string} name
+ * @param {string} version
+ * @param {typeof fetch} [request]
+ */
+export async function listedForInstall(name, version, request = fetch) {
+    const response = await request(`${registry}/${encodeURIComponent(name)}`, {
+        headers: { accept: installAccept },
+        signal: AbortSignal.timeout(10000),
+    });
+    if (response.status === 404) return false;
+    if (!response.ok)
+        throw new Error(
+            `npm package document returned HTTP ${response.status} for ${name}`,
+        );
+    const { versions } = await response.json();
+    return Object.hasOwn(versions ?? {}, version);
+}
+
+/**
+ * registryState, but "processing" until an install can find the version.
+ * @param {string} name
+ * @param {string} version
+ * @param {typeof fetch} [request]
+ * @returns {Promise<"missing" | "processing" | "downloadable">}
+ */
+export async function installState(name, version, request = fetch) {
+    const state = await registryState(name, version, request);
+    if (state !== "downloadable") return state;
+    return (await listedForInstall(name, version, request))
+        ? "downloadable"
+        : "processing";
+}
+
 /**
  * @param {{ name: string, version: string }[]} packages
  * @param {{ read?: typeof registryState, interval?: number, timeout?: number }} [options]

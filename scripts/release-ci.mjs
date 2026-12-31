@@ -9,8 +9,18 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { run } from "../packages/create-repo/lib/run.js";
 
-export async function requireCI(api, { event, sha, ref, jobs, repository }) {
-    const deadline = Date.now() + 4 * 60 * 1000;
+/**
+ * Waits for CI on `sha` to finish, then requires that it passed with
+ * `jobs`. Release Please starts with CI, which on a release of the
+ * scaffolder runs the registry template matrix and can take minutes more
+ * than other releases, so the wait allows for that.
+ */
+export async function requireCI(
+    api,
+    { event, sha, ref, jobs, repository },
+    { timeout = 20 * 60 * 1000, interval = 10000 } = {},
+) {
+    const deadline = Date.now() + timeout;
     const query = new URLSearchParams({
         event,
         head_sha: sha,
@@ -51,7 +61,7 @@ export async function requireCI(api, { event, sha, ref, jobs, repository }) {
             throw new Error(
                 `Timed out waiting for CI on ${sha}. Run Release Please again after CI passes.`,
             );
-        await delay(10000);
+        await delay(interval);
     }
 }
 

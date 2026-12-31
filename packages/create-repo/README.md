@@ -125,10 +125,9 @@ The templates' identity stays `chewygumxx/repo-tmpl`:
 `~chewygumxx/repo-tmpl.git` in every file header and the slug in
 `.repo-metadata.jsonc` are what `lib/init.js` finds and rewrites for each
 new repository, as it does the holder, `chewygumxx`, and the year in
-`LICENSE`'s copyright line and in `REUSE.toml`. They look stale but are not,
-so `.gitattributes` keeps the header sync out of `templates/`. After its
-edits, init fails if `repo-tmpl`, or the identifier form `repo_tmpl`,
-remains anywhere.
+`REUSE.toml`. They look stale but are not, so `.gitattributes` keeps the
+header sync out of `templates/`. After its edits, init fails if
+`repo-tmpl`, or the identifier form `repo_tmpl`, remains anywhere.
 
 A layer stores `.gitignore` as `_gitignore`, since npm drops nested
 `.gitignore` files from the package, and it is renamed back on copy. The

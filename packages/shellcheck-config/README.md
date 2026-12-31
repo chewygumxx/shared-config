@@ -1,18 +1,3 @@
----
-ctime: 2026-10-05
-mtime: 2026-10-05
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/shellcheck-config"
-description: >-
-  ShellCheck's default checks plus the optional ones that catch mistakes rather
-  than enforce a style.
-tags:
-  - npm
-  - config
-  - shellcheck
-  - shell
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

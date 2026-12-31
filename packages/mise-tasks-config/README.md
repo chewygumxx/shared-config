@@ -1,18 +1,3 @@
----
-ctime: 2026-11-20
-mtime: 2026-11-29
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/mise-tasks-config"
-description: >-
-  The standard mise tasks of chewygumxx repositories, and the cgxx: templates
-  they extend, which hand linting and formatting to hk.
-tags:
-  - npm
-  - config
-  - mise
-  - hk
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

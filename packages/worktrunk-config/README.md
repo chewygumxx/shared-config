@@ -1,17 +1,3 @@
----
-ctime: 2026-11-29
-mtime: 2026-11-29
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/worktrunk-config"
-description: >-
-  worktrunk hooks that provision each new worktree of a chewygumxx
-  repository, and the worktrunk version they are written for.
-tags:
-  - npm
-  - config
-  - worktrunk
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

@@ -1,17 +1,3 @@
----
-ctime: 2026-11-29
-mtime: 2026-11-29
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/doc-config"
-description: >-
-  Documentation tooling and generators for chewygumxx repositories, reserved and empty for now.
-tags:
-  - npm
-  - config
-  - collection
-  - docs
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

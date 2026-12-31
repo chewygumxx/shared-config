@@ -1,8 +1,3 @@
----
-spdx: (0BSD OR CC0-1.0)
-title: Shared Config Maintainer Runbook
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

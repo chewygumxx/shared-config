@@ -1,17 +1,3 @@
----
-ctime: 2026-10-05
-mtime: 2026-10-05
-spdx: (0BSD OR CC0-1.0)
-title: "@chewygumxx/prettier-config"
-description: >-
-  prettier's defaults, taking indentation, line endings and line length from
-  .editorconfig, agreeing with Biome.
-tags:
-  - npm
-  - config
-  - prettier
----
-
 <!--
    -
    - ~chewygumxx/shared-config.git

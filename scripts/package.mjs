@@ -192,14 +192,13 @@ export function addTableRow(text, row) {
 
 /**
  * @param {string} root
- * @param {{ name: string, description: string, scope: string, title?: string, keywords?: string[], date?: string }} options
+ * @param {{ name: string, description: string, scope: string, title?: string, keywords?: string[] }} options
  */
 export async function createPackage(root, options) {
     const { name, description, scope, keywords = [] } = options;
     if (!componentPattern.test(name))
         throw new Error(`${name} is not a lowercase, hyphenated package name`);
     const title = options.title ?? name;
-    const date = options.date ?? new Date().toISOString().slice(0, 10);
     const { owner, repo, scope: npmScope, license } = await identity(root);
     const npmName = `${npmScope}/${name}`;
     const dir = join(root, "packages", name);
@@ -224,17 +223,6 @@ export async function createPackage(root, options) {
     await writeFile(
         join(dir, "README.md"),
         [
-            "---",
-            `ctime: ${date}`,
-            `mtime: ${date}`,
-            `spdx: ${license}`,
-            `title: "${npmName}"`,
-            "description: >-",
-            ...wrap(description, 80, "  "),
-            "tags:",
-            ...["npm", "config", ...keywords].map((tag) => `  - ${tag}`),
-            "---",
-            "",
             "<!--",
             "   -",
             `   - ~${owner}/${repo}.git`,

@@ -66,7 +66,7 @@ arg "<name>" help="The directory under packages/, and the npm name after the sco
 flag "-d --description <text>" required=#true help="One line for package.json and the README"
 flag "-s --scope <scope>" required=#true help="The commit scope of the package"
 flag "-t --title <title>" help="The scope's title in the commit prompt"
-flag "-k --keyword <keyword>" var=#true help="A package.json keyword and README tag"
+flag "-k --keyword <keyword>" var=#true help="A package.json keyword"
 '''
 run         = """
 bun scripts/package.mjs new {{ usage.name | quote }} \

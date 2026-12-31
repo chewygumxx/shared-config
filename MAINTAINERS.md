@@ -143,9 +143,10 @@ old and the new anchor is unreleased.
 
 ### Recover a release
 
-- If release approval is waiting on CI, check the CI run for the commit
-  SHA reported by Release Please. Rerun any failed jobs. Once CI passes,
-  run `gh workflow run release-please.yaml --ref main`.
+- Release approval waits up to 20 minutes for CI. If it times out or CI
+  failed, check the CI run for the commit SHA reported by Release Please.
+  Rerun any failed jobs. Once CI passes, run
+  `gh workflow run release-please.yaml --ref main`.
 - If npm accepted the publish but the tarball is pending, check
   `mise run release:status --main` and the Publish run. The registry job
   retries for up to 15 minutes. If it times out, run

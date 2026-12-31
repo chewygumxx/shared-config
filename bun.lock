@@ -63,7 +63,7 @@
     },
     "packages/common-config": {
       "name": "@chewygumxx/common-config",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "dependencies": {
         "@chewygumxx/secretlint-rule-preset": "2.1.0",
         "secretlint": "14.1.0",

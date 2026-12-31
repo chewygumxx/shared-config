@@ -173,12 +173,15 @@ The workflow uses read-only permissions and saves its outputs as an artifact.
 ## Release refreshed templates
 
 After Publish verifies a shared config on npm, Refresh Template Pins reads
-the release manifest from main and waits for the affected versions to be
-downloadable. It updates the affected template manifests and lockfiles,
-verifies the resolutions and tests the packed scaffolder against npm. If
-there are changes, it opens or updates one PR from
-`automation/template-pins`. Merging that PR starts a separate `create-repo`
-release. Existing versions keep the pins they shipped with.
+the release manifest from main and waits until an install can find each
+affected version and every member its collection pins, since npm's CDN can
+serve the document installs read for five minutes after a publish. It
+updates the affected template manifests and lockfiles, verifies the
+resolutions and tests the packed scaffolder against npm. If there are
+changes, it opens or updates one PR from `automation/template-pins`. Each
+of a release's Publish runs starts a refresh; one that finds the pins
+already proposed leaves the PR as it is. Merging that PR starts a separate
+`create-repo` release. Existing versions keep the pins they shipped with.
 
 Before squash-merging it, check that its files are the templates' alone:
 `gh api repos/chewygumxx/shared-config/pulls/<n>/files --jq '.[].filename'`.

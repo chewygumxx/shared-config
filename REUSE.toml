@@ -21,7 +21,7 @@ version = 1
 
 [[annotations]]
 path                    = "**"
-SPDX-FileCopyrightText  = "2026 chewygumxx"
+SPDX-FileCopyrightText  = "Contributors to shared-config"
 SPDX-License-Identifier = "(0BSD OR CC0-1.0)"
 
 # yaml, bundled for check-skill.mjs, is its author's, under ISC.
@@ -39,5 +39,5 @@ SPDX-License-Identifier = "ISC"
 [[annotations]]
 path                    = [ "packages/compose-config/compose.js", "packages/compose-config/test.js" ]
 precedence              = "override"
-SPDX-FileCopyrightText  = "2026 chewygumxx"
+SPDX-FileCopyrightText  = "Contributors to shared-config"
 SPDX-License-Identifier = "(0BSD OR CC0-1.0)"

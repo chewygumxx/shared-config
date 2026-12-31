@@ -541,7 +541,6 @@ test("every combination copies and initialises, leaving no identity", () => {
             init(dir, IDENTITY, files, {
                 edits: TEMPLATES[combination.template].edits,
                 features: combination.features,
-                today: "2026-10-01",
             });
         } finally {
             rmSync(root, { recursive: true, force: true });

@@ -102,6 +102,12 @@ a change to them is a change to what it publishes. Classify such a change
 as one of those types; `chore`, `style`, `refactor`, `test`, `build`, `ci`,
 `tweak` and `release` release nothing on their own.
 
+Dependabot titles its bumps `build`, so a new pin of a collection's
+third-party tool, such as validate-config's Biome or common-config's
+skills CLI, ships with the collection's next release. If nothing else is
+due, cut one with `mise run release:as`, below, staging a change under the
+collection.
+
 With `gh` authenticated, run `mise run release:status` to inspect the open
 release PR or the current versions on remote main. Add `--main` to inspect
 main while a release PR is open, `--json` for machine-readable output, or

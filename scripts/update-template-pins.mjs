@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { parseArgs } from "node:util";
 import { run } from "../packages/create-repo/lib/run.js";
-import { waitForRegistry } from "./npm-registry.mjs";
+import { installState, waitForRegistry } from "./npm-registry.mjs";
 
 const templates = "packages/create-repo/templates";
 const biomeConfig = "@chewygumxx/biome-config";
@@ -62,7 +62,11 @@ for (const layer of (await readdir(templates)).sort()) {
 
 if (pending.size && !values["dry-run"]) {
     await waitForRegistry(
-        [...pending].map(([name, version]) => ({ name, version })),
+        [...(await withMembers(pending))].map(([name, version]) => ({
+            name,
+            version,
+        })),
+        { read: (name, version) => installState(name, version) },
     );
 
     // The published Biome config's schema names the matching CLI version.
@@ -155,4 +159,37 @@ if (pending.size && !values["dry-run"]) {
     }
 } else if (!pending.size) {
     console.log("Template pins already include the released versions");
+}
+
+/**
+ * The pins and, through each pinned collection, the workspace packages it
+ * pins exactly, as main has them. A release publishes each package in its
+ * own run, so a collection can be downloadable before the members it was
+ * released with, which installing it fetches.
+ * @param {Map<string, string>} pins
+ */
+async function withMembers(pins) {
+    /** @type {Map<string, any>} */
+    const workspace = new Map();
+    for (const dir of await readdir("packages")) {
+        const file = Bun.file(join("packages", dir, "package.json"));
+        if (!(await file.exists())) continue;
+        const pkg = await file.json();
+        workspace.set(pkg.name, pkg);
+    }
+    const all = new Map();
+    /**
+     * @param {string} name
+     * @param {string} version
+     */
+    const add = (name, version) => {
+        if (all.has(name)) return;
+        all.set(name, version);
+        const pkg = workspace.get(name);
+        if (pkg?.version !== version) return;
+        for (const [member, range] of Object.entries(pkg.dependencies ?? {}))
+            if (workspace.has(member) && stable.test(range)) add(member, range);
+    };
+    for (const [name, version] of pins) add(name, version);
+    return all;
 }

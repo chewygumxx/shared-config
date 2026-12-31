@@ -144,6 +144,9 @@ jobs:
                       exit 0
                   fi
 
+                  # A squash merge appends " (#<number>)" to the title, which must
+                  # still fit commitlint's 50-character header on main.
+                  title="fix(create-repo): Refresh config pins"
                   id=$(gh api "/users/${SLUG}[bot]" --jq .id)
                   git config user.name "${SLUG}[bot]"
                   git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
@@ -154,13 +157,13 @@ jobs:
                   fi
                   tree=$(git write-tree)
                   commit=$(git commit-tree "$tree" "${parents[@]}" \
-                      -m "fix(create-repo): Refresh the bundled config pins")
+                      -m "$title")
                   git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
                       push origin "$commit:$ref"
 
                   if [[ -z $pr ]]; then
                       pr=$(gh pr create --repo "$REPO" --base main --head "$branch" \
-                          --title "fix(create-repo): Refresh the bundled config pins" --body-file - <<'EOF'
+                          --title "$title" --body-file - <<'EOF'
                   Update the bundled manifests and lockfiles to the released shared configurations.
                   The packed templates were installed and checked against npm before opening this pull request.
                   EOF

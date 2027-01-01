@@ -39,12 +39,12 @@ available and apply the repository's tool options and cache inputs.
 | `reuse`             | REUSE compliance, by `reuse lint`          |       |
 | `sort_package_json` | `package.json` key order                   | yes   |
 | `tsc`               | Types                                      |       |
-| `vendir`            | `.config/vendir.yml` is current            | yes   |
+| `vendir`            | The vendor lock is current                 |       |
 
 The last eight check the whole project on every run. The rest take the
 selected files. `lint` maps every step and `format` every step that fixes.
 `packages` skips a private package, `vendir` passes without
-`.config/vendir.yml`, `reuse` without `REUSE.toml`, and `compose` without
+the vendor lock, `reuse` without `REUSE.toml`, and `compose` without
 [`@chewygumxx/compose-config`](./../compose-config).
 
 `reuse` checks that every file has a copyright holder and a licence,

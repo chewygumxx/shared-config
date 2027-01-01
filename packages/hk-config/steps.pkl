@@ -303,14 +303,16 @@ headers: Config.Step = new {
     cache_inputs = inputs(List("**/*"))
 }
 
-/// vendir.yml as the packages' vendir sources and the pinned versions
-/// imply. A repository without .config/vendir.yml passes.
+/// The vendor lock, .config/vendor/.chezmoiexternal.toml, records each
+/// source the packages' vendir lists and the pinned versions imply. It
+/// only checks: locking a source downloads it, so `mise run vendir`, not
+/// `format`, rewrites the lock. A repository with neither the lock nor
+/// vendir's .config/vendir.yml passes.
 vendir: Config.Step = new {
-    check = "test ! -f .config/vendir.yml || bun run cgxx-vendir check"
-    fix = "test ! -f .config/vendir.yml || bun run cgxx-vendir generate"
+    check = "test ! -f .config/vendor/.chezmoiexternal.toml -a ! -f .config/vendir.yml || bun run cgxx-vendir check"
     exclusive = true
     cache = true
-    cache_inputs = inputs(List(".config/vendir.yml", "**/package.json", ".config/mise/**"))
+    cache_inputs = inputs(List(".config/vendor/**", ".config/vendir.yml", "**/package.json", ".config/mise/**"))
 }
 
 /// REUSE compliance: each file's copyright and licence declared, by its

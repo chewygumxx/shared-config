@@ -17,10 +17,14 @@ updates:
       commit-message:
           prefix: build
 
+    # Dependabot regenerates .github/workflows/actions.lock's entry in the
+    # pull request of each bump, once a release has settled for three days.
     - package-ecosystem: github-actions
       directory: /
       schedule:
           interval: weekly
+      cooldown:
+          default-days: 3
       commit-message:
           prefix: ci
 

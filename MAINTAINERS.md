@@ -162,6 +162,26 @@ old and the new anchor is unreleased.
   the `release-artifacts` job via CI for that commit while GitHub still
   allows reruns, then retry Publish.
 
+## Lock workflow actions
+
+`.github/workflows/actions.lock` pins every action the workflows use,
+direct or transitive, to a commit, and the runner refuses one the lock
+does not name. Its `uses:` lines name full tags, as `gh actions-lock`
+narrowed them. The reusable workflows from chewygumxx/.github, which no
+caller's lock covers, are called by full commit ID with the release in a
+comment; their own actions are the provider's lock's to pin. CI's
+`actions-lock` job runs `gh actions-lock --verify`, which writes nothing.
+
+Install the extension with
+`gh extension install github/gh-actions-lock --pin v0.5.1`. After adding
+a workflow or changing a `uses:`, run `gh actions-lock` and commit the
+lock with the change; `--verify-local` checks coverage offline. Dependabot
+regenerates a lock entry in the same pull request as its bump, after a
+three-day cooldown; review a lock diff as you would the `uses:` beside it.
+A tag that has moved upstream fails verification until reviewed: advance
+it deliberately with `gh actions-lock --relock`. To back out a bad update,
+revert its commit: the lock records commits, so nothing is resolved again.
+
 ## Rehearse a release
 
 Run `gh workflow run release-rehearsal.yaml --ref main` to rehearse a

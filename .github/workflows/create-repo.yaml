@@ -32,13 +32,13 @@ jobs:
 
         steps:
             - name: Checkout
-              uses: actions/checkout@v7
+              uses: actions/checkout@v7.0.1
               with:
                   ref: ${{ inputs.ref || github.sha }}
                   persist-credentials: false
 
             - name: Set Up mise
-              uses: jdx/mise-action@v4
+              uses: jdx/mise-action@v5.9.0
 
             - name: Install Workspace Dependencies
               run: bun ci

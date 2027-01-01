@@ -32,13 +32,13 @@ jobs:
 
         steps:
             - name: Checkout Main
-              uses: actions/checkout@v7
+              uses: actions/checkout@v7.0.1
               with:
                   ref: main
                   persist-credentials: false
 
             - name: Set Up mise
-              uses: jdx/mise-action@v4
+              uses: jdx/mise-action@v5.9.0
               env:
                   MISE_NO_HOOKS: "1"
 
@@ -48,7 +48,7 @@ jobs:
             # App events trigger CI on the release PR and publishing on releases.
             - name: Mint App Token
               id: app
-              uses: actions/create-github-app-token@v3
+              uses: actions/create-github-app-token@v3.5.0
               with:
                   client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
                   private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

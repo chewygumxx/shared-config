@@ -14,6 +14,7 @@
 # Neovim `spellfile` requires, so Neovim can check against it too.
 actionlint
 biomejs
+boltdb
 bufferline
 bunfig
 bunx
@@ -21,6 +22,7 @@ cgxx
 chdir
 chewygumxx
 chezmoi
+chezmoiexternal
 chezmoiignore
 clippy
 cmdline
@@ -65,6 +67,7 @@ mvdan
 nocorrect
 noprofile
 norc
+nosystem
 npmjs
 nullary
 nvim

@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
     standard:
-        uses: chewygumxx/.github/.github/workflows/standard.yaml@v1
+        uses: chewygumxx/.github/.github/workflows/standard.yaml@9f4409148a6f95122823416936b614f9ddd6dd6d # v1.3.1
         with:
             metadata-sync: false
             # The check job below runs hk-config's lint steps, so lint-format
@@ -50,7 +50,7 @@ jobs:
             changed: ${{ steps.versions.outputs.changed }}
         steps:
             - name: Checkout
-              uses: actions/checkout@v7
+              uses: actions/checkout@v7.0.1
               with:
                   ref: ${{ github.sha }}
                   fetch-depth: 2
@@ -74,12 +74,38 @@ jobs:
         if: ${{ !cancelled() }}
         permissions:
             contents: read
-        uses: chewygumxx/.github/.github/workflows/lint.yaml@v1
+        uses: chewygumxx/.github/.github/workflows/lint.yaml@9f4409148a6f95122823416936b614f9ddd6dd6d # v1.3.1
         with:
             ref: ${{ needs.release-plan.outputs.changed == 'true' && github.sha || needs.standard.outputs.sha }}
             script: ${{ needs.release-plan.outputs.changed == 'true' && 'check:release' || 'check' }}
             # hk-config's tests check cgxx-lint-zsh's guard, which runs zsh.
             apt-packages: zsh
+
+    # Every action the workflows use, direct or transitive, against the
+    # commit .github/workflows/actions.lock records. `gh actions-lock
+    # --verify` checks coverage and provenance and writes nothing; update
+    # the lock on purpose, with `gh actions-lock` after changing a `uses:`
+    # or `gh actions-lock --relock` to advance a moved tag, and review it.
+    # The extension, a binary, is pinned to its v0.5.1 release.
+    actions-lock:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Install gh-actions-lock
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: gh extension install github/gh-actions-lock --pin v0.5.1
+
+            - name: Verify the Lockfile
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: gh actions-lock --verify
 
     release-artifacts:
         needs: [release-plan, check]
@@ -89,14 +115,14 @@ jobs:
             contents: read
         steps:
             - name: Checkout Checked Release Commit
-              uses: actions/checkout@v7
+              uses: actions/checkout@v7.0.1
               with:
                   ref: ${{ github.sha }}
                   fetch-depth: 2
                   persist-credentials: false
 
             - name: Set Up mise
-              uses: jdx/mise-action@v4
+              uses: jdx/mise-action@v5.9.0
               env:
                   MISE_NO_HOOKS: "1"
 
@@ -109,7 +135,7 @@ jobs:
               run: bun scripts/release-artifacts.mjs pack "$RUNNER_TEMP/release" HEAD^
 
             - name: Upload Verified Tarballs
-              uses: actions/upload-artifact@v7
+              uses: actions/upload-artifact@v7.0.2
               with:
                   name: release-${{ github.sha }}-${{ github.run_attempt }}
                   path: ${{ runner.temp }}/release
@@ -125,14 +151,14 @@ jobs:
 
         steps:
             - name: Checkout Proposed Release
-              uses: actions/checkout@v7
+              uses: actions/checkout@v7.0.1
               with:
                   ref: ${{ github.event.pull_request.head.sha }}
                   fetch-depth: 0
                   persist-credentials: false
 
             - name: Set Up mise
-              uses: jdx/mise-action@v4
+              uses: jdx/mise-action@v5.9.0
               env:
                   MISE_NO_HOOKS: "1"
 

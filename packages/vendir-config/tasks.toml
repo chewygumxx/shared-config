@@ -10,25 +10,27 @@
 #
 
 #
-# https://carvel.dev/vendir/docs/latest/
+# https://www.chezmoi.io/reference/special-files/chezmoiexternal-format/
 #
-# vendir, and the tasks that vendor the source of dependencies into vendor/
-# for agents to read. Link this file into .config/mise/conf.d/. Setup syncs
-# on every install outside CI, so a fresh clone or worktree has the source;
-# CGXX_VENDIR_SYNC=0 skips it, as a scratch checkout may.
+# The tasks that vendor the source of dependencies into vendor/ for agents
+# to read, from GitHub archives that chezmoi downloads, verifies and
+# caches. Link this file into .config/mise/conf.d/. Setup restores
+# vendor/ from the committed lock on every install outside CI, so a fresh
+# clone or worktree has the source, without a request once the archives
+# are cached; CGXX_VENDIR_SYNC=0 skips it, as a scratch checkout may.
 #
 
 [tools]
-vendir = "0.47.0"
+chezmoi = "2.74.1"
 
 [task_templates."cgxx:vendir"]
-description = "Vendor the source of dependencies into vendor/, as .config/vendir.yml lists"
-run         = "bun run cgxx-vendir sync"
-usage       = 'flag "-v --verbose" help="Show vendir output" bool_value=#true'
+description = "Lock the sources of dependencies, then restore vendor/ from the lock"
+run         = "bun run cgxx-vendir sync ${usage_bump:+--bump}"
+usage       = 'flag "--bump" help="Resolve every ref again, moving a floating tag"'
 
 [task_templates."cgxx:setup:vendir"]
-description = "Vendor the source of dependencies, outside CI"
-run         = 'test -n "${CI-}" || test "${CGXX_VENDIR_SYNC-1}" = 0 || bun run cgxx-vendir sync'
+description = "Restore vendor/ from the lock, outside CI"
+run         = 'test -n "${CI-}" || test "${CGXX_VENDIR_SYNC-1}" = 0 || bun run cgxx-vendir restore'
 depends     = [ "setup:tools" ]
 
 [tasks.vendir]

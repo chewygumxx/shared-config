@@ -14,7 +14,7 @@
 import { main } from "../vendir.js";
 
 try {
-    process.exitCode = main(process.argv.slice(2));
+    process.exitCode = await main(process.argv.slice(2));
 } catch (error) {
     console.error(`cgxx-vendir: ${/** @type {Error} */ (error).message}`);
     process.exitCode = 1;

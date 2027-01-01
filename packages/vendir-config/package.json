@@ -1,8 +1,10 @@
 {
     "name": "@chewygumxx/vendir-config",
     "version": "0.4.1",
-    "description": "Shared vendir tasks that vendor the source of dependencies for agents",
+    "description": "Shared tasks that vendor the source of dependencies for agents, from archives chezmoi caches",
     "keywords": [
+        "chezmoi",
+        "vendor",
         "vendir"
     ],
     "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/vendir-config#readme",
@@ -20,6 +22,7 @@
         "cgxx-vendir": "bin/cgxx-vendir.js"
     },
     "files": [
+        "archives.js",
         "bin",
         "skills",
         "tasks.toml",
@@ -32,10 +35,10 @@
     },
     "vendir": [
         {
-            "path": "vendir",
-            "git": "https://github.com/carvel-dev/vendir",
+            "path": "chezmoi",
+            "git": "https://github.com/twpayne/chezmoi",
             "ref": "v{version}",
-            "from": "mise:vendir"
+            "from": "mise:chezmoi"
         }
     ]
 }

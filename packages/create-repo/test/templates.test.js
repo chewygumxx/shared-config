@@ -292,6 +292,7 @@ test("every template installs from its lock alone", () => {
     const { words: _words, ...steps } = STEPS;
     assert.deepEqual(steps, {
         setup: [{ file: "bun", args: ["install", "--frozen-lockfile"] }],
+        vendor: { file: "mise", args: ["run", "vendir"] },
         format: { file: "mise", args: ["run", "format", "--all"] },
         check: { file: "mise", args: ["run", "check", "--all"] },
     });
@@ -463,8 +464,8 @@ test("every bun template runs its scripts on Bun", () => {
     }
 });
 
-// vendir syncs the dependencies' source, their test suites included, into
-// vendor/, where they fail without their own dependencies.
+// Setup restores the dependencies' source, their test suites included,
+// into vendor/, where they fail without their own dependencies.
 test("every bun template's tests leave out vendor/", () => {
     for (const combination of combinations()) {
         const bunfig = compose(layersOf(combination)).get("bunfig.toml");

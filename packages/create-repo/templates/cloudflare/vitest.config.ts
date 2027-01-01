@@ -13,7 +13,7 @@ import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
     plugins: [cloudflareTest({ wrangler: { configPath: "./wrangler.jsonc" } })],
-    // vendir syncs the dependencies' source, their test suites included,
+    // Setup restores the dependencies' source, their test suites included,
     // into vendor/.
     test: { exclude: [...configDefaults.exclude, "vendor/**"] },
 });

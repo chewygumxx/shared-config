@@ -270,6 +270,10 @@ async function main(argv) {
         for (const command of STEPS.setup) {
             await run(command.file, command.args, local);
         }
+        // The vendor lock is written, never copied: locking a source
+        // downloads it, which a scratch check, like setup, may skip.
+        if (local.env.CGXX_VENDIR_SYNC !== "0")
+            await run(STEPS.vendor.file, STEPS.vendor.args, local);
 
         step("Initialising");
         init(dir, answers, files, {

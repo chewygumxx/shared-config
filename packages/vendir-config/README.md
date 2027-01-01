@@ -39,11 +39,14 @@ tree.
 
 ## The lock
 
-`.config/vendor/.chezmoiexternal.toml` is committed, and written only by
-an explicit update. It holds one chezmoi `archive` entry per directory of
-`vendor/`: the URL of the archive of the commit the source's ref resolved
-to, its SHA-256 and size, and the source's repository, ref and commit,
-which chezmoi ignores.
+`.config/vendor.lock.toml` is committed, and written only by an explicit
+update. It holds one chezmoi `archive` entry per directory of `vendor/`,
+as a `.chezmoiexternal.toml` would: the URL of the archive of the commit
+the source's ref resolved to, its SHA-256 and size, and the source's
+repository, ref and commit, which chezmoi ignores. It lies outside any
+directory named `vendor`, which a repository's `.gitignore` may ignore
+wherever it is; an update moves a lock from 0.5.0's
+`.config/vendor/.chezmoiexternal.toml`, and `check` fails until it has.
 
 | Command | Does |
 | --- | --- |

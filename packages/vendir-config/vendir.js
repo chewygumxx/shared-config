@@ -36,7 +36,13 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
-import { LOCK_PATH, restore, stale, update } from "./archives.js";
+import {
+    LOCK_PATH,
+    OLD_LOCK_PATH,
+    restore,
+    stale,
+    update,
+} from "./archives.js";
 
 /** vendir's files, which a first update retires. */
 const retired = [".config/vendir.yml", ".config/vendir.lock.yml"];
@@ -282,6 +288,8 @@ export async function main(argv, root = process.cwd()) {
     switch (command) {
         case "check": {
             const problems = stale(root, wanted(root));
+            if (existsSync(join(root, OLD_LOCK_PATH)))
+                problems.push(`the lock has moved from ${OLD_LOCK_PATH}`);
             for (const problem of problems) log(problem);
             if (problems.length)
                 log(`${LOCK_PATH} is out of date: run \`mise run vendir\``);

@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/vendir-config",
-    "version": "0.5.1",
+    "version": "0.6.0",
     "description": "Shared tasks that vendor the source of dependencies for agents, from archives chezmoi caches",
     "keywords": [
         "chezmoi",

@@ -34,6 +34,7 @@ import { join } from "node:path";
 import {
     excludes,
     LOCK_PATH,
+    OLD_LOCK_PATH,
     parseLock,
     readLock,
     renderLock,
@@ -119,7 +120,7 @@ function entry(sha, exclude = []) {
  */
 function worktree(name, entries) {
     const root = join(dir, name);
-    mkdirSync(join(root, ".config/vendor"), { recursive: true });
+    mkdirSync(join(root, ".config"), { recursive: true });
     writeFileSync(join(root, LOCK_PATH), renderLock(entries));
     return root;
 }
@@ -402,6 +403,19 @@ test("the restore after an update downloads nothing again", async () => {
     expect((await restore(root)).restored).toEqual(["r"]);
     expect(inventory(join(root, "vendor/r"))).toEqual({ a: "- a\n" });
     expect(requests.length).toBe(1);
+});
+
+test("an update moves the lock from where 0.5.0 kept it", async () => {
+    const root = join(dir, "w1");
+    const entries = [{ ...entry("a".repeat(40)), url: "http://x/a.tar.gz" }];
+    mkdirSync(join(root, ".config/vendor"), { recursive: true });
+    writeFileSync(join(root, OLD_LOCK_PATH), renderLock(entries));
+    expect(readLock(root)).toEqual(entries);
+    const wanted = [{ path: "r", git: "https://github.com/o/r", ref: "v1" }];
+    expect(await update(root, wanted)).toBe(true);
+    expect(existsSync(join(root, ".config/vendor"))).toBe(false);
+    expect(readLock(root)).toEqual(entries);
+    expect(await update(root, wanted)).toBe(false);
 });
 
 test("a first update takes the commit vendir's lock recorded", async () => {

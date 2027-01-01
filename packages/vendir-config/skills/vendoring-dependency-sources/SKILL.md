@@ -49,7 +49,7 @@ it configures: hk-config hk, mise-tasks-config mise and usage,
 vendir-config chezmoi, worktrunk-config worktrunk. A source of the
 repository's own replaces a package's at the same path.
 
-The lock, `.config/vendor/.chezmoiexternal.toml`, is committed and
+The lock, `.config/vendor.lock.toml`, is committed and
 written, never edited. It records each source's commit and the URL,
 SHA-256 and size of its GitHub archive, as chezmoi `archive` entries.
 

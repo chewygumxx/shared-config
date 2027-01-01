@@ -18,9 +18,9 @@
 // the commit it has, and a repository moving from vendir first takes the
 // commit .config/vendir.lock.yml records. It downloads the source's
 // GitHub archive of that commit to record its SHA-256 and size, and writes
-// the lot, with the source's repository and ref, to LOCK_PATH: a
-// .chezmoiexternal.toml, one `archive` entry per directory of vendor/,
-// which chezmoi reads as it is. It is committed, and setup never writes it.
+// the lot, with the source's repository and ref, to LOCK_PATH: one chezmoi
+// `archive` entry per directory of vendor/, as a .chezmoiexternal.toml
+// holds them. It is committed, and setup never writes it.
 //
 // A restore (`cgxx-vendir restore`, which setup runs) makes vendor/ match
 // the lock and does nothing else: a directory whose entry is unchanged
@@ -41,6 +41,7 @@ import {
     readFileSync,
     readlinkSync,
     renameSync,
+    rmdirSync,
     rmSync,
     symlinkSync,
     writeFileSync,
@@ -48,8 +49,14 @@ import {
 import { homedir, tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 
-/** The committed lock, a chezmoi external declaration. */
-export const LOCK_PATH = ".config/vendor/.chezmoiexternal.toml";
+/**
+ * The committed lock, a chezmoi external declaration. It lies outside any
+ * directory named vendor/, which a repository may ignore wherever it is.
+ */
+export const LOCK_PATH = ".config/vendor.lock.toml";
+
+/** Where 0.5.0 kept the lock, which an update moves. */
+export const OLD_LOCK_PATH = ".config/vendor/.chezmoiexternal.toml";
 
 /** What each restore last put in vendor/, by path, to skip it next time. */
 const STATE_FILE = ".cgxx-vendir.json";
@@ -156,8 +163,11 @@ export function parseLock(text) {
  * @param {string} root
  */
 export function readLock(root) {
-    const path = join(root, LOCK_PATH);
-    return existsSync(path) ? parseLock(readFileSync(path, "utf8")) : [];
+    for (const name of [LOCK_PATH, OLD_LOCK_PATH]) {
+        const path = join(root, name);
+        if (existsSync(path)) return parseLock(readFileSync(path, "utf8"));
+    }
+    return [];
 }
 
 /**
@@ -337,12 +347,22 @@ export async function update(root, wanted, options = {}) {
     }
     const text = renderLock(entries);
     const path = join(root, LOCK_PATH);
+    const oldPath = join(root, OLD_LOCK_PATH);
+    const moved = existsSync(oldPath);
+    if (moved) {
+        rmSync(oldPath);
+        try {
+            rmdirSync(dirname(oldPath));
+        } catch {
+            // The directory holds something else.
+        }
+    }
     const before = existsSync(path) ? readFileSync(path, "utf8") : undefined;
     if (!entries.length) {
         if (before !== undefined) rmSync(path);
-        return before !== undefined;
+        return moved || before !== undefined;
     }
-    if (before === text) return false;
+    if (before === text) return moved;
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, text);
     return true;

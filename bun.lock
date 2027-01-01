@@ -220,7 +220,7 @@
       "dependencies": {
         "@secretlint/core": "^14.1.0",
         "@secretlint/secretlint-rule-no-dotenv": "^14.1.0",
-        "@secretlint/secretlint-rule-no-homedir": "^14.1.0",
+        "@secretlint/secretlint-rule-no-homedir": "^15.5.0",
       },
       "devDependencies": {
         "@secretlint/types": "^14.1.0",
@@ -760,7 +760,7 @@
 
     "@secretlint/secretlint-rule-no-dotenv": ["@secretlint/secretlint-rule-no-dotenv@14.1.0", "", { "dependencies": { "@secretlint/types": "14.1.0" } }, "sha512-oqrwXD3XBEGnZstHhvQLLJfi2r7Ho8dej8SycCjzbOtDQoToWS2dgialqBq6lF2MutdSPzjtUtf2ABGWgAGOXQ=="],
 
-    "@secretlint/secretlint-rule-no-homedir": ["@secretlint/secretlint-rule-no-homedir@14.1.0", "", { "dependencies": { "@secretlint/types": "14.1.0", "@textlint/regexp-string-matcher": "^2.0.3", "escape-string-regexp": "^5.0.0" } }, "sha512-gr/72WRraNXsjtEt+7Es0foM+Qa2eTPNWaUhxM6CbK3LtR79oJErq0T6w89o5pYZp8KuuC8l7XJDPY1leSgBag=="],
+    "@secretlint/secretlint-rule-no-homedir": ["@secretlint/secretlint-rule-no-homedir@15.5.0", "", { "dependencies": { "@secretlint/types": "15.5.0", "@textlint/regexp-string-matcher": "^2.0.3", "escape-string-regexp": "^5.0.0" } }, "sha512-JHXtd079+oVM4Iu5jXlIu5Y5Eh/2CzPndrzz9aiY4xhl4sWB+S+p/EqHMuh4qFH7b/AZ9rIEgV88+81KbsGYjQ=="],
 
     "@secretlint/source-creator": ["@secretlint/source-creator@14.1.0", "", { "dependencies": { "@secretlint/types": "14.1.0", "istextorbinary": "^9.5.0" } }, "sha512-YX0CcN+CsXj8LsAu+yzxG2Wfu+lDmiatzgA7MF6SxRGcsNOJPTcTHycDoH/M7lNEzdBgohGlThIosx/KeHH6PQ=="],
 
@@ -1901,6 +1901,8 @@
     "@npmcli/promise-spawn/which": ["which@4.0.0", "", { "dependencies": { "isexe": "^3.1.1" }, "bin": { "node-which": "bin/which.js" } }, "sha512-GlaYyEb07DPxYCKhKzplCWBJtvxZcZMrL+4UkrTSJHHPyZU4mYYTv3qaOe77H7EODLSSopAUFAc6W8U4yqvscg=="],
 
     "@secretlint/formatter/js-yaml": ["js-yaml@5.5.0", "", { "dependencies": { "argparse": "^3.0.3" }, "bin": { "js-yaml": "bin/js-yaml.mjs" } }, "sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg=="],
+
+    "@secretlint/secretlint-rule-no-homedir/@secretlint/types": ["@secretlint/types@15.5.0", "", {}, "sha512-QE5RWFBYags9SATgLp+q1tfJfqvYYASrAQW9QVZ64YaMF8bNdXLab+8Czg/qXhyH22SNJfF/j611JbLxki/jDg=="],
 
     "ansi-escapes/type-fest": ["type-fest@0.21.3", "", {}, "sha512-t0rzBq87m3fVcduHDUFhKmyyX+9eo6WQjZvf51Ea/M0Q7+T374Jp1aUiyUl0GKxp8M/OETVHSDvmkyPgvX+X2w=="],
 

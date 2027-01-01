@@ -24,7 +24,7 @@
     "dependencies": {
         "@secretlint/core": "^14.1.0",
         "@secretlint/secretlint-rule-no-dotenv": "^14.1.0",
-        "@secretlint/secretlint-rule-no-homedir": "^14.1.0"
+        "@secretlint/secretlint-rule-no-homedir": "^15.5.0"
     },
     "devDependencies": {
         "@secretlint/types": "^14.1.0"

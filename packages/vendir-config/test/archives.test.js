@@ -160,6 +160,23 @@ beforeEach(() => {
         fetch(request) {
             const path = new URL(request.url).pathname;
             requests.push(path);
+            if (path.startsWith("/cut/")) {
+                // Half the archive, then the connection drops.
+                const bytes = archives.get(path.slice(4)) ?? new Uint8Array();
+                const half = bytes.slice(0, bytes.byteLength >> 1);
+                return new Response(
+                    new ReadableStream({
+                        start(controller) {
+                            controller.enqueue(half);
+                            setTimeout(
+                                () => controller.error(new Error("cut")),
+                                50,
+                            );
+                        },
+                    }),
+                    { headers: { "content-length": String(bytes.byteLength) } },
+                );
+            }
             const bytes = archives.get(path);
             return bytes
                 ? new Response(bytes)
@@ -285,6 +302,22 @@ test("a corrupt cached archive is downloaded again", async () => {
     expect((await restore(root, { log: () => {} })).restored).toEqual(["r"]);
     expect(inventory(join(root, "vendor/r"))).toEqual({ f: "- one\n" });
     expect(requests.length).toBe(2);
+});
+
+test("an interrupted download fails the restore, leaving the last good tree", async () => {
+    const a = commit({ f: "one\n" });
+    const b = commit({ f: "two\n" });
+    const root = worktree("w1", [entry(a)]);
+    await restore(root);
+    const cut = entry(b);
+    cut.url = cut.url.replace("/o/r/", "/cut/o/r/");
+    writeFileSync(join(root, LOCK_PATH), renderLock([cut]));
+    expect((await restore(root, { log: () => {} })).failed).toEqual(["r"]);
+    expect(inventory(join(root, "vendor/r"))).toEqual({ f: "- one\n" });
+    expect(readdirSync(join(root, "vendor")).sort()).toEqual([
+        ".cgxx-vendir.json",
+        "r",
+    ]);
 });
 
 test("a tree whose link leaves it is refused", async () => {

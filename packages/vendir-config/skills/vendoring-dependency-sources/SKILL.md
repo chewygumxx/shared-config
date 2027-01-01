@@ -3,10 +3,11 @@ name: vendoring-dependency-sources
 description: >-
   Reads, adds and refreshes the source of a repository's tools and
   dependencies that @chewygumxx/vendir-config vendors into vendor/ at the
-  versions the repository pins, such as hk, mise, usage, vendir and
-  worktrunk. Use when you need how a tool actually behaves at the pinned
-  version, when vendor/ is missing or stale, when the vendir lint step
-  fails, or when vendoring another repository's source.
+  versions the repository pins, such as hk, mise, usage, chezmoi and
+  worktrunk, from GitHub archives that chezmoi caches. Use when you need
+  how a tool actually behaves at the pinned version, when vendor/ is
+  missing or stale, when the vendir lint step fails, or when vendoring
+  another repository's source.
 license: (0BSD OR CC0-1.0)
 ---
 
@@ -19,17 +20,16 @@ license: (0BSD OR CC0-1.0)
 
 # Vendoring dependency sources
 
-`vendor/` holds shallow checkouts of the tools a repository runs, each at
-the tag of the version it pins, for agents to read. Read the code, docs
-and tests there before guessing at a tool's behaviour or fetching it from
-the web: they match what the repository actually runs. Never edit
-`vendor/`, which git ignores.
+`vendor/` holds the trees of the tools a repository runs, each at the
+commit the tag of its pinned version named when it was locked, for agents
+to read. Read the code, docs and tests there before guessing at a tool's
+behaviour or fetching it from the web: they match what the repository
+actually runs. Never edit `vendor/`, which git ignores.
 
 ## Where the sources come from
 
-`.config/vendir.yml` is written, not edited. `cgxx-vendir` composes it
-from the `vendir` lists of the installed packages' `package.json`, and of
-the repository's own:
+`cgxx-vendir` reads the `vendir` lists of the installed packages'
+`package.json`, and of the repository's own:
 
 ```json
 "vendir": [
@@ -46,38 +46,41 @@ the repository's own:
 `mise` mise's own `min_version`, and `npm:<package>` the version
 installed. Each configuration package declares the sources of the tools
 it configures: hk-config hk, mise-tasks-config mise and usage,
-vendir-config vendir, worktrunk-config worktrunk. A source of the
+vendir-config chezmoi, worktrunk-config worktrunk. A source of the
 repository's own replaces a package's at the same path.
+
+The lock, `.config/vendor/.chezmoiexternal.toml`, is committed and
+written, never edited. It records each source's commit and the URL,
+SHA-256 and size of its GitHub archive, as chezmoi `archive` entries.
 
 ## Keep it current
 
-- `mise install`, in a fresh clone or worktree, syncs `vendor/` through
-  the `setup:vendir` step, outside CI and unless `CGXX_VENDIR_SYNC=0`.
-  Each source syncs again only when its entry changes. A fresh clone or
-  worktree, with the committed lock but no `vendor/`, is first restored
-  at the commits the lock records, so a floating tag that has moved since
-  leaves the lock unchanged.
-- `mise run vendir` writes `.config/vendir.yml`, syncs `vendor/` and
-  formats the lock, `.config/vendir.lock.yml`, which records each
-  checkout's commit. Add `--verbose` to see vendir's output.
-- Where `git-mirror` is on `PATH`, the sync takes each source's tag from
-  its mirror in `~/.cache/git/mirror/` when it can, and from the host
-  otherwise; `CGXX_VENDIR_MIRROR=0` turns that off. The result, and the
-  lock, are the same either way.
-- After a pin changes, the `vendir` lint step fails until the file is
-  rewritten: `mise run format` rewrites it. Commit `.config/vendir.yml`
-  and the lock.
+- `mise install`, in a fresh clone or worktree, restores `vendor/` from
+  the lock through the `setup:vendir` step, outside CI and unless
+  `CGXX_VENDIR_SYNC=0`. A directory whose entry is unchanged is left
+  alone. The archives are cached, for every worktree, in
+  `~/.cache/cgxx-vendir`, so a restore of cached archives makes no
+  request and works offline. A restore never changes the lock.
+- `mise run vendir` updates the lock, locking only a source whose
+  repository, ref or exclusions changed, then restores `vendor/`.
+  `mise run vendir --bump` resolves every ref again, to move a floating
+  tag such as `v7` to where it points now.
+- After a pin changes, the `vendir` lint step fails until the lock is
+  updated. Locking downloads the archive, so `mise run vendir` does it,
+  not `mise run format`. Commit the lock.
+- A failed restore leaves the directory as it was and names the cause.
+  A cached archive whose SHA-256 differs from the lock's is downloaded
+  again, once; should the host's own differ, as it would were GitHub to
+  rebuild an archive, `mise run vendir --bump` measures it again, and the
+  lock's diff shows the change for review.
 
 ## Vendor something else
 
 Add a source to the repository's `package.json` `vendir` list, then run
 `mise run vendir`. Prefer a tag that follows a pin through `from` to a
-fixed `ref`, so the source moves with the dependency.
-
-When the sync fails with `Unable to resolve symlink`, the source commits
-a link vendir cannot follow, usually into a `node_modules/` the checkout
-lacks, such as another chewygumxx repository's `.config/mise/conf.d/`
-links. Give the source `"excludePaths": [".config/mise/conf.d/**"]`,
-vendir's globs of the paths to leave out.
+fixed `ref`, so the source moves with the dependency. Only GitHub
+repositories can be vendored, as their archives are what the lock
+records. `"excludePaths": ["docs/**"]`, globs from the source's root,
+leaves paths out of its tree.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

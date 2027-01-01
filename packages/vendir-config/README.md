@@ -8,10 +8,13 @@
 # @chewygumxx/vendir-config
 
 Vendors the source of a repository's tools and dependencies into
-`vendor/` with [vendir](https://carvel.dev/vendir/), each at the tag of the
-version the repository pins, for agents to read.
+`vendor/`, each at the tag of the version the repository pins, for agents
+to read. Each source comes as its GitHub archive at a locked commit, which
+[chezmoi](https://www.chezmoi.io/) downloads, verifies and caches, in
+place of [vendir](https://carvel.dev/vendir/)'s Git checkouts, which this
+package no longer uses.
 
-`cgxx-vendir` composes `.config/vendir.yml` from the `vendir` lists in the
+`cgxx-vendir` reads the sources from the `vendir` lists in the
 `package.json` of every installed package, and of the repository itself:
 
 ```json
@@ -28,29 +31,49 @@ version the repository pins, for agents to read.
 `from` gives `{version}`: `mise:<tool>` the version mise pins, `mise` the
 newest `min_version` of the repository's own mise configuration, and
 `npm:<package>` the installed version. A global mise configuration does not
-count, so the file comes out the same on every machine and in CI. A source of
-the repository's own replaces a package's at the same path. Each
+count, so the lock comes out the same on every machine and in CI. A source
+of the repository's own replaces a package's at the same path. Each
 configuration package declares the sources of the tools it configures.
+`excludePaths`, globs from the source's root, leaves paths out of its
+tree.
 
-`excludePaths`, as vendir has it, leaves paths out of a checkout. vendir
-refuses a link it cannot resolve, so a repository that commits links into
-its own `node_modules/`, such as the `conf.d/` links of a chewygumxx
-repository, needs them left out:
+## The lock
 
-```json
-{
-    "path": "dotfiles",
-    "git": "https://github.com/chewygumxx/dotfiles",
-    "ref": "main",
-    "excludePaths": [".config/mise/conf.d/**"]
-}
-```
+`.config/vendor/.chezmoiexternal.toml` is committed, and written only by
+an explicit update. It holds one chezmoi `archive` entry per directory of
+`vendor/`: the URL of the archive of the commit the source's ref resolved
+to, its SHA-256 and size, and the source's repository, ref and commit,
+which chezmoi ignores.
 
 | Command | Does |
 | --- | --- |
-| `cgxx-vendir generate` | writes `.config/vendir.yml`, keeping its leading comments |
-| `cgxx-vendir check` | fails if `.config/vendir.yml` is out of date |
-| `cgxx-vendir sync` | generates, then syncs `vendor/` and formats the lock |
+| `cgxx-vendir update` | locks each source that changed, and keeps the rest |
+| `cgxx-vendir update --bump` | locks every source again |
+| `cgxx-vendir restore` | makes `vendor/` match the lock |
+| `cgxx-vendir check` | fails, offline, if the lock is out of date |
+| `cgxx-vendir sync` | updates, then restores |
+
+An update locks a source whose repository, ref or exclusions changed: it
+resolves the ref to a commit and downloads the archive to measure it.
+`--bump` does so for every source, moving a floating tag such as `v7`.
+
+A restore leaves alone each directory whose entry is unchanged since it
+last restored it. It extracts any other with chezmoi, isolated from the
+user's own configuration, state and source, into a staging directory
+beside it, refuses a tree holding a link that leaves it, and swaps the
+tree in whole, so a failure leaves the previous tree as it was. A cached
+archive whose checksum differs from the lock's is downloaded again, once;
+should the host's own differ, `update --bump` measures it again. It
+removes a directory the lock no longer names. Every worktree shares
+chezmoi's cache,
+`${XDG_CACHE_HOME:-~/.cache}/cgxx-vendir`, or `CGXX_VENDIR_CACHE`, which
+keeps each archive for good: a restore whose archives are cached makes no
+request, and works offline. Restores running at once wait for one another
+on each archive, so it downloads once.
+
+A first update of a repository that used vendir takes each source's commit
+from `.config/vendir.lock.yml`, so the tree is the one vendir had checked
+out, then deletes `.config/vendir.yml` and its lock.
 
 ## Usage
 
@@ -59,30 +82,13 @@ bun add --dev --exact @chewygumxx/vendir-config
 ln -s ../../../node_modules/@chewygumxx/vendir-config/tasks.toml .config/mise/conf.d/70-cgxx-vendir.toml
 ```
 
-`tasks.toml` pins vendir and adds two tasks to those of
+`tasks.toml` pins chezmoi and adds two tasks to those of
 [`@chewygumxx/mise-tasks-config`](./../mise-tasks-config): `vendir`, which
-syncs, and `setup:vendir`, which syncs on every `setup` outside CI, so a
-fresh clone or worktree has the source. `CGXX_VENDIR_SYNC=0` skips it.
-A fresh checkout, which has the committed lock but no `vendor/`, is first
-restored at the commits the lock records, then synced lazily, so a
-floating tag such as `v7` that has moved since leaves the lock unchanged.
-hk-config's `vendir` step checks the file, and `mise run format` rewrites
-it. Ignore `vendor/` in git, and commit `.config/vendir.yml` and
-`.config/vendir.lock.yml`.
-
-## Mirrors
-
-Where `git-mirror`, from
-[chewygumxx/dotfiles](https://github.com/chewygumxx/dotfiles), is on
-`PATH`, `cgxx-vendir sync` first asks it for a pinned mirror of each
-source holding the source's tag, then rewrites, in vendir's environment
-alone, the URL of each source whose mirror holds it to that mirror. vendir
-then fetches the tag locally rather than from the host. The lock records
-commits, not URLs, so it is the same either way, and a source with no
-mirror, such as one on another host or at a branch, fetches as before. A
-sync that fails from the mirrors runs again from the hosts.
-`CGXX_VENDIR_MIRROR=0` turns this off; CI, with no `git-mirror`, never has
-it.
+syncs, taking `--bump`, and `setup:vendir`, which restores on every
+`setup` outside CI, so a fresh clone or worktree has the source.
+`CGXX_VENDIR_SYNC=0` skips it. hk-config's `vendir` step checks the lock;
+locking a source downloads it, so `mise run vendir`, not `mise run format`,
+rewrites it. Ignore `vendor/` in git, and commit the lock.
 
 The `vendoring-dependency-sources` skill, under `skills/`, explains this to
 an agent.

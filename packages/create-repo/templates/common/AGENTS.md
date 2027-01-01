@@ -34,7 +34,7 @@ not a script elsewhere, to change what a task does.
 | Releases | `release:as` | Release Please | `.config/release-please.json` |
 | Spelling | `words:add` | CSpell | `.config/cspell.json` |
 | Agent skills | `skills` | the skills CLI | `skills-lock.json` |
-| Dependency source | `vendir` | vendir, into `vendor/` | `.config/vendir.yml` |
+| Dependency source | `vendir` | chezmoi, from archives, into `vendor/` | `.config/vendor/.chezmoiexternal.toml` |
 | Worktrees | | worktrunk, running `mise install` in each | `.config/overlay/wt.toml` |
 
 Each tool reads a shared configuration from its `@chewygumxx` package,

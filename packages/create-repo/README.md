@@ -16,8 +16,10 @@ bun create @chewygumxx/repo my-thing
 
 It asks for anything not given as a flag, shows a summary, and on
 confirmation copies the chosen template and runs `mise install` in it, which
-installs the tools and the packages and runs setup: the packages' tools,
-the Git hooks and the vendored sources. It then rewrites the
+installs the tools and the packages and runs setup: the packages' tools
+and the Git hooks. `mise run vendir` then locks the sources of the
+dependencies, in `.config/vendor/.chezmoiexternal.toml`, and restores
+`vendor/`; `CGXX_VENDIR_SYNC=0` skips it. It then rewrites the
 template's identity, records the new repository's own words for the spell
 check, runs `mise run format --all`, and commits once `mise run check --all`
 passes. Only then does it create the repository, set the metadata App's
@@ -77,7 +79,8 @@ shared configuration packages:
 - **For agents**: `AGENTS.md` maps each concern to the tool that owns it;
   the skills the packages ship are linked on every install and recorded
   in `skills-lock.json`, which the first install writes; `vendor/` holds
-  the source of the pinned tools, which setup syncs; and `.config/wt.toml`
+  the source of the pinned tools, which setup restores from the committed
+  lock; and `.config/wt.toml`
   holds worktrunk's hooks, which provision each new worktree.
 - **Composed configuration**: `.shellcheckrc`, `.editorconfig-checker.json`
   and `.config/wt.toml` are written from the shared files and any overlays

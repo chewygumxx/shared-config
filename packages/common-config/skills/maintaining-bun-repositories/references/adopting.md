@@ -27,9 +27,9 @@ on a branch of the existing repository:
    this repository: `.config/mise/config.toml`, the links in
    `.config/mise/conf.d/` as links (`cp -P`), `.config/mise/tasks.toml`,
    `.config/mise/tasks/`, `.config/hk.pkl`, `.config/prettierrc.json`,
-   `.config/remarkrc.json`, `.config/tombi.toml`, `.config/vendir.yml`,
-   `.biome.json`, `.markdownlint-cli2.jsonc`, `.secretlintrc.json`,
-   `.knip.jsonc` and `bunfig.toml`.
+   `.config/remarkrc.json`, `.config/tombi.toml`, `.biome.json`,
+   `.markdownlint-cli2.jsonc`, `.secretlintrc.json`, `.knip.jsonc` and
+   `bunfig.toml`.
 2. **Merge what the repository already has:**
    - `package.json`: add the template's `devDependencies`, the
      collections, to the repository's own, which its tests and build
@@ -61,9 +61,11 @@ on a branch of the existing repository:
    such as a build, as a mise task. A check the shared steps lack becomes
    a local step in `.config/hk.pkl`, with `cache` and its `cache_inputs`.
 6. **Install and check:** `bun install`, committing `bun.lock`; `mise
-   install`, whose setup installs the hooks and vendored sources (ask the
-   person to `mise trust` first if mise refuses the configuration); then
-   `mise run format --all`, which writes the generated files, and
+   install`, whose setup installs the hooks (ask the person to
+   `mise trust` first if mise refuses the configuration); `mise run
+   vendir`, which writes the vendor lock and restores `vendor/`, committing
+   the lock; then `mise run format --all`, which writes the generated
+   files, and
    `mise run check --all` until both pass, and once more to see the cache
    hold.
 

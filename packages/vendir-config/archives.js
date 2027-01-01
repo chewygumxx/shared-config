@@ -406,6 +406,75 @@ const cacheDir = () =>
     );
 
 /**
+ * Copy the cached archive of each entry of the lock to `dir`, named by its
+ * SHA-256, for another machine's `importArchives`: a directory of such
+ * files serves any number of locks, and its names are what the locks
+ * verify.
+ * @param {string} root
+ * @param {string} dir
+ * @returns {{ exported: string[], missing: string[] }}
+ */
+export function exportArchives(root, dir) {
+    const report = {
+        exported: /** @type {string[]} */ ([]),
+        missing: /** @type {string[]} */ ([]),
+    };
+    mkdirSync(dir, { recursive: true });
+    for (const entry of readLock(root)) {
+        const cached = join(
+            cacheDir(),
+            "external",
+            createHash("sha256").update(entry.url).digest("hex"),
+        );
+        const bytes = existsSync(cached) ? readFileSync(cached) : undefined;
+        if (
+            !bytes ||
+            createHash("sha256").update(bytes).digest("hex") !== entry.sha256
+        ) {
+            report.missing.push(entry.path);
+            continue;
+        }
+        const path = join(dir, `${entry.sha256}.tar.gz`);
+        const temporary = `${path}.${process.pid}.tmp`;
+        writeFileSync(temporary, bytes);
+        renameSync(temporary, path);
+        report.exported.push(entry.path);
+    }
+    return report;
+}
+
+/**
+ * Put each archive of the lock that `dir` holds, named by its SHA-256,
+ * into the cache, so that a restore needs no host: one whose bytes differ
+ * from the lock's checksum is refused.
+ * @param {string} root
+ * @param {string} dir
+ * @returns {{ imported: string[], missing: string[], refused: string[] }}
+ */
+export function importArchives(root, dir) {
+    const report = {
+        imported: /** @type {string[]} */ ([]),
+        missing: /** @type {string[]} */ ([]),
+        refused: /** @type {string[]} */ ([]),
+    };
+    for (const entry of readLock(root)) {
+        const path = join(dir, `${entry.sha256}.tar.gz`);
+        if (!existsSync(path)) {
+            report.missing.push(entry.path);
+            continue;
+        }
+        const bytes = readFileSync(path);
+        if (createHash("sha256").update(bytes).digest("hex") !== entry.sha256) {
+            report.refused.push(entry.path);
+            continue;
+        }
+        seed(entry.url, bytes);
+        report.imported.push(entry.path);
+    }
+    return report;
+}
+
+/**
  * The digest of what an entry puts in vendor/.
  * @param {Entry} entry
  */

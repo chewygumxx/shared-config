@@ -19,6 +19,9 @@
 //                                the archives are cached; setup runs it
 //   cgxx-vendir check            fail if the lock misses a declaration
 //   cgxx-vendir sync             update, then restore
+//   cgxx-vendir export <dir>     copy the lock's cached archives to <dir>
+//   cgxx-vendir import <dir>     cache the lock's archives from <dir>, so
+//                                a restore needs no host
 //
 // A source, in the `vendir` list of a package.json:
 //
@@ -37,6 +40,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import {
+    exportArchives,
+    importArchives,
     LOCK_PATH,
     OLD_LOCK_PATH,
     restore,
@@ -267,7 +272,8 @@ function wanted(root) {
     }));
 }
 
-const usage = "Usage: cgxx-vendir update [--bump]|restore|check|sync";
+const usage =
+    "Usage: cgxx-vendir update [--bump]|restore|check|sync|export <dir>|import <dir>";
 
 /**
  * @param {string[]} argv
@@ -275,6 +281,31 @@ const usage = "Usage: cgxx-vendir update [--bump]|restore|check|sync";
  */
 export async function main(argv, root = process.cwd()) {
     const [command, ...rest] = argv;
+    /** @param {string} line */
+    const log = (line) => console.error(`cgxx-vendir: ${line}`);
+    if (command === "export" || command === "import") {
+        const dir = rest[0];
+        if (rest.length !== 1 || !dir) {
+            console.error(usage);
+            return 2;
+        }
+        if (command === "export") {
+            const { exported, missing } = exportArchives(root, resolve(dir));
+            for (const path of missing)
+                log(`${path} is not cached: run \`cgxx-vendir restore\` first`);
+            log(`exported ${exported.length} archives to ${dir}`);
+            return missing.length ? 1 : 0;
+        }
+        const { imported, missing, refused } = importArchives(
+            root,
+            resolve(dir),
+        );
+        for (const path of missing) log(`${dir} holds no archive of ${path}`);
+        for (const path of refused)
+            log(`${dir}'s archive of ${path} differs from the lock: refused`);
+        log(`imported ${imported.length} archives from ${dir}`);
+        return missing.length || refused.length ? 1 : 0;
+    }
     const bump = rest.includes("--bump");
     if (
         rest.some((arg) => arg !== "--bump") ||
@@ -283,8 +314,6 @@ export async function main(argv, root = process.cwd()) {
         console.error(usage);
         return 2;
     }
-    /** @param {string} line */
-    const log = (line) => console.error(`cgxx-vendir: ${line}`);
     switch (command) {
         case "check": {
             const problems = stale(root, wanted(root));

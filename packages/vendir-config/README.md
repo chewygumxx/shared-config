@@ -55,6 +55,8 @@ wherever it is; an update moves a lock from 0.5.0's
 | `cgxx-vendir restore` | makes `vendor/` match the lock |
 | `cgxx-vendir check` | fails, offline, if the lock is out of date |
 | `cgxx-vendir sync` | updates, then restores |
+| `cgxx-vendir export <dir>` | copies the lock's cached archives to a store |
+| `cgxx-vendir import <dir>` | caches the lock's archives from a store |
 
 An update locks a source whose repository, ref or exclusions changed: it
 resolves the ref to a commit and downloads the archive to measure it.
@@ -77,6 +79,25 @@ on each archive, so it downloads once.
 A first update of a repository that used vendir takes each source's commit
 from `.config/vendir.lock.yml`, so the tree is the one vendir had checked
 out, then deletes `.config/vendir.yml` and its lock.
+
+## Recovery and retention
+
+A restore needs the host only for an archive the cache lacks. To restore
+where GitHub is unreachable, such as on a second machine, export the
+archives where they are cached, carry the directory over by any means,
+and import them there before restoring:
+
+```sh
+cgxx-vendir export /media/store    # where vendor/ restored
+cgxx-vendir import /media/store    # on the other machine, then
+cgxx-vendir restore
+```
+
+The store names each archive by its SHA-256, so one directory serves
+every repository's lock, and an import refuses a file whose bytes differ
+from the lock's checksum. The cache keeps every archive it has held, for
+every worktree, and nothing evicts one; delete the cache directory to
+reclaim its space, and the next restore downloads what its lock needs.
 
 ## Usage
 

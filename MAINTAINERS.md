@@ -162,6 +162,27 @@ old and the new anchor is unreleased.
   the `release-artifacts` job via CI for that commit while GitHub still
   allows reruns, then retry Publish.
 
+## Lock the tools
+
+`.config/mise/mise.lock` records the version, download and checksum of
+every tool the repository's mise configuration declares, the conf.d files
+from the packages included, for `lockfile_platforms`: Linux x64 and arm64
+and macOS arm64. `[tool_config] locked = true` makes `mise install`, in
+setup and in CI, install only what it records, and fail, naming the tool
+and its config file, for one it lacks; it never rewrites the lock. A
+personal global config's tools are outside the policy. The pipx tools,
+yamllint and reuse, lock their dependency graphs in `.config/mise/locks/`
+instead of a download, which the formatters leave alone.
+
+After changing a tool's pin, in `config.toml` or a package's `tools.toml`,
+run `mise lock` and commit the lock with the pin; `mise lock --bump <tool>`
+moves a tool to the newest version its request allows, and
+`mise lock --check` confirms the lock is current. A Dependabot bump of a
+package that pins a tool fails CI's install until the lock is updated in
+the same pull request. A global `[wrappers]` entry for `python` slows a
+locked pipx install to minutes; run `mise lock` and installs with it set
+aside if one does.
+
 ## Lock workflow actions
 
 `.github/workflows/actions.lock` pins every action the workflows use,

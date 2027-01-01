@@ -17,3 +17,9 @@
 # the pre-commit hook and CI agree.
 
 extends = [ "packages/tombi-config/tombi.toml" ]
+
+# mise writes its pipx tools' dependency graphs beside mise.lock, as
+# Python project and uv.lock sidecars it regenerates; they are not ours to
+# format.
+[files]
+exclude = [ ".config/mise/locks/**" ]

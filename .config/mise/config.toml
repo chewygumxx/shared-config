@@ -37,3 +37,13 @@ run = 'test -n "${CI-}" || { bun ci && mise run setup; }'
 includes = [
     ".config/mise/tasks.toml",
 ]
+
+# The tools this config root declares, conf.d's included, install only as
+# .config/mise/mise.lock records them, for the platforms the project runs
+# on: `mise lock` updates it, on purpose, after a pin changes. Tools of a
+# personal global config are outside the policy.
+[settings]
+lockfile_platforms = [ "linux-x64", "linux-arm64", "macos-arm64" ]
+
+[tool_config]
+locked = true

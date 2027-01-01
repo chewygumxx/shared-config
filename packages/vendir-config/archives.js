@@ -42,6 +42,7 @@ import {
     readlinkSync,
     renameSync,
     rmSync,
+    symlinkSync,
     writeFileSync,
 } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -465,7 +466,9 @@ async function exclusively(path, body) {
 
 /**
  * Extract one entry with chezmoi into `staging`, isolated from the user's
- * own configuration, state and source, sharing only the archive cache.
+ * own configuration, state and source, sharing only the archives chezmoi
+ * keeps in its cache's external/. Its HTTP cache, which would hold a
+ * second copy of each, stays in the scratch directory and goes with it.
  * @param {Entry} entry
  * @param {string} staging an empty directory
  * @param {boolean} refresh download the archive again, whatever is cached
@@ -475,6 +478,11 @@ async function extract(entry, staging, refresh) {
     try {
         const source = join(scratch, "source");
         mkdirSync(source);
+        const cache = join(scratch, "cache");
+        mkdirSync(cache);
+        const external = join(cacheDir(), "external");
+        mkdirSync(external, { recursive: true });
+        symlinkSync(external, join(cache, "external"));
         writeFileSync(join(scratch, "chezmoi.toml"), "");
         writeFileSync(
             join(source, ".chezmoiexternal.toml"),
@@ -501,7 +509,7 @@ async function extract(entry, staging, refresh) {
             "--persistent-state",
             join(scratch, "state.boltdb"),
             "--cache",
-            cacheDir(),
+            cache,
             "--no-tty",
             "--exclude=scripts",
             ...(refresh ? ["--refresh-externals=always"] : []),

@@ -182,6 +182,13 @@ A tag that has moved upstream fails verification until reviewed: advance
 it deliberately with `gh actions-lock --relock`. To back out a bad update,
 revert its commit: the lock records commits, so nothing is resolved again.
 
+The `cloudflare` template carries a lock for its assembled workflows,
+made with `gh actions-lock --no-narrow` in a materialized copy, so that
+the shared layers keep their major tags; a create-repo test holds it to
+those workflows. After changing a template's workflow, regenerate it the
+same way and copy it back to
+`packages/create-repo/templates/cloudflare/.github/workflows/`.
+
 ## Rehearse a release
 
 Run `gh workflow run release-rehearsal.yaml --ref main` to rehearse a

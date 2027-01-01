@@ -16,6 +16,8 @@ import {
     existsSync,
     mkdirSync,
     mkdtempSync,
+    readdirSync,
+    readFileSync,
     rmSync,
     writeFileSync,
 } from "node:fs";
@@ -129,4 +131,57 @@ test("--all takes no template, --with or directory", () =>
             const result = materialize(["--all", join(root, "all"), ...extra]);
             assert.equal(result.status, 2, extra.join(" "));
         }
+    }));
+
+/**
+ * The actions each workflow of a directory uses, by workflow path: every
+ * `uses:` but a local action and a reusable workflow, which no lockfile
+ * covers.
+ * @param {string} dir a `.github/workflows` directory
+ * @returns {Map<string, string[]>}
+ */
+function actionsUsed(dir) {
+    /** @type {Map<string, string[]>} */
+    const used = new Map();
+    for (const name of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
+        const text = readFileSync(join(dir, name), "utf8");
+        const refs = [...text.matchAll(/^\s*(?:-\s*)?uses:\s*([^\s#]+)/gm)]
+            .map((match) => match[1] ?? "")
+            .filter((ref) => !ref.startsWith("./"))
+            .filter((ref) => !ref.includes("/.github/workflows/"));
+        used.set(`.github/workflows/${name}`, [...new Set(refs)].sort());
+    }
+    return used;
+}
+
+/**
+ * The `workflows` section of a gh actions-lock lockfile.
+ * @param {string} text
+ * @returns {Map<string, string[]>}
+ */
+function lockedWorkflows(text) {
+    /** @type {Map<string, string[]>} */
+    const locked = new Map();
+    const section = text.split(/^dependencies:/m)[0]?.split(/^workflows:/m)[1];
+    let current = "";
+    for (const line of (section ?? "").split("\n")) {
+        const workflow = line.match(/^ {4}'([^']+)':/);
+        const ref = line.match(/^ {8}- '([^']+)'/);
+        if (workflow) {
+            current = workflow[1] ?? "";
+            locked.set(current, []);
+        } else if (ref && current) locked.get(current)?.push(ref[1] ?? "");
+    }
+    for (const [key, refs] of locked) locked.set(key, refs.sort());
+    return locked;
+}
+
+test("cloudflare's actions.lock covers exactly its assembled workflows", () =>
+    inTemp((root) => {
+        const out = join(root, "cloudflare");
+        const result = materialize(["cloudflare", out]);
+        assert.equal(result.status, 0, result.stderr);
+        const dir = join(out, ".github", "workflows");
+        const lock = readFileSync(join(dir, "actions.lock"), "utf8");
+        assert.deepEqual(lockedWorkflows(lock), actionsUsed(dir));
     }));

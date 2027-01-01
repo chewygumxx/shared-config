@@ -20,7 +20,7 @@
         "@chewygumxx/mise-tasks-config": "0.8.1",
         "@chewygumxx/vendir-config": "0.6.0",
         "@chewygumxx/worktrunk-config": "0.4.1",
-        "commitizen": "4.3.2",
+        "commitizen": "6.1.1",
         "cz-git": "1.14.1"
     },
     "publishConfig": {

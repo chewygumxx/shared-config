@@ -353,6 +353,24 @@ test("update locks each source once, and keeps what is unchanged", async () => {
     expect(calls).toEqual({ resolve: 2, measure: 2 });
 });
 
+test("the restore after an update downloads nothing again", async () => {
+    const sha = commit({ a: "a\n" });
+    const root = join(dir, "w1");
+    mkdirSync(root);
+    await update(
+        root,
+        [{ path: "r", git: "https://github.com/o/r", ref: "v1" }],
+        {
+            resolveCommit: () => sha,
+            archiveURL: (/** @type {string} */ _git, /** @type {string} */ c) =>
+                `http://127.0.0.1:${server.port}/o/r/archive/${c}.tar.gz`,
+        },
+    );
+    expect((await restore(root)).restored).toEqual(["r"]);
+    expect(inventory(join(root, "vendor/r"))).toEqual({ a: "- a\n" });
+    expect(requests.length).toBe(1);
+});
+
 test("a first update takes the commit vendir's lock recorded", async () => {
     const root = join(dir, "w1");
     mkdirSync(join(root, ".config"), { recursive: true });

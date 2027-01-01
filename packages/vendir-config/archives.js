@@ -219,13 +219,31 @@ function resolveCommit(git, ref) {
 }
 
 /**
- * The SHA-256 and size of the bytes at `url`.
+ * Keep `bytes`, downloaded from `url`, where chezmoi looks for them, so
+ * that the restore after an update downloads nothing again. chezmoi keys
+ * its cache by the URL's SHA-256; were that to change, it would only
+ * download the archive itself.
+ * @param {string} url
+ * @param {Uint8Array} bytes
+ */
+function seed(url, bytes) {
+    const dir = join(cacheDir(), "external");
+    mkdirSync(dir, { recursive: true });
+    const path = join(dir, createHash("sha256").update(url).digest("hex"));
+    const temporary = `${path}.${process.pid}.tmp`;
+    writeFileSync(temporary, bytes, { mode: 0o600 });
+    renameSync(temporary, path);
+}
+
+/**
+ * The SHA-256 and size of the bytes at `url`, which it keeps in the cache.
  * @param {string} url
  */
 async function measure(url) {
     const response = await fetch(url, { redirect: "follow" });
     if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
     const bytes = new Uint8Array(await response.arrayBuffer());
+    seed(url, bytes);
     return {
         sha256: createHash("sha256").update(bytes).digest("hex"),
         size: bytes.byteLength,

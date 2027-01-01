@@ -33,6 +33,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
     excludes,
+    exportArchives,
+    importArchives,
     LOCK_PATH,
     OLD_LOCK_PATH,
     parseLock,
@@ -416,6 +418,39 @@ test("an update moves the lock from where 0.5.0 kept it", async () => {
     expect(existsSync(join(root, ".config/vendor"))).toBe(false);
     expect(readLock(root)).toEqual(entries);
     expect(await update(root, wanted)).toBe(false);
+});
+
+test("exported archives restore another machine, with no host", async () => {
+    const sha = commit({ a: "a\n" });
+    await restore(worktree("w1", [entry(sha)]));
+    const store = join(dir, "store");
+    expect(exportArchives(join(dir, "w1"), store)).toEqual({
+        exported: ["r"],
+        missing: [],
+    });
+    // Another machine: an empty cache, and the host gone.
+    process.env.CGXX_VENDIR_CACHE = join(dir, "cache2");
+    server.stop(true);
+    const root = worktree("w2", [entry(sha)]);
+    expect(importArchives(root, store)).toEqual({
+        imported: ["r"],
+        missing: [],
+        refused: [],
+    });
+    expect((await restore(root)).restored).toEqual(["r"]);
+    expect(inventory(join(root, "vendor/r"))).toEqual({ a: "- a\n" });
+    expect(requests.length).toBe(1);
+});
+
+test("an imported archive that differs from the lock is refused", async () => {
+    const sha = commit({ a: "a\n" });
+    const root = worktree("w1", [entry(sha)]);
+    const store = join(dir, "store");
+    mkdirSync(store);
+    writeFileSync(join(store, `${entry(sha).sha256}.tar.gz`), "corrupt");
+    expect(importArchives(root, store).refused).toEqual(["r"]);
+    expect(exportArchives(root, join(dir, "out")).missing).toEqual(["r"]);
+    expect(existsSync(join(dir, "cache", "external"))).toBe(false);
 });
 
 test("a first update takes the commit vendir's lock recorded", async () => {

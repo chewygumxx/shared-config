@@ -74,6 +74,14 @@ SHA-256 and size of its GitHub archive, as chezmoi `archive` entries.
   rebuild an archive, `mise run vendir --bump` measures it again, and the
   lock's diff shows the change for review.
 
+## With no host
+
+A restore downloads only what the cache lacks. Where GitHub is
+unreachable, `bun run cgxx-vendir export <dir>` on a machine that has
+restored copies the lock's archives to `<dir>`, named by their SHA-256;
+`bun run cgxx-vendir import <dir>` on another caches them, refusing any
+that differ from the lock, before its restore.
+
 ## Vendor something else
 
 Add a source to the repository's `package.json` `vendir` list, then run

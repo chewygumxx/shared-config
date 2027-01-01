@@ -35,6 +35,29 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64
 checksum = "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
 
+[[tools.chezmoi]]
+version = "2.74.1"
+backend = "aqua:twpayne/chezmoi"
+specifiers = ["2.74.1"]
+
+[tools.chezmoi."platforms.linux-arm64"]
+checksum = "sha256:8c62619c4303770342e7c7e75d168b6cc6efee4ad5e4b994980de7cf794d68e2"
+url = "https://github.com/twpayne/chezmoi/releases/download/v2.74.1/chezmoi_2.74.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/733055363"
+provenance = "cosign"
+
+[tools.chezmoi."platforms.linux-x64"]
+checksum = "sha256:ae01c66b1a6dbf563667c63fbbd9986b3cfa3c98dd266ddee732f63e8af2e9d1"
+url = "https://github.com/twpayne/chezmoi/releases/download/v2.74.1/chezmoi_2.74.1_linux-glibc_amd64.tar.gz"
+url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/733055497"
+provenance = "cosign"
+
+[tools.chezmoi."platforms.macos-arm64"]
+checksum = "sha256:fbc7b86c7b36eb0448e2a99a616b6d32f022d1f3895076ad44f4c5d65a77fe60"
+url = "https://github.com/twpayne/chezmoi/releases/download/v2.74.1/chezmoi_2.74.1_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/733055284"
+provenance = "cosign"
+
 [[tools.editorconfig-checker]]
 version = "4.0.2"
 backend = "github:editorconfig-checker/editorconfig-checker"
@@ -281,29 +304,6 @@ checksum = "sha256:a9a8df1eedeb192f2e47e40e2faabfb387db4b850209118786d42f89dde3e
 url = "https://github.com/astral-sh/uv/releases/download/0.12.19/uv-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/587158826"
 provenance = "github-attestations"
-
-[[tools.vendir]]
-version = "0.47.0"
-backend = "aqua:carvel-dev/vendir"
-specifiers = ["0.47.0"]
-
-[tools.vendir."platforms.linux-arm64"]
-checksum = "sha256:60b5331f0f68e374df3e283744ca7b28b69015d388c432a4dbd14d3202ec6fce"
-checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/vendir/releases/download/v0.47.0/vendir-linux-arm64"
-url_api = "https://api.github.com/repos/carvel-dev/vendir/releases/assets/754191088"
-
-[tools.vendir."platforms.linux-x64"]
-checksum = "sha256:9d1099f48f04882a716934178bb9ba8f2373c96b0bea536540106757bc4081e3"
-checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/vendir/releases/download/v0.47.0/vendir-linux-amd64"
-url_api = "https://api.github.com/repos/carvel-dev/vendir/releases/assets/754191176"
-
-[tools.vendir."platforms.macos-arm64"]
-checksum = "sha256:08749252b25280e4fce50d23036caf562ac7c3cfa600eed7c134f4762a6b5cde"
-checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/vendir/releases/download/v0.47.0/vendir-darwin-arm64"
-url_api = "https://api.github.com/repos/carvel-dev/vendir/releases/assets/754191092"
 
 [[tools.worktrunk]]
 version = "0.83.0"

@@ -373,7 +373,7 @@ test("every template links the skills its packages ship", () =>
         );
         assert.ok(!files.includes("skills-lock.json"));
         const ignore = read(".gitignore").split("\n");
-        for (const dir of [".agents/skills/", ".claude/skills/", "vendor/"]) {
+        for (const dir of [".agents/skills/", ".claude/skills/", "/vendor/"]) {
             assert.ok(ignore.includes(dir), dir);
         }
     }));

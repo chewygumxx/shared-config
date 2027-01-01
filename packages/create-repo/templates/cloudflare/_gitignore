@@ -17,7 +17,7 @@
 *.tmp/
 
 # The source of dependencies, restored from the vendor lock for agents
-vendor/
+/vendor/
 
 node_modules/
 *.tgz

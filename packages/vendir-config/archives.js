@@ -501,7 +501,10 @@ async function extract(entry, staging, refresh) {
         const external = join(cacheDir(), "external");
         mkdirSync(external, { recursive: true });
         symlinkSync(external, join(cache, "external"));
-        writeFileSync(join(scratch, "chezmoi.toml"), "");
+        // The tree is swapped in whole, so chezmoi need not write each file
+        // atomically, with an fsync per file: on a disk, a tree of a
+        // thousand files took seconds rather than a fraction of one.
+        writeFileSync(join(scratch, "chezmoi.toml"), "safe = false\n");
         writeFileSync(
             join(source, ".chezmoiexternal.toml"),
             renderLock([{ ...entry, path: "tree" }]),

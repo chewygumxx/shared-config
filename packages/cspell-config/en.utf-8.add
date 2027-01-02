@@ -77,6 +77,7 @@ pipx
 precommand
 publint
 pypi
+pyproject
 rcfile
 relpath
 rhysd

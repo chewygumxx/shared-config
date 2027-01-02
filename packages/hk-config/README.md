@@ -30,6 +30,7 @@ available and apply the repository's tool options and cache inputs.
 | `shellcheck`        | Shell scripts                              |       |
 | `shfmt`             | Shell formatting                           | yes   |
 | `tombi`             | TOML, formatting included                  | yes   |
+| `tombi_config`      | tombi's own config excludes lock sidecars  |       |
 | `yamllint`          | YAML                                       |       |
 | `zsh`               | Zsh scripts, formatting included, by shuck | yes   |
 | `compose`           | Files compose-config writes are current    | yes   |
@@ -61,6 +62,19 @@ the step cannot wait for them.
 beneath the repository's own `.markdownlint-cli2.jsonc`, so the rules that
 package ships apply without the repository naming them. The step needs that
 package installed, as the validation collection does.
+
+`tombi` never hands tombi the `pyproject.toml` and `uv.lock` sidecars
+`mise lock` writes for each pipx tool, under `.config/mise/locks/` or
+`.mise/locks/` beside the lock, since the lock records their digests.
+tombi run outside hk, by an editor or the shared CI's `lint-toml`, reads
+them unless the repository's configuration excludes them. A repository's
+own `.tombi.toml`, `tombi.toml`, `.config/tombi.toml` or `[tool.tombi]`
+replaces [`@chewygumxx/tombi-config`](./../tombi-config), and `extends`
+brings none of its `[files]`, so `tombi_config` runs `cgxx-lint-tombi`,
+which fails a configuration whose `[files] exclude` leaves a sidecar to
+tombi: one under either directory at the root, or any Git tracks in a
+nested root. It names the patterns to add, `**/.config/mise/locks/**` and
+`**/.mise/locks/**`, and on GitHub Actions annotates the file.
 
 `emdash` runs `cgxx-lint-emdash`, which prints each em dash as
 `file:line:text` and, on GitHub Actions, also annotates it. The shared lint

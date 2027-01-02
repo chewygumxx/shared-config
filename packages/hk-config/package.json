@@ -24,6 +24,7 @@
     "bin": {
         "cgxx-lint-emdash": "bin/cgxx-lint-emdash",
         "cgxx-lint-packages": "bin/cgxx-lint-packages",
+        "cgxx-lint-tombi": "bin/cgxx-lint-tombi.js",
         "cgxx-lint-zsh": "bin/cgxx-lint-zsh"
     },
     "files": [

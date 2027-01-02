@@ -398,3 +398,85 @@ test("the guard refuses whenever it cannot be sure", async () => {
     );
     assert.equal(await read("a.zsh"), "(( x == 1 ))\n");
 });
+
+// ------------------------------------------------------------------
+// cgxx-lint-tombi
+// ------------------------------------------------------------------
+
+const lintTombi = fileURLToPath(
+    new URL("bin/cgxx-lint-tombi.js", import.meta.url),
+);
+
+const bothSidecars =
+    '[files]\nexclude = [ "**/.config/mise/locks/**", "**/.mise/locks/**" ]\n';
+
+/**
+ * Runs cgxx-lint-tombi in a scratch Git repository holding `files`, all
+ * tracked.
+ * @param {Record<string, string>} files
+ * @param {Record<string, string>} [env]
+ */
+async function tombiLint(files, env = {}) {
+    const { root } = await zshFixture(files);
+    spawnSync("git", ["init", "-q"], { cwd: root });
+    spawnSync("git", ["add", "-A"], { cwd: root });
+    const { GITHUB_ACTIONS: _, ...rest } = process.env;
+    const result = spawnSync(lintTombi, [], {
+        cwd: root,
+        encoding: "utf8",
+        env: { ...rest, ...env },
+    });
+    return { ...result, output: `${result.stdout}${result.stderr}` };
+}
+
+test("cgxx-lint-tombi passes no configuration, and one excluding both", async () => {
+    assert.equal((await tombiLint({ "a.toml": "a = 1\n" })).status, 0);
+    for (const name of [".tombi.toml", "tombi.toml", ".config/tombi.toml"]) {
+        const result = await tombiLint({ [name]: bothSidecars });
+        assert.equal(result.status, 0, result.output);
+    }
+    const pyproject = await tombiLint({
+        "pyproject.toml": `[project]\nname = "x"\n\n[tool.tombi.files]\n${bothSidecars.split("\n")[1]}\n`,
+    });
+    assert.equal(pyproject.status, 0, pyproject.output);
+});
+
+test("cgxx-lint-tombi fails a configuration leaving a sidecar to tombi", async () => {
+    const result = await tombiLint({
+        ".config/tombi.toml":
+            'extends = [ "./node_modules/@chewygumxx/tombi-config/tombi.toml" ]\n',
+    });
+    assert.equal(result.status, 1);
+    assert.match(
+        result.output,
+        /\.config\/tombi\.toml leaves mise's lock sidecars/,
+    );
+    assert.match(result.output, /not excluded: \.mise\/locks\//);
+});
+
+test("cgxx-lint-tombi tries a nested root's tracked sidecars too", async () => {
+    const result = await tombiLint(
+        {
+            "tombi.toml":
+                '[files]\nexclude = [ ".config/mise/locks/**", ".mise/locks/**" ]\n',
+            "actions/.config/mise/locks/x/1.0.0/pyproject.toml": "[project]\n",
+        },
+        { GITHUB_ACTIONS: "true" },
+    );
+    assert.equal(result.status, 1);
+    assert.match(
+        result.output,
+        /not excluded: actions\/\.config\/mise\/locks\/x\/1\.0\.0\/pyproject\.toml/,
+    );
+    assert.match(
+        result.stdout,
+        /^::error file=tombi\.toml,title=tombi configuration::/m,
+    );
+});
+
+test("cgxx-lint-tombi ignores a pyproject.toml without [tool.tombi]", async () => {
+    const result = await tombiLint({
+        "pyproject.toml": '[project]\nname = "x"\n',
+    });
+    assert.equal(result.status, 0, result.output);
+});

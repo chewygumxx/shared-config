@@ -164,17 +164,27 @@ export function readLock(root) {
 }
 
 /**
- * The archive of a GitHub repository at a commit.
+ * The archive of a GitHub or GitLab repository at a commit. Each holds the
+ * tree under one top directory, which the lock strips.
  * @param {string} git the repository's URL
  * @param {string} commit
  */
-function archiveURL(git, commit) {
-    const match = git.match(
+export function archiveURL(git, commit) {
+    const github = git.match(
         /^https:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?\/?$/,
     );
-    if (!match)
-        throw new Error(`${git}: only GitHub repositories can be archived`);
-    return `https://github.com/${match[1]}/${match[2]}/archive/${commit}.tar.gz`;
+    if (github)
+        return `https://github.com/${github[1]}/${github[2]}/archive/${commit}.tar.gz`;
+    // A GitLab project may sit in nested groups; its archive is named for
+    // the project alone.
+    const gitlab = git.match(
+        /^https:\/\/gitlab\.com\/((?:[^/]+\/)+?([^/]+?))(?:\.git)?\/?$/,
+    );
+    if (gitlab)
+        return `https://gitlab.com/${gitlab[1]}/-/archive/${commit}/${gitlab[2]}-${commit}.tar.gz`;
+    throw new Error(
+        `${git}: only GitHub and GitLab repositories can be archived`,
+    );
 }
 
 /**

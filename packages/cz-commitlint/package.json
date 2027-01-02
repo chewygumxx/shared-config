@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/cz-commitlint",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "description": "commitizen adapter for commitlint that lists types and scopes by title",
     "keywords": [
         "commitizen",

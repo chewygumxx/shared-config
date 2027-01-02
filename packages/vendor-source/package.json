@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/vendor-source",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Vendors the source of a repository's dependencies for agents to read, from GitHub archives that chezmoi caches",
     "keywords": [
         "chezmoi",

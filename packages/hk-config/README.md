@@ -63,7 +63,12 @@ beneath the repository's own `.markdownlint-cli2.jsonc`, so the rules that
 package ships apply without the repository naming them. The step needs that
 package installed, as the validation collection does.
 
-`tombi` never hands tombi the `pyproject.toml` and `uv.lock` sidecars
+`tombi` runs offline, so schemas come only from tombi's cache. A file
+SchemaStore's catalog names a schema for, which the cache lacks, draws a
+warning of the environment rather than of the file; `--error-on-warnings`
+would fail on it, so the step fails on the diagnostics tombi writes for
+the files alone, and then shows its report. It never hands tombi the
+`pyproject.toml` and `uv.lock` sidecars
 `mise lock` writes for each pipx tool, under `.config/mise/locks/` or
 `.mise/locks/` beside the lock, since the lock records their digests.
 tombi run outside hk, by an editor or the shared CI's `lint-toml`, reads

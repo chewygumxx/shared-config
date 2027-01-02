@@ -26,10 +26,10 @@
     },
     "devDependencies": {
         "@chewygumxx/agentic-library": "0.4.1",
-        "@chewygumxx/build-config": "0.5.1",
+        "@chewygumxx/build-config": "0.5.2",
         "@chewygumxx/common-config": "0.5.4",
         "@chewygumxx/doc-config": "0.2.1",
-        "@chewygumxx/validate-config": "0.4.7",
+        "@chewygumxx/validate-config": "0.4.8",
         "@cloudflare/vitest-plugin": "^1.13.2",
         "@cloudflare/workers-types": "^5.20261227.1",
         "vitest": "^5.1.2",

@@ -50,8 +50,8 @@ test("a configuration's words are sorted, its other keys kept", () => {
 });
 
 test("a commit names the words, or counts them past the header limit", () => {
-    assert.deepEqual(message("fix(cspell)", ["vendir"]), [
-        "fix(cspell): Know vendir",
+    assert.deepEqual(message("fix(cspell)", ["tombi"]), [
+        "fix(cspell): Know tombi",
     ]);
     const long = ["alphabetical", "beverages", "chocolate", "deltas"];
     assert.deepEqual(message("fix(cspell)", long), [

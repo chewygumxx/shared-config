@@ -32,7 +32,7 @@ same list as a spellfile.
 2. **A word of this repository's alone**, such as its own name or a term
    of its domain: add it to the repository.
 3. **A word any chewygumxx repository may use**, such as a tool, a
-   package or a command (`worktrunk`, `vendir`, `endfor`): add it to the
+   package or a command (`worktrunk`, `tombi`, `endfor`): add it to the
    house list in `chewygumxx/shared-config`, and to the repository too
    until a release of cspell-config brings it.
 

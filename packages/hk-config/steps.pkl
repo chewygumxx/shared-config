@@ -328,19 +328,16 @@ headers: Config.Step = new {
 /// packages' vendorSources lists and the pinned versions imply. It only
 /// checks: locking a source downloads it, so `mise run vendor`, not
 /// `format`, rewrites the lock. It runs @chewygumxx/vendor-source's
-/// check, or vendir-config's where a repository has yet to move; one
-/// with neither package, or with neither a lock nor vendir's
-/// .config/vendir.yml, passes.
+/// check; a repository without the package, or without a lock, passes.
 vendor: Config.Step = new {
     check = #"""
-        if test ! -f .config/vendor.lock.toml -a ! -f .config/vendir.yml; then :
-        elif test -e node_modules/.bin/cgxx-vendor; then bun run cgxx-vendor check
-        elif test -e node_modules/.bin/cgxx-vendir; then bun run cgxx-vendir check
+        if test -f .config/vendor.lock.toml && test -e node_modules/.bin/cgxx-vendor; then
+            bun run cgxx-vendor check
         fi
         """#
     exclusive = true
     cache = true
-    cache_inputs = inputs(List(".config/vendor.lock.toml", ".config/vendir.yml", "**/package.json", ".config/mise/**"))
+    cache_inputs = inputs(List(".config/vendor.lock.toml", "**/package.json", ".config/mise/**"))
 }
 
 /// REUSE compliance: each file's copyright and licence declared, by its

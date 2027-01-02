@@ -238,7 +238,21 @@ tombi: Config.Step = (Builtins.tombi_format) {
     // handed to tombi, whatever a repository's own configuration excludes.
     exclude = sidecars
     // Keep format and strict lint under one step and avoid fetching schemas.
-    check = "tombi format --check --offline -- {{files}} && tombi lint --error-on-warnings --offline -- {{files}}"
+    // Offline, a schema SchemaStore's catalog names for a file but tombi's
+    // cache lacks is a warning of the environment, not of the file, which
+    // --error-on-warnings would fail: the lint's own diagnostics, which
+    // tombi writes to a file, decide instead, and a failure shows its report.
+    check = #"""
+        tombi format --check --offline -- {{files}} || exit 1
+        report=$(mktemp) || exit 1
+        trap 'rm -f "$report"' EXIT
+        status=0
+        tombi lint --offline --diagnostics-format json-lines --diagnostics-file "$report" -- {{files}} || status=1
+        if [ "$status" -ne 0 ] || [ -s "$report" ]; then
+            tombi lint --offline -- {{files}}
+            exit 1
+        fi
+        """#
     check_diff = null
     fix = withFileArguments(super.fix as Config.CommandSpec, List("--offline", "--", "{{files}}"))
     tests = super.tests.filter((_, test) -> test.run != "diff")

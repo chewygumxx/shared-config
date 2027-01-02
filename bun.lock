@@ -36,7 +36,7 @@
         "@chewygumxx/compose-config": "0.4.1",
         "@chewygumxx/cz-commitlint": "1.1.1",
         "@chewygumxx/mise-tasks-config": "0.8.1",
-        "@chewygumxx/vendir-config": "0.6.0",
+        "@chewygumxx/vendor-source": "0.0.0",
         "@chewygumxx/worktrunk-config": "0.4.1",
         "commitizen": "6.1.1",
         "cz-git": "1.14.1",
@@ -275,11 +275,11 @@
         "typescript": "7.0.2",
       },
     },
-    "packages/vendir-config": {
-      "name": "@chewygumxx/vendir-config",
-      "version": "0.6.0",
+    "packages/vendor-source": {
+      "name": "@chewygumxx/vendor-source",
+      "version": "0.0.0",
       "bin": {
-        "cgxx-vendir": "bin/cgxx-vendir.js",
+        "cgxx-vendor": "bin/cgxx-vendor.js",
       },
     },
     "packages/worktrunk-config": {
@@ -374,7 +374,7 @@
 
     "@chewygumxx/validate-config": ["@chewygumxx/validate-config@workspace:packages/validate-config"],
 
-    "@chewygumxx/vendir-config": ["@chewygumxx/vendir-config@workspace:packages/vendir-config"],
+    "@chewygumxx/vendor-source": ["@chewygumxx/vendor-source@workspace:packages/vendor-source"],
 
     "@chewygumxx/worktrunk-config": ["@chewygumxx/worktrunk-config@workspace:packages/worktrunk-config"],
 

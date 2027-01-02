@@ -173,9 +173,9 @@
             "component": "validate-config",
             "initial-version": "0.1.0"
         },
-        "packages/vendir-config": {
+        "packages/vendor-source": {
             "bump-minor-pre-major": true,
-            "component": "vendir-config",
+            "component": "vendor-source",
             "initial-version": "0.1.0"
         },
         "packages/worktrunk-config": {

@@ -130,11 +130,6 @@ const config = defineConfig({
             description: "@chewygumxx/monorepo-config",
         },
         {
-            name: "vendir",
-            fullName: "vendir",
-            description: "@chewygumxx/vendir-config",
-        },
-        {
             name: "worktrunk",
             fullName: "worktrunk",
             description: "@chewygumxx/worktrunk-config",
@@ -153,6 +148,11 @@ const config = defineConfig({
             name: "compose",
             fullName: "compose",
             description: "@chewygumxx/compose-config",
+        },
+        {
+            name: "vendor",
+            fullName: "vendor-source",
+            description: "@chewygumxx/vendor-source",
         },
     ],
 });

@@ -64,7 +64,7 @@
         "packages/secretlint-rule-preset": {
             "entry": ["test.js"]
         },
-        "packages/vendir-config": {
+        "packages/vendor-source": {
             "entry": ["test.js", "test/*.test.js", "bin/*.js"]
         },
         "packages/compose-config": {

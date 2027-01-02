@@ -1,17 +1,16 @@
 {
-    "name": "@chewygumxx/vendir-config",
-    "version": "0.6.0",
-    "description": "Shared tasks that vendor the source of dependencies for agents, from archives chezmoi caches",
+    "name": "@chewygumxx/vendor-source",
+    "version": "0.0.0",
+    "description": "Vendors the source of a repository's dependencies for agents to read, from GitHub archives that chezmoi caches",
     "keywords": [
         "chezmoi",
-        "vendor",
-        "vendir"
+        "vendor"
     ],
-    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/vendir-config#readme",
+    "homepage": "https://github.com/chewygumxx/shared-config/tree/main/packages/vendor-source#readme",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/chewygumxx/shared-config.git",
-        "directory": "packages/vendir-config"
+        "directory": "packages/vendor-source"
     },
     "license": "(0BSD OR CC0-1.0)",
     "type": "module",
@@ -19,21 +18,21 @@
         "./tasks.toml": "./tasks.toml"
     },
     "bin": {
-        "cgxx-vendir": "bin/cgxx-vendir.js"
+        "cgxx-vendor": "bin/cgxx-vendor.js"
     },
     "files": [
         "archives.js",
         "bin",
         "skills",
         "tasks.toml",
-        "vendir.js",
+        "vendor.js",
         "LICENSES"
     ],
     "publishConfig": {
         "access": "public",
         "provenance": true
     },
-    "vendir": [
+    "vendorSources": [
         {
             "path": "chezmoi",
             "git": "https://github.com/twpayne/chezmoi",

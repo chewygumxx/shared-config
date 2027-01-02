@@ -1,8 +1,8 @@
-# Written by `cgxx-vendir update`, which `mise run vendir` runs; never
+# Written by `cgxx-vendor update`, which `mise run vendor` runs; never
 # edit it by hand. One chezmoi `archive` entry per directory of vendor/:
 # the GitHub archive of the commit the source's ref resolved to, with its
 # SHA-256 and size. `git`, `ref` and `commit` are this tool's own, and
-# chezmoi ignores them. `cgxx-vendir restore`, which setup runs, reads it.
+# chezmoi ignores them. `cgxx-vendor restore`, which setup runs, reads it.
 
 ["checkout"]
 type            = "archive"

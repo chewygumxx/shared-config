@@ -119,8 +119,8 @@ Its skills, under `skills/`, explain to an agent the tasks it ships
 (`using-shared-mise-tasks`), how a repository's tasks are designed and
 named (`configuring-mise-tasks`), the usage specs that describe their
 arguments and flags (`writing-usage-specs`), and how test files are
-mapped to tasks (`mapping-tests`). This package's `vendir` list declares
+mapped to tasks (`mapping-tests`). This package's `vendorSources` list declares
 the sources of mise and usage, for
-[`@chewygumxx/vendir-config`](./../vendir-config).
+[`@chewygumxx/vendor-source`](./../vendor-source).
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

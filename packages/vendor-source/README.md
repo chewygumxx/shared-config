@@ -1,24 +1,27 @@
 <!--
    -
    - ~chewygumxx/shared-config.git
-   - ::: :/packages/vendir-config/README.md
+   - ::: :/packages/vendor-source/README.md
    -
    -->
 
-# @chewygumxx/vendir-config
+# @chewygumxx/vendor-source
 
 Vendors the source of a repository's tools and dependencies into
 `vendor/`, each at the tag of the version the repository pins, for agents
 to read. Each source comes as its GitHub archive at a locked commit, which
-[chezmoi](https://www.chezmoi.io/) downloads, verifies and caches, in
-place of [vendir](https://carvel.dev/vendir/)'s Git checkouts, which this
-package no longer uses.
+[chezmoi](https://www.chezmoi.io/) downloads, verifies and caches. It
+succeeds `@chewygumxx/vendir-config`, which took Git checkouts with
+[vendir](https://carvel.dev/vendir/) and then, from 0.5.0, the same
+archives.
 
-`cgxx-vendir` reads the sources from the `vendir` lists in the
-`package.json` of every installed package, and of the repository itself:
+`cgxx-vendor` reads the sources from the `vendorSources` lists in the
+`package.json` of every installed package, and of the repository itself;
+a package's `vendir` list, which @chewygumxx/vendir-config read, counts
+the same:
 
 ```json
-"vendir": [
+"vendorSources": [
     {
         "path": "hk",
         "git": "https://github.com/jdx/hk",
@@ -45,18 +48,17 @@ as a `.chezmoiexternal.toml` would: the URL of the archive of the commit
 the source's ref resolved to, its SHA-256 and size, and the source's
 repository, ref and commit, which chezmoi ignores. It lies outside any
 directory named `vendor`, which a repository's `.gitignore` may ignore
-wherever it is; an update moves a lock from 0.5.0's
-`.config/vendor/.chezmoiexternal.toml`, and `check` fails until it has.
+wherever it is.
 
 | Command | Does |
 | --- | --- |
-| `cgxx-vendir update` | locks each source that changed, and keeps the rest |
-| `cgxx-vendir update --bump` | locks every source again |
-| `cgxx-vendir restore` | makes `vendor/` match the lock |
-| `cgxx-vendir check` | fails, offline, if the lock is out of date |
-| `cgxx-vendir sync` | updates, then restores |
-| `cgxx-vendir export <dir>` | copies the lock's cached archives to a store |
-| `cgxx-vendir import <dir>` | caches the lock's archives from a store |
+| `cgxx-vendor update` | locks each source that changed, and keeps the rest |
+| `cgxx-vendor update --bump` | locks every source again |
+| `cgxx-vendor restore` | makes `vendor/` match the lock |
+| `cgxx-vendor check` | fails, offline, if the lock is out of date |
+| `cgxx-vendor sync` | updates, then restores |
+| `cgxx-vendor export <dir>` | copies the lock's cached archives to a store |
+| `cgxx-vendor import <dir>` | caches the lock's archives from a store |
 
 An update locks a source whose repository, ref or exclusions changed: it
 resolves the ref to a commit and downloads the archive to measure it.
@@ -71,7 +73,7 @@ archive whose checksum differs from the lock's is downloaded again, once;
 should the host's own differ, `update --bump` measures it again. It
 removes a directory the lock no longer names. Every worktree shares
 chezmoi's cache,
-`${XDG_CACHE_HOME:-~/.cache}/cgxx-vendir`, or `CGXX_VENDIR_CACHE`, which
+`${XDG_CACHE_HOME:-~/.cache}/cgxx-vendor`, or `CGXX_VENDOR_CACHE`, which
 keeps each archive for good: a restore whose archives are cached makes no
 request, and works offline. Restores running at once wait for one another
 on each archive, so it downloads once.
@@ -88,9 +90,9 @@ archives where they are cached, carry the directory over by any means,
 and import them there before restoring:
 
 ```sh
-cgxx-vendir export /media/store    # where vendor/ restored
-cgxx-vendir import /media/store    # on the other machine, then
-cgxx-vendir restore
+cgxx-vendor export /media/store    # where vendor/ restored
+cgxx-vendor import /media/store    # on the other machine, then
+cgxx-vendor restore
 ```
 
 The store names each archive by its SHA-256, so one directory serves
@@ -102,17 +104,32 @@ reclaim its space, and the next restore downloads what its lock needs.
 ## Usage
 
 ```sh
-bun add --dev --exact @chewygumxx/vendir-config
-ln -s ../../../node_modules/@chewygumxx/vendir-config/tasks.toml .config/mise/conf.d/70-cgxx-vendir.toml
+bun add --dev --exact @chewygumxx/vendor-source
+ln -s ../../../node_modules/@chewygumxx/vendor-source/tasks.toml .config/mise/conf.d/70-cgxx-vendor.toml
 ```
 
 `tasks.toml` pins chezmoi and adds two tasks to those of
-[`@chewygumxx/mise-tasks-config`](./../mise-tasks-config): `vendir`, which
-syncs, taking `--bump`, and `setup:vendir`, which restores on every
+[`@chewygumxx/mise-tasks-config`](./../mise-tasks-config): `vendor`, which
+syncs, taking `--bump`, and `setup:vendor`, which restores on every
 `setup` outside CI, so a fresh clone or worktree has the source.
-`CGXX_VENDIR_SYNC=0` skips it. hk-config's `vendir` step checks the lock;
-locking a source downloads it, so `mise run vendir`, not `mise run format`,
+`CGXX_VENDOR_SYNC=0` skips it. hk-config's `vendor` step checks the lock;
+locking a source downloads it, so `mise run vendor`, not `mise run format`,
 rewrites it. Ignore `vendor/` in git, and commit the lock.
+
+## From vendir-config
+
+1. Replace the dependency: `bun remove @chewygumxx/vendir-config`, then
+   add this package, or take it through `@chewygumxx/build-config`.
+2. Link `tasks.toml` as `.config/mise/conf.d/70-cgxx-vendor.toml` in
+   place of `70-cgxx-vendir.toml`.
+3. Rename the repository's `vendir` list in `package.json` to
+   `vendorSources`, the `vendir` and `setup:vendir` tasks it names to
+   `vendor` and `setup:vendor`, and `CGXX_VENDIR_SYNC` and
+   `CGXX_VENDIR_CACHE` to `CGXX_VENDOR_SYNC` and `CGXX_VENDOR_CACHE`.
+4. Run `mise run vendor`. A lock at `.config/vendor.lock.toml` stays as it
+   is; a repository still on vendir keeps the commits
+   `.config/vendir.lock.yml` records, and the update deletes vendir's
+   files. Commit the result.
 
 The `vendoring-dependency-sources` skill, under `skills/`, explains this to
 an agent.

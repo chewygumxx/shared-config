@@ -34,7 +34,7 @@
             "format": "toml"
         }
     ],
-    "vendir": [
+    "vendorSources": [
         {
             "path": "worktrunk",
             "git": "https://github.com/max-sixty/worktrunk",

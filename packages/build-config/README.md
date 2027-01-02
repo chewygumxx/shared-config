@@ -12,7 +12,7 @@ each member pinned exactly:
 
 - [`@chewygumxx/mise-tasks-config`](./../mise-tasks-config), the standard
   tasks and their templates
-- [`@chewygumxx/vendir-config`](./../vendir-config), which vendors the
+- [`@chewygumxx/vendor-source`](./../vendor-source), which vendors the
   source of dependencies for agents
 - [`@chewygumxx/worktrunk-config`](./../worktrunk-config), which provisions
   each new worktree

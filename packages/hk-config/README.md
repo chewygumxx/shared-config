@@ -39,11 +39,11 @@ available and apply the repository's tool options and cache inputs.
 | `reuse`             | REUSE compliance, by `reuse lint`          |       |
 | `sort_package_json` | `package.json` key order                   | yes   |
 | `tsc`               | Types                                      |       |
-| `vendir`            | The vendor lock is current                 |       |
+| `vendor`            | The vendor lock is current                 |       |
 
 The last eight check the whole project on every run. The rest take the
 selected files. `lint` maps every step and `format` every step that fixes.
-`packages` skips a private package, `vendir` passes without
+`packages` skips a private package, `vendor` passes without
 the vendor lock, `reuse` without `REUSE.toml`, and `compose` without
 [`@chewygumxx/compose-config`](./../compose-config).
 
@@ -204,9 +204,9 @@ local cgxx = (shared) {
 ```
 
 hk's version appears in `tools.toml`, in `steps.pkl`'s imports and in every
-`hk.pkl`, and all three must agree. This package's `vendir` list declares
-hk's source, for [`@chewygumxx/vendir-config`](./../vendir-config), and the
-`extending-hk-config` skill, under `skills/`, explains all of this to an
-agent.
+`hk.pkl`, and all three must agree. This package's `vendorSources` list
+declares hk's source, for [`@chewygumxx/vendor-source`](./../vendor-source),
+and the `extending-hk-config` skill, under `skills/`, explains all of this to
+an agent.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

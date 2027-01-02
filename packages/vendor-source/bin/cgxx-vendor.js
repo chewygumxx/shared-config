@@ -5,17 +5,17 @@
 //
 //
 // ~chewygumxx/shared-config.git
-// ::: :/packages/vendir-config/bin/cgxx-vendir.js
+// ::: :/packages/vendor-source/bin/cgxx-vendor.js
 //
 //
 
 // @ts-check
 
-import { main } from "../vendir.js";
+import { main } from "../vendor.js";
 
 try {
     process.exitCode = await main(process.argv.slice(2));
 } catch (error) {
-    console.error(`cgxx-vendir: ${/** @type {Error} */ (error).message}`);
+    console.error(`cgxx-vendor: ${/** @type {Error} */ (error).message}`);
     process.exitCode = 1;
 }

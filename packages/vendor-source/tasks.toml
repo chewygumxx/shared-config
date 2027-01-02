@@ -5,7 +5,7 @@
 #
 #
 # ~chewygumxx/shared-config.git
-# ::: :/packages/vendir-config/tasks.toml
+# ::: :/packages/vendor-source/tasks.toml
 #
 #
 
@@ -17,25 +17,25 @@
 # caches. Link this file into .config/mise/conf.d/. Setup restores
 # vendor/ from the committed lock on every install outside CI, so a fresh
 # clone or worktree has the source, without a request once the archives
-# are cached; CGXX_VENDIR_SYNC=0 skips it, as a scratch checkout may.
+# are cached; CGXX_VENDOR_SYNC=0 skips it, as a scratch checkout may.
 #
 
 [tools]
 chezmoi = "2.74.1"
 
-[task_templates."cgxx:vendir"]
+[task_templates."cgxx:vendor"]
 description = "Lock the sources of dependencies, then restore vendor/ from the lock"
-run         = "bun run cgxx-vendir sync ${usage_bump:+--bump}"
+run         = "bun run cgxx-vendor sync ${usage_bump:+--bump}"
 usage       = 'flag "--bump" help="Resolve every ref again, moving a floating tag"'
 
-[task_templates."cgxx:setup:vendir"]
+[task_templates."cgxx:setup:vendor"]
 description = "Restore vendor/ from the lock, outside CI"
-run         = 'test -n "${CI-}" || test "${CGXX_VENDIR_SYNC-1}" = 0 || bun run cgxx-vendir restore'
+run         = 'test -n "${CI-}" || test "${CGXX_VENDOR_SYNC-1}" = 0 || bun run cgxx-vendor restore'
 depends     = [ "setup:tools" ]
 
-[tasks.vendir]
-extends = "cgxx:vendir"
+[tasks.vendor]
+extends = "cgxx:vendor"
 
-[tasks."setup:vendir"]
-extends = "cgxx:setup:vendir"
+[tasks."setup:vendor"]
+extends = "cgxx:setup:vendor"
 hide    = true

@@ -179,9 +179,7 @@ run `mise lock` and commit the lock with the pin; `mise lock --bump <tool>`
 moves a tool to the newest version its request allows, and
 `mise lock --check` confirms the lock is current. A Dependabot bump of a
 package that pins a tool fails CI's install until the lock is updated in
-the same pull request. A global `[wrappers]` entry for `python` slows a
-locked pipx install to minutes; run `mise lock` and installs with it set
-aside if one does.
+the same pull request.
 
 ## Lock workflow actions
 

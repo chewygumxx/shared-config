@@ -15,7 +15,7 @@
     "dependencies": {
         "@chewygumxx/secretlint-rule-preset": "2.1.1",
         "secretlint": "15.5.0",
-        "skills": "1.12.2",
+        "skills": "1.13.1",
         "sync-header-metadata": "2.4.3"
     },
     "publishConfig": {

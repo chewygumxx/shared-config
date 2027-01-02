@@ -177,9 +177,15 @@ instead of a download, which the formatters leave alone.
 After changing a tool's pin, in `config.toml` or a package's `tools.toml`,
 run `mise lock` and commit the lock with the pin; `mise lock --bump <tool>`
 moves a tool to the newest version its request allows, and
-`mise lock --check` confirms the lock is current. A Dependabot bump of a
-package that pins a tool fails CI's install until the lock is updated in
-the same pull request.
+`mise lock --check` confirms the lock is current. On a pull request
+Dependabot opens, the `relock` job of chewygumxx/.github's standard
+workflow, from v1.5.0, runs `mise lock` and commits any change as
+`build: Relock the tools`, so a bump of a package that pins a tool
+carries its lock. Here, where `conf.d/` links the workspace's own
+packages, a bump moves no pin, and the job finds the lock current; in a
+repository create-repo made, whose links reach `node_modules`, it is
+what keeps Dependabot's grouped bumps green. Dependabot then no longer
+rebases the branch: comment `@dependabot recreate` for a fresh one.
 
 ## Lock workflow actions
 

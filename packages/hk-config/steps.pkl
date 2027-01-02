@@ -37,6 +37,13 @@ local function inputs(own: List<String>): List<String> = own + commonInputs + ex
 
 local bun = List("bun", "run")
 
+// The pyproject.toml and uv.lock `mise lock` writes for each pipx tool,
+// beside the lock of the root that pins it.
+local sidecars = List("**/.config/mise/locks/**", "**/.mise/locks/**")
+
+// Where tombi finds a repository's own configuration.
+local tombiConfigs = List(".tombi.toml", "tombi.toml", ".config/tombi.toml", "pyproject.toml")
+
 // Replace the file placeholder with local options and/or explicit paths.
 local function withFileArguments(spec: Config.CommandSpec, args: List<String>): Config.CommandSpec = (spec) {
     command = (spec.command as Config.Command) {
@@ -227,6 +234,9 @@ zsh: Config.Step = new {
 }
 
 tombi: Config.Step = (Builtins.tombi_format) {
+    // mise lock's pipx sidecars, whose digests its lock records, are never
+    // handed to tombi, whatever a repository's own configuration excludes.
+    exclude = sidecars
     // Keep format and strict lint under one step and avoid fetching schemas.
     check = "tombi format --check --offline -- {{files}} && tombi lint --error-on-warnings --offline -- {{files}}"
     check_diff = null
@@ -234,6 +244,17 @@ tombi: Config.Step = (Builtins.tombi_format) {
     tests = super.tests.filter((_, test) -> test.run != "diff")
     cache = true
     cache_inputs = inputs(List("**/*.toml", ".config/tombi.toml"))
+}
+
+/// A repository's own tombi configuration replaces @chewygumxx/tombi-config,
+/// and `extends` brings none of its `[files]`: cgxx-lint-tombi fails one that
+/// does not exclude mise lock's pipx sidecars itself, as tombi run outside
+/// hk, by an editor or the shared CI, would otherwise reformat them.
+tombi_config: Config.Step = new {
+    glob = tombiConfigs
+    check = "bun run cgxx-lint-tombi"
+    cache = true
+    cache_inputs = inputs(tombiConfigs)
 }
 
 prettier: Config.Step = (Builtins.prettier) {
@@ -383,6 +404,7 @@ lint: Mapping<String, Config.Step> = new {
     ["shfmt"] = shfmt
     ["sort_package_json"] = sort_package_json
     ["tombi"] = tombi
+    ["tombi_config"] = tombi_config
     ["tsc"] = tsc
     ["vendor"] = vendor
     ["yamllint"] = yamllint

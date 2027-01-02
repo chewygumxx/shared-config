@@ -29,6 +29,9 @@ ignorePaths:
     - "**/*.lock"
     - "**/package-lock.json"
     - "**/lazy-lock.json"
+    # mise lock's pipx sidecars, Python projects it writes beside the lock.
+    - "**/.config/mise/locks/**"
+    - "**/.mise/locks/**"
     - "**/*.spl"
 
 dictionaryDefinitions:

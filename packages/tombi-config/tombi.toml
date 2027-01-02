@@ -19,10 +19,11 @@ toml-version = "v1.1.0"
 
 # mise lock writes these for its pipx tools, in uv's layout, beside
 # mise.lock: .config/mise/locks/ for .config/mise/config.toml, .mise/locks/
-# for a mise.toml at the root. A repository's own tombi.toml that extends
-# this one does not inherit [files], so it names them itself.
+# for a mise.toml, at the root or in a nested one. A repository's own
+# tombi.toml that extends this one does not inherit [files], so it names
+# them itself, as @chewygumxx/hk-config's tombi_config step checks.
 [files]
-exclude = [ ".config/mise/locks/**", ".mise/locks/**" ]
+exclude = [ "**/.config/mise/locks/**", "**/.mise/locks/**" ]
 
 [format]
 [format.rules]

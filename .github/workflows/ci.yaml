@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
     standard:
-        uses: chewygumxx/.github/.github/workflows/standard.yaml@9f4409148a6f95122823416936b614f9ddd6dd6d # v1.3.1
+        uses: chewygumxx/.github/.github/workflows/standard.yaml@5904fd76d26a6241cf399e166b849cb909764882 # v1.3.2
         with:
             metadata-sync: false
             # The check job below runs hk-config's lint steps, so lint-format
@@ -74,7 +74,7 @@ jobs:
         if: ${{ !cancelled() }}
         permissions:
             contents: read
-        uses: chewygumxx/.github/.github/workflows/lint.yaml@9f4409148a6f95122823416936b614f9ddd6dd6d # v1.3.1
+        uses: chewygumxx/.github/.github/workflows/lint.yaml@5904fd76d26a6241cf399e166b849cb909764882 # v1.3.2
         with:
             ref: ${{ needs.release-plan.outputs.changed == 'true' && github.sha || needs.standard.outputs.sha }}
             script: ${{ needs.release-plan.outputs.changed == 'true' && 'check:release' || 'check' }}

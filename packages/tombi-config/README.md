@@ -13,7 +13,9 @@ Personal configuration of tombi, the TOML formatter and linter:
 - four-space indentation
 - one space inside array brackets
 - aligned `=` signs and trailing comments
-- a space, not `T`, between date and time.
+- a space, not `T`, between date and time
+- mise lock's pipx sidecars, under `.config/mise/locks/` and
+  `.mise/locks/` at any depth, left alone.
 
 ## Usage
 
@@ -27,7 +29,16 @@ repository root; in `tombi.toml`, from the file's own directory.
 
 ```toml
 extends = [ "node_modules/@chewygumxx/tombi-config/tombi.toml" ]
+
+[files]
+exclude = [ "**/.config/mise/locks/**", "**/.mise/locks/**" ]
 ```
+
+`extends` takes no `[files]` from this file, so a repository's own file
+names the excludes itself. `mise lock` writes a `pyproject.toml` and a
+`uv.lock` there for each pipx tool and records their digests, which a
+reformat would break. [`@chewygumxx/hk-config`](./../hk-config)'s
+`tombi_config` step fails a configuration that leaves them out.
 
 ## Extending
 
@@ -36,6 +47,9 @@ local values win.
 
 ```toml
 extends = [ "node_modules/@chewygumxx/tombi-config/tombi.toml" ]
+
+[files]
+exclude = [ "**/.config/mise/locks/**", "**/.mise/locks/**" ]
 
 [format.rules]
 line-width = 100

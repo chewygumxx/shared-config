@@ -62,7 +62,7 @@ both:
 ```text
 feat(mise)!: Ship the standard tasks themselves
 
-BREAKING CHANGE: cgxx:install:vendir moved to vendir-config.
+BREAKING CHANGE: cgxx:vendor and its setup moved to vendor-source.
 ```
 
 To propose a particular version, add a `Release-As: 2.0.0` footer, or run

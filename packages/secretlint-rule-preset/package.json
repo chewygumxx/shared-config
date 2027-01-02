@@ -22,15 +22,15 @@
         "LICENSES"
     ],
     "dependencies": {
-        "@secretlint/core": "^14.1.0",
-        "@secretlint/secretlint-rule-no-dotenv": "^14.1.0",
-        "@secretlint/secretlint-rule-no-homedir": "^14.1.0"
+        "@secretlint/core": "^15.5.0",
+        "@secretlint/secretlint-rule-no-dotenv": "^15.5.0",
+        "@secretlint/secretlint-rule-no-homedir": "^15.5.0"
     },
     "devDependencies": {
-        "@secretlint/types": "^14.1.0"
+        "@secretlint/types": "^15.5.0"
     },
     "peerDependencies": {
-        "secretlint": "^14.1.0"
+        "secretlint": "^15.5.0"
     },
     "engines": {
         "node": ">=24"

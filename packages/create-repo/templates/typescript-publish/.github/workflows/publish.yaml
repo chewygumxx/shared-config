@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
     check:
-        uses: chewygumxx/.github/.github/workflows/lint.yaml@5904fd76d26a6241cf399e166b849cb909764882 # v1.3.2
+        uses: chewygumxx/.github/.github/workflows/lint.yaml@0a3f3f6e74dedbfeada344faa31a3fe31ce03086 # v1.4.0
 
     publish:
         needs: check

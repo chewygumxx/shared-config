@@ -2,7 +2,7 @@
     "packages/actionlint-config": "1.1.1",
     "packages/agentic-library": "0.4.1",
     "packages/biome-config": "1.5.2",
-    "packages/build-config": "0.5.0",
+    "packages/build-config": "0.5.1",
     "packages/commitlint-config": "1.5.1",
     "packages/common-config": "0.5.4",
     "packages/compose-config": "0.4.1",
@@ -20,10 +20,10 @@
     "packages/remark-preset": "1.3.1",
     "packages/secretlint-rule-preset": "3.0.0",
     "packages/shellcheck-config": "1.2.1",
-    "packages/tombi-config": "0.1.1",
+    "packages/tombi-config": "0.1.2",
     "packages/tsconfig": "1.1.1",
-    "packages/validate-config": "0.4.6",
-    "packages/vendor-source": "0.1.0",
+    "packages/validate-config": "0.4.7",
+    "packages/vendor-source": "0.2.0",
     "packages/worktrunk-config": "0.5.0",
     "packages/yamllint-config": "1.1.1"
 }

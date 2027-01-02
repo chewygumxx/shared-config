@@ -272,7 +272,7 @@ async function main(argv) {
         }
         // The vendor lock is written, never copied: locking a source
         // downloads it, which a scratch check, like setup, may skip.
-        if (local.env.CGXX_VENDIR_SYNC !== "0")
+        if (local.env.CGXX_VENDOR_SYNC !== "0")
             await run(STEPS.vendor.file, STEPS.vendor.args, local);
 
         step("Initialising");

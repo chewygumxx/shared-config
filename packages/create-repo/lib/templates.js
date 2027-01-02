@@ -36,7 +36,7 @@ import {
  * @typedef {object} Steps
  * @property {Command[]} setup
  * @property {Command} vendor locks the sources of dependencies, which
- *     downloads them, and restores vendor/, unless CGXX_VENDIR_SYNC=0
+ *     downloads them, and restores vendor/, unless CGXX_VENDOR_SYNC=0
  * @property {Command} format
  * @property {Command} check
  * @property {Command} words lists, one per line, the words a spell check of
@@ -52,7 +52,7 @@ import {
  */
 export const STEPS = {
     setup: [{ file: "bun", args: ["install", "--frozen-lockfile"] }],
-    vendor: { file: "mise", args: ["run", "vendir"] },
+    vendor: { file: "mise", args: ["run", "vendor"] },
     format: { file: "mise", args: ["run", "format", "--all"] },
     check: { file: "mise", args: ["run", "check", "--all"] },
     words: {

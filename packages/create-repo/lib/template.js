@@ -74,8 +74,8 @@ export const LINKS = [
         target: confD("mise-tasks-config/validate.task.toml"),
     },
     {
-        path: ".config/mise/conf.d/70-cgxx-vendir.toml",
-        target: confD("vendir-config/tasks.toml"),
+        path: ".config/mise/conf.d/70-cgxx-vendor.toml",
+        target: confD("vendor-source/tasks.toml"),
     },
     {
         path: ".config/mise/conf.d/70-cgxx-worktrunk.toml",

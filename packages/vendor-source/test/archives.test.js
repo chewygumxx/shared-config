@@ -4,7 +4,7 @@
 //
 //
 // ~chewygumxx/shared-config.git
-// ::: :/packages/vendir-config/test/archives.test.js
+// ::: :/packages/vendor-source/test/archives.test.js
 //
 //
 
@@ -36,7 +36,6 @@ import {
     exportArchives,
     importArchives,
     LOCK_PATH,
-    OLD_LOCK_PATH,
     parseLock,
     readLock,
     renderLock,
@@ -153,8 +152,8 @@ function inventory(root) {
 }
 
 beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), "cgxx-vendir-archives-"));
-    process.env.CGXX_VENDIR_CACHE = join(dir, "cache");
+    dir = mkdtempSync(join(tmpdir(), "cgxx-vendor-archives-"));
+    process.env.CGXX_VENDOR_CACHE = join(dir, "cache");
     requests = [];
     archives = new Map();
     server = Bun.serve({
@@ -193,7 +192,7 @@ beforeEach(() => {
 
 afterEach(() => {
     server.stop(true);
-    delete process.env.CGXX_VENDIR_CACHE;
+    delete process.env.CGXX_VENDOR_CACHE;
     rmSync(dir, { recursive: true, force: true });
 });
 
@@ -290,7 +289,7 @@ test("a corrupt cached archive fails the restore, leaving the last good tree", a
     expect(report.failed).toEqual(["r"]);
     expect(inventory(join(root, "vendor/r"))).toEqual({ f: "- one\n" });
     expect(readdirSync(join(root, "vendor")).sort()).toEqual([
-        ".cgxx-vendir.json",
+        ".cgxx-vendor.json",
         "r",
     ]);
 });
@@ -318,7 +317,7 @@ test("an interrupted download fails the restore, leaving the last good tree", as
     expect((await restore(root, { log: () => {} })).failed).toEqual(["r"]);
     expect(inventory(join(root, "vendor/r"))).toEqual({ f: "- one\n" });
     expect(readdirSync(join(root, "vendor")).sort()).toEqual([
-        ".cgxx-vendir.json",
+        ".cgxx-vendor.json",
         "r",
     ]);
 });
@@ -407,19 +406,6 @@ test("the restore after an update downloads nothing again", async () => {
     expect(requests.length).toBe(1);
 });
 
-test("an update moves the lock from where 0.5.0 kept it", async () => {
-    const root = join(dir, "w1");
-    const entries = [{ ...entry("a".repeat(40)), url: "http://x/a.tar.gz" }];
-    mkdirSync(join(root, ".config/vendor"), { recursive: true });
-    writeFileSync(join(root, OLD_LOCK_PATH), renderLock(entries));
-    expect(readLock(root)).toEqual(entries);
-    const wanted = [{ path: "r", git: "https://github.com/o/r", ref: "v1" }];
-    expect(await update(root, wanted)).toBe(true);
-    expect(existsSync(join(root, ".config/vendor"))).toBe(false);
-    expect(readLock(root)).toEqual(entries);
-    expect(await update(root, wanted)).toBe(false);
-});
-
 test("exported archives restore another machine, with no host", async () => {
     const sha = commit({ a: "a\n" });
     await restore(worktree("w1", [entry(sha)]));
@@ -429,7 +415,7 @@ test("exported archives restore another machine, with no host", async () => {
         missing: [],
     });
     // Another machine: an empty cache, and the host gone.
-    process.env.CGXX_VENDIR_CACHE = join(dir, "cache2");
+    process.env.CGXX_VENDOR_CACHE = join(dir, "cache2");
     server.stop(true);
     const root = worktree("w2", [entry(sha)]);
     expect(importArchives(root, store)).toEqual({

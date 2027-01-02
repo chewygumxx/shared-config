@@ -303,16 +303,23 @@ headers: Config.Step = new {
     cache_inputs = inputs(List("**/*"))
 }
 
-/// The vendor lock, .config/vendor.lock.toml, records each
-/// source the packages' vendir lists and the pinned versions imply. It
-/// only checks: locking a source downloads it, so `mise run vendir`, not
-/// `format`, rewrites the lock. A repository with neither the lock nor
-/// vendir's .config/vendir.yml passes.
-vendir: Config.Step = new {
-    check = "test ! -f .config/vendor.lock.toml -a ! -f .config/vendor/.chezmoiexternal.toml -a ! -f .config/vendir.yml || bun run cgxx-vendir check"
+/// The vendor lock, .config/vendor.lock.toml, records each source the
+/// packages' vendorSources lists and the pinned versions imply. It only
+/// checks: locking a source downloads it, so `mise run vendor`, not
+/// `format`, rewrites the lock. It runs @chewygumxx/vendor-source's
+/// check, or vendir-config's where a repository has yet to move; one
+/// with neither package, or with neither a lock nor vendir's
+/// .config/vendir.yml, passes.
+vendor: Config.Step = new {
+    check = #"""
+        if test ! -f .config/vendor.lock.toml -a ! -f .config/vendir.yml; then :
+        elif test -e node_modules/.bin/cgxx-vendor; then bun run cgxx-vendor check
+        elif test -e node_modules/.bin/cgxx-vendir; then bun run cgxx-vendir check
+        fi
+        """#
     exclusive = true
     cache = true
-    cache_inputs = inputs(List(".config/vendor.lock.toml", ".config/vendor/**", ".config/vendir.yml", "**/package.json", ".config/mise/**"))
+    cache_inputs = inputs(List(".config/vendor.lock.toml", ".config/vendir.yml", "**/package.json", ".config/mise/**"))
 }
 
 /// REUSE compliance: each file's copyright and licence declared, by its
@@ -377,7 +384,7 @@ lint: Mapping<String, Config.Step> = new {
     ["sort_package_json"] = sort_package_json
     ["tombi"] = tombi
     ["tsc"] = tsc
-    ["vendir"] = vendir
+    ["vendor"] = vendor
     ["yamllint"] = yamllint
     ["zsh"] = zsh
 }
@@ -394,7 +401,7 @@ format: Mapping<String, Config.Step> = new {
     ["shfmt"] = shfmt
     ["sort_package_json"] = sort_package_json
     ["tombi"] = tombi
-    ["vendir"] = vendir
+    ["vendor"] = vendor
     ["zsh"] = zsh
 }
 
@@ -404,7 +411,7 @@ format: Mapping<String, Config.Step> = new {
 
 /// The steps the pre-commit hook skips: those that check the whole project
 /// rather than the staged files. CI runs them, with the tests.
-hidden preCommitSkip: List<String> = List("compose", "headers", "knip", "packages", "reuse", "sort_package_json", "tsc", "vendir")
+hidden preCommitSkip: List<String> = List("compose", "headers", "knip", "packages", "reuse", "sort_package_json", "tsc", "vendor")
 
 /// Further steps for the pre-commit hook to skip, such as a repository's
 /// own slow ones.

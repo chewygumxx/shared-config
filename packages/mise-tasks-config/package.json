@@ -36,7 +36,7 @@
         "access": "public",
         "provenance": true
     },
-    "vendir": [
+    "vendorSources": [
         {
             "path": "mise",
             "git": "https://github.com/jdx/mise",

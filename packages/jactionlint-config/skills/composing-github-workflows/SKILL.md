@@ -264,11 +264,11 @@ rules:
 ## Sources
 
 `vendor/` holds the source of the tools at their pinned versions, from
-this package's vendir list: `vendor/jactionlint` (its rules, and `docs/`),
+this package's `vendorSources` list: `vendor/jactionlint` (its rules, and `docs/`),
 `vendor/mise-action`, `vendor/checkout` and `vendor/chewygumxx-github`,
-chewygumxx/.github at `v1`. Run `mise run vendir` if they are missing, or
+chewygumxx/.github at `v1`. Run `mise run vendor` if they are missing, or
 read them on GitHub at the same tag. A moving tag such as `v1` is vendored
-at the commit `.config/vendir.lock.yml` records: when the interface matters,
+at the commit `.config/vendor.lock.toml` records: when the interface matters,
 compare it with `git ls-remote https://github.com/chewygumxx/.github v1`, or
 read the file on GitHub.
 

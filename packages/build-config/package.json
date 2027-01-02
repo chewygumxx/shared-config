@@ -18,7 +18,7 @@
         "@chewygumxx/compose-config": "0.4.1",
         "@chewygumxx/cz-commitlint": "1.1.1",
         "@chewygumxx/mise-tasks-config": "0.8.1",
-        "@chewygumxx/vendir-config": "0.6.0",
+        "@chewygumxx/vendor-source": "0.0.0",
         "@chewygumxx/worktrunk-config": "0.4.1",
         "commitizen": "6.1.1",
         "cz-git": "1.14.2"
@@ -31,7 +31,7 @@
         "npm:@chewygumxx/commitlint-config",
         "npm:@chewygumxx/compose-config",
         "npm:@chewygumxx/mise-tasks-config",
-        "npm:@chewygumxx/vendir-config",
+        "npm:@chewygumxx/vendor-source",
         "npm:@chewygumxx/worktrunk-config"
     ]
 }

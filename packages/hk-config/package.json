@@ -89,7 +89,7 @@
         "access": "public",
         "provenance": true
     },
-    "vendir": [
+    "vendorSources": [
         {
             "path": "hk",
             "git": "https://github.com/jdx/hk",

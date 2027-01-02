@@ -4,7 +4,7 @@
 //
 //
 // ~chewygumxx/shared-config.git
-// ::: :/packages/vendir-config/archives.js
+// ::: :/packages/vendor-source/archives.js
 //
 //
 
@@ -13,7 +13,7 @@
 // vendor/ from archives, which chezmoi downloads, verifies and extracts,
 // in place of vendir's Git checkouts.
 //
-// An explicit update (`cgxx-vendir update`) resolves each declared source
+// An explicit update (`cgxx-vendor update`) resolves each declared source
 // to a commit, once: a source whose repository and ref are unchanged keeps
 // the commit it has, and a repository moving from vendir first takes the
 // commit .config/vendir.lock.yml records. It downloads the source's
@@ -22,7 +22,7 @@
 // `archive` entry per directory of vendor/, as a .chezmoiexternal.toml
 // holds them. It is committed, and setup never writes it.
 //
-// A restore (`cgxx-vendir restore`, which setup runs) makes vendor/ match
+// A restore (`cgxx-vendor restore`, which setup runs) makes vendor/ match
 // the lock and does nothing else: a directory whose entry is unchanged
 // since its last restore is left alone, and any other is extracted by
 // chezmoi, isolated from the user's own, into a staging directory beside
@@ -41,7 +41,6 @@ import {
     readFileSync,
     readlinkSync,
     renameSync,
-    rmdirSync,
     rmSync,
     symlinkSync,
     writeFileSync,
@@ -55,19 +54,16 @@ import { dirname, isAbsolute, join, relative, resolve } from "node:path";
  */
 export const LOCK_PATH = ".config/vendor.lock.toml";
 
-/** Where 0.5.0 kept the lock, which an update moves. */
-export const OLD_LOCK_PATH = ".config/vendor/.chezmoiexternal.toml";
-
 /** What each restore last put in vendor/, by path, to skip it next time. */
-const STATE_FILE = ".cgxx-vendir.json";
+const STATE_FILE = ".cgxx-vendor.json";
 
 const VENDOR = "vendor";
 
-const HEADER = `# Written by \`cgxx-vendir update\`, which \`mise run vendir\` runs; never
+const HEADER = `# Written by \`cgxx-vendor update\`, which \`mise run vendor\` runs; never
 # edit it by hand. One chezmoi \`archive\` entry per directory of vendor/:
 # the GitHub archive of the commit the source's ref resolved to, with its
 # SHA-256 and size. \`git\`, \`ref\` and \`commit\` are this tool's own, and
-# chezmoi ignores them. \`cgxx-vendir restore\`, which setup runs, reads it.
+# chezmoi ignores them. \`cgxx-vendor restore\`, which setup runs, reads it.
 `;
 
 /**
@@ -163,11 +159,8 @@ export function parseLock(text) {
  * @param {string} root
  */
 export function readLock(root) {
-    for (const name of [LOCK_PATH, OLD_LOCK_PATH]) {
-        const path = join(root, name);
-        if (existsSync(path)) return parseLock(readFileSync(path, "utf8"));
-    }
-    return [];
+    const path = join(root, LOCK_PATH);
+    return existsSync(path) ? parseLock(readFileSync(path, "utf8")) : [];
 }
 
 /**
@@ -347,22 +340,12 @@ export async function update(root, wanted, options = {}) {
     }
     const text = renderLock(entries);
     const path = join(root, LOCK_PATH);
-    const oldPath = join(root, OLD_LOCK_PATH);
-    const moved = existsSync(oldPath);
-    if (moved) {
-        rmSync(oldPath);
-        try {
-            rmdirSync(dirname(oldPath));
-        } catch {
-            // The directory holds something else.
-        }
-    }
     const before = existsSync(path) ? readFileSync(path, "utf8") : undefined;
     if (!entries.length) {
         if (before !== undefined) rmSync(path);
-        return moved || before !== undefined;
+        return before !== undefined;
     }
-    if (before === text) return moved;
+    if (before === text) return false;
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, text);
     return true;
@@ -399,10 +382,10 @@ export function stale(root, wanted) {
 
 /** The cache chezmoi keeps the archives in, shared by every worktree. */
 const cacheDir = () =>
-    process.env.CGXX_VENDIR_CACHE ||
+    process.env.CGXX_VENDOR_CACHE ||
     join(
         process.env.XDG_CACHE_HOME || join(homedir(), ".cache"),
-        "cgxx-vendir",
+        "cgxx-vendor",
     );
 
 /**
@@ -581,7 +564,7 @@ async function exclusively(path, body) {
  * @param {boolean} refresh download the archive again, whatever is cached
  */
 async function extract(entry, staging, refresh) {
-    const scratch = mkdtempSync(join(tmpdir(), "cgxx-vendir-"));
+    const scratch = mkdtempSync(join(tmpdir(), "cgxx-vendor-"));
     try {
         const source = join(scratch, "source");
         mkdirSync(source);

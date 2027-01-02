@@ -4,7 +4,7 @@
 //
 //
 // ~chewygumxx/shared-config.git
-// ::: :/packages/vendir-config/vendir.js
+// ::: :/packages/vendor-source/vendor.js
 //
 //
 
@@ -14,16 +14,17 @@
 // the sources that the installed packages and the repository's package.json
 // declare, each at the version the repository pins: see archives.js.
 //
-//   cgxx-vendir update [--bump]  lock each source's commit and archive
-//   cgxx-vendir restore          make vendor/ match the lock, offline once
+//   cgxx-vendor update [--bump]  lock each source's commit and archive
+//   cgxx-vendor restore          make vendor/ match the lock, offline once
 //                                the archives are cached; setup runs it
-//   cgxx-vendir check            fail if the lock misses a declaration
-//   cgxx-vendir sync             update, then restore
-//   cgxx-vendir export <dir>     copy the lock's cached archives to <dir>
-//   cgxx-vendir import <dir>     cache the lock's archives from <dir>, so
+//   cgxx-vendor check            fail if the lock misses a declaration
+//   cgxx-vendor sync             update, then restore
+//   cgxx-vendor export <dir>     copy the lock's cached archives to <dir>
+//   cgxx-vendor import <dir>     cache the lock's archives from <dir>, so
 //                                a restore needs no host
 //
-// A source, in the `vendir` list of a package.json:
+// A source, in the `vendorSources` list of a package.json, or in its
+// `vendir` list, as packages that declared sources for vendir-config did:
 //
 //   { "path": "hk", "git": "https://github.com/jdx/hk",
 //     "ref": "v{version}", "from": "mise:hk" }
@@ -43,7 +44,6 @@ import {
     exportArchives,
     importArchives,
     LOCK_PATH,
-    OLD_LOCK_PATH,
     restore,
     stale,
     update,
@@ -124,8 +124,9 @@ export function declarations(root) {
      */
     const read = (dir, label) => {
         const pkg = manifest(dir);
-        if (!Array.isArray(pkg?.vendir)) return;
-        for (const source of pkg.vendir)
+        const list = pkg?.vendorSources ?? pkg?.vendir;
+        if (!Array.isArray(list)) return;
+        for (const source of list)
             found.push({ ...source, declarer: label ?? pkg.name });
     };
     const modules = join(root, "node_modules");
@@ -151,7 +152,7 @@ export function merge(declared) {
         for (const key of ["path", "git", "ref"])
             if (typeof source[/** @type {keyof Source} */ (key)] !== "string")
                 throw new Error(
-                    `${source.declarer} declares a vendir source without a ${key}`,
+                    `${source.declarer} declares a vendor source without a ${key}`,
                 );
         const exclude = source.excludePaths;
         if (
@@ -174,7 +175,7 @@ export function merge(declared) {
                 JSON.stringify(source.excludePaths ?? []);
         if (existing && !same && source.declarer !== "package.json")
             throw new Error(
-                `${existing.declarer} and ${source.declarer} declare different vendir sources at ${source.path}`,
+                `${existing.declarer} and ${source.declarer} declare different vendor sources at ${source.path}`,
             );
         if (!existing || source.declarer === "package.json")
             sources.set(source.path, source);
@@ -253,7 +254,7 @@ export function refOf(source, resolve) {
             : undefined;
     if (!version)
         throw new Error(
-            `The vendir source at ${source.path} needs a from of mise, mise:<tool> or npm:<package>`,
+            `The vendor source at ${source.path} needs a from of mise, mise:<tool> or npm:<package>`,
         );
     return source.ref.replaceAll("{version}", version);
 }
@@ -273,7 +274,7 @@ function wanted(root) {
 }
 
 const usage =
-    "Usage: cgxx-vendir update [--bump]|restore|check|sync|export <dir>|import <dir>";
+    "Usage: cgxx-vendor update [--bump]|restore|check|sync|export <dir>|import <dir>";
 
 /**
  * @param {string[]} argv
@@ -282,7 +283,7 @@ const usage =
 export async function main(argv, root = process.cwd()) {
     const [command, ...rest] = argv;
     /** @param {string} line */
-    const log = (line) => console.error(`cgxx-vendir: ${line}`);
+    const log = (line) => console.error(`cgxx-vendor: ${line}`);
     if (command === "export" || command === "import") {
         const dir = rest[0];
         if (rest.length !== 1 || !dir) {
@@ -292,7 +293,7 @@ export async function main(argv, root = process.cwd()) {
         if (command === "export") {
             const { exported, missing } = exportArchives(root, resolve(dir));
             for (const path of missing)
-                log(`${path} is not cached: run \`cgxx-vendir restore\` first`);
+                log(`${path} is not cached: run \`cgxx-vendor restore\` first`);
             log(`exported ${exported.length} archives to ${dir}`);
             return missing.length ? 1 : 0;
         }
@@ -317,11 +318,9 @@ export async function main(argv, root = process.cwd()) {
     switch (command) {
         case "check": {
             const problems = stale(root, wanted(root));
-            if (existsSync(join(root, OLD_LOCK_PATH)))
-                problems.push(`the lock has moved from ${OLD_LOCK_PATH}`);
             for (const problem of problems) log(problem);
             if (problems.length)
-                log(`${LOCK_PATH} is out of date: run \`mise run vendir\``);
+                log(`${LOCK_PATH} is out of date: run \`mise run vendor\``);
             return problems.length ? 1 : 0;
         }
         case "restore": {

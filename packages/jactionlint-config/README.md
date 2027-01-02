@@ -68,9 +68,9 @@ Rename it to `.github/jactionlint.yaml` and extend this file to move on.
 The `composing-github-workflows` skill, under `skills/`, explains to an agent
 how a chewygumxx repository composes its CI from the reusable workflows and
 actions of [chewygumxx/.github](https://github.com/chewygumxx/.github), and
-how to write workflows that pass jactionlint. This package's `vendir` list
-declares the sources of jactionlint, at the version mise pins, and of
-`jdx/mise-action` and `actions/checkout`, at the majors the workflows use,
-for [`@chewygumxx/vendir-config`](./../vendir-config).
+how to write workflows that pass jactionlint. This package's `vendorSources`
+list declares the sources of jactionlint, at the version mise pins, and of
+`jdx/mise-action` and `actions/checkout`, at the majors the workflows use, for
+[`@chewygumxx/vendor-source`](./../vendor-source).
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->

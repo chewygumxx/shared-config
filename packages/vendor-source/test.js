@@ -4,7 +4,7 @@
 //
 //
 // ~chewygumxx/shared-config.git
-// ::: :/packages/vendir-config/test.js
+// ::: :/packages/vendor-source/test.js
 //
 //
 
@@ -15,12 +15,12 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { declarations, merge, refOf } from "./vendir.js";
+import { declarations, merge, refOf } from "./vendor.js";
 
 /** @type {string} */
 let root;
 
-/** @type {import("./vendir.js").Resolver} */
+/** @type {import("./vendor.js").Resolver} */
 const resolve = {
     tool: (name) => ({ hk: "2.14.0", usage: "7.4.1" })[name] ?? "",
     mise: () => "2026.11.6",
@@ -44,12 +44,16 @@ const hk = {
 };
 
 beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "cgxx-vendir-"));
+    root = mkdtempSync(join(tmpdir(), "cgxx-vendor-"));
     write(".", {
         name: "repo",
-        vendir: [{ ...hk, path: "own", from: "mise" }],
+        vendorSources: [{ ...hk, path: "own", from: "mise" }],
     });
-    write("node_modules/@o/hk-config", { name: "@o/hk-config", vendir: [hk] });
+    write("node_modules/@o/hk-config", {
+        name: "@o/hk-config",
+        vendorSources: [hk],
+    });
+    // A package that declared its sources for vendir-config.
     write("node_modules/b", {
         name: "b",
         vendir: [
@@ -83,12 +87,12 @@ test("the repository's source replaces a package's; packages must agree", () => 
     ]);
     assert.throws(
         () => merge([theirs, { ...theirs, ref: "x", declarer: "@o/other" }]),
-        /different vendir sources at hk/,
+        /different vendor sources at hk/,
     );
     assert.throws(
         () =>
             merge([
-                /** @type {import("./vendir.js").Declared} */ (
+                /** @type {import("./vendor.js").Declared} */ (
                     /** @type {unknown} */ ({ path: "x", declarer: "p" })
                 ),
             ]),

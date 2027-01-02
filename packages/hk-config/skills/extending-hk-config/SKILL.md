@@ -39,7 +39,7 @@ hooks = cgxx.hooks
 hook, through `cgxx-hk`, which picks the files. The pre-commit hook lints
 the staged files and skips the steps that check the whole project
 (`compose`, `headers`, `knip`, `packages`, `reuse`, `sort_package_json`,
-`tsc`, `vendir`): CI runs those, with the tests, as `mise run check --all`.
+`tsc`, `vendor`): CI runs those, with the tests, as `mise run check --all`.
 The commit-msg hook runs commitlint.
 
 ## Change a step or add one

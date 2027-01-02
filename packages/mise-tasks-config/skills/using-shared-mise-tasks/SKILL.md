@@ -32,7 +32,7 @@ templates those extend, and the tool pins it owns:
 | `40-cgxx-hk.toml` | hk-config `tools.toml` | hk and the linters |
 | `50-cgxx-std.toml` | mise-tasks-config `std.task.toml` | the standard tasks, `usage` |
 | `60-cgxx-validate.toml` | mise-tasks-config `validate.task.toml` | lint, format, test, check |
-| `70-cgxx-vendir.toml` | vendir-config `tasks.toml` | vendir, `vendir` |
+| `70-cgxx-vendor.toml` | vendor-source `tasks.toml` | chezmoi, `vendor` |
 | `70-cgxx-worktrunk.toml` | worktrunk-config `tools.toml` | worktrunk |
 
 `mise tasks` lists every task and `mise run <task> --help` its flags.
@@ -45,7 +45,7 @@ templates those extend, and the tool pins it owns:
 | `install`, `setup` | `bun ci`, then every `setup:*` step: tools, hk's Git hooks, vendored sources |
 | `commit`, `commit:lint`, `commit:rules` | compose a commit with cz-git; lint a message file; print the rules a message must meet |
 | `skills` | link the packages' agent skills into `.agents/` and `.claude/` |
-| `vendir` | sync the dependencies' source into `vendor/` |
+| `vendor` | lock the dependencies' source, then restore `vendor/` |
 | `release:as` | set the version Release Please proposes next |
 | `words:add` | add words to the spell check |
 | `act` | run CI locally |

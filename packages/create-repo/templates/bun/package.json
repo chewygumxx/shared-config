@@ -28,7 +28,7 @@
         "@chewygumxx/build-config": "0.5.2",
         "@chewygumxx/common-config": "0.5.4",
         "@chewygumxx/doc-config": "0.2.1",
-        "@chewygumxx/validate-config": "0.4.8"
+        "@chewygumxx/validate-config": "0.4.9"
     },
     "engines": {
         "bun": ">=1.4"

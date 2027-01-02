@@ -45,6 +45,13 @@ worktrunk cannot extend one, so `mise run format` writes `.shellcheckrc`,
 and this repository's overlay of the same name in `.config/overlay/`:
 edit the overlay, never the written file.
 
+`.config/mise/mise.lock` records the version, download and checksum of
+every tool `.config/mise/` declares, the packages' included, and mise
+installs only what it records. After changing a pin, run `mise lock` and
+commit the lock with it. On Dependabot's pull requests, CI's `relock` job
+does so itself, as a bump of a configuration package can move the tools
+it pins.
+
 ## Continuous Granular Commits
 
 Continuously granularly commit as you work. Compose single-line commit

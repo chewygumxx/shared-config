@@ -1,0 +1,24 @@
+// vim:set expandtab shiftwidth=4 filetype=jsonc:
+// SPDX-License-Identifier: (0BSD OR CC0-1.0)
+
+//
+//
+// ~chewygumxx/shared-config.git
+// ::: :/.repo-metadata.jsonc
+//
+//
+
+{
+    "$schema": "https://raw.githubusercontent.com/chewygumxx/sync-repo-metadata/refs/tags/v2/schema.json",
+    "name": "shared-config",
+    "owner": "chewygumxx",
+    "slug": "chewygumxx/shared-config",
+    "default_branch": "main",
+    "description": "Shared tooling configuration for chewygumxx repositories",
+    "license": {
+        "filepath": "./LICENSE",
+        "spdx_id": "(0BSD OR CC0-1.0)",
+        "full_name": "BSD Zero Clause License or Creative Commons Zero v1.0 Universal"
+    },
+    "visibility": "public"
+}

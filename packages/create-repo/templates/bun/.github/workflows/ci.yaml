@@ -41,7 +41,7 @@ concurrency:
 
 jobs:
     standard:
-        uses: chewygumxx/.github/.github/workflows/standard.yaml@9f4409148a6f95122823416936b614f9ddd6dd6d # v1.3.1
+        uses: chewygumxx/.github/.github/workflows/standard.yaml@5904fd76d26a6241cf399e166b849cb909764882 # v1.3.2
         with:
             check: true
             check-lints: true

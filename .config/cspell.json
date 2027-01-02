@@ -2,8 +2,7 @@
     "import": ["@chewygumxx/cspell-config"],
     "ignorePaths": [
         "packages/*/skills/*/assets/sample-*.jsonl",
-        "packages/*/skills/*/scripts/vendor/**",
-        ".config/mise/locks/**"
+        "packages/*/skills/*/scripts/vendor/**"
     ],
     "words": [
         "agentskills",

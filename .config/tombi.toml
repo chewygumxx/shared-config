@@ -20,6 +20,7 @@ extends = [ "packages/tombi-config/tombi.toml" ]
 
 # mise writes its pipx tools' dependency graphs beside mise.lock, as
 # Python project and uv.lock sidecars it regenerates; they are not ours to
-# format.
+# format. `extends` brings none of the package's [files], so this names
+# them, as the tombi_config step checks.
 [files]
-exclude = [ ".config/mise/locks/**" ]
+exclude = [ "**/.config/mise/locks/**", "**/.mise/locks/**" ]

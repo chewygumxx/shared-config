@@ -14,6 +14,7 @@ import { test } from "bun:test";
 import assert from "node:assert/strict";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { crc32 } from "node:zlib";
 import { lintSource } from "@secretlint/core";
 import { creator } from "./index.js";
 
@@ -37,8 +38,25 @@ async function report(filePath, content, rules = []) {
     return messages.map((message) => message.ruleId);
 }
 
+const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+/**
+ * A classic GitHub token of the right shape: 30 characters of data, then
+ * their CRC32 in six Base62 characters, which secretlint 15 checks.
+ * @param {string} data
+ */
+function githubToken(data) {
+    let checksum = crc32(data);
+    let encoded = "";
+    for (let i = 0; i < 6; i++) {
+        encoded = BASE62[checksum % 62] + encoded;
+        checksum = Math.floor(checksum / 62);
+    }
+    return ["ghp", "_", data, encoded].join("");
+}
+
 test("reports a credential by its format, as the recommended preset does", async () => {
-    const token = ["ghp", "_", "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8"].join("");
+    const token = githubToken("A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5");
     assert.deepEqual(await report("/repo/config.sh", `TOKEN=${token}\n`), [
         "@secretlint/secretlint-rule-github",
     ]);

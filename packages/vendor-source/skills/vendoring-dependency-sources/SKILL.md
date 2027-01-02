@@ -84,10 +84,10 @@ that differ from the lock, before its restore.
 
 ## Vendor something else
 
-Add a source to the repository's `package.json` `vendorSources` list, then run
-`mise run vendor`. Prefer a tag that follows a pin through `from` to a
-fixed `ref`, so the source moves with the dependency. Only GitHub
-repositories can be vendored, as their archives are what the lock
+Add a source to the repository's `package.json` `vendorSources` list, then
+run `mise run vendor`. Prefer a tag that follows a pin through `from` to a
+fixed `ref`, so the source moves with the dependency. Only GitHub and
+GitLab repositories can be vendored, as their archives are what the lock
 records. `"excludePaths": ["docs/**"]`, globs from the source's root,
 leaves paths out of its tree.
 

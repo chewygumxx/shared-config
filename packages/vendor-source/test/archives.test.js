@@ -32,6 +32,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+    archiveURL,
     excludes,
     exportArchives,
     importArchives,
@@ -437,6 +438,19 @@ test("an imported archive that differs from the lock is refused", async () => {
     expect(importArchives(root, store).refused).toEqual(["r"]);
     expect(exportArchives(root, join(dir, "out")).missing).toEqual(["r"]);
     expect(existsSync(join(dir, "cache", "external"))).toBe(false);
+});
+
+test("a source's archive is GitHub's or GitLab's, at the commit", () => {
+    const c = "a".repeat(40);
+    expect(archiveURL("https://github.com/o/r.git", c)).toBe(
+        `https://github.com/o/r/archive/${c}.tar.gz`,
+    );
+    expect(archiveURL("https://gitlab.com/g/sub/p", c)).toBe(
+        `https://gitlab.com/g/sub/p/-/archive/${c}/p-${c}.tar.gz`,
+    );
+    expect(() => archiveURL("https://codeberg.org/o/r", c)).toThrow(
+        "only GitHub and GitLab",
+    );
 });
 
 test("a first update takes the commit vendir's lock recorded", async () => {

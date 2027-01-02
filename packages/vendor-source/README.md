@@ -9,10 +9,10 @@
 
 Vendors the source of a repository's tools and dependencies into
 `vendor/`, each at the tag of the version the repository pins, for agents
-to read. Each source comes as its GitHub archive at a locked commit, which
-[chezmoi](https://www.chezmoi.io/) downloads, verifies and caches. It
-succeeds `@chewygumxx/vendir-config`, which took Git checkouts with
-[vendir](https://carvel.dev/vendir/) and then, from 0.5.0, the same
+to read. Each source comes as its GitHub or GitLab archive at a locked
+commit, which [chezmoi](https://www.chezmoi.io/) downloads, verifies and
+caches. It succeeds `@chewygumxx/vendir-config`, which took Git checkouts
+with [vendir](https://carvel.dev/vendir/) and then, from 0.5.0, the same
 archives.
 
 `cgxx-vendor` reads the sources from the `vendorSources` lists in the

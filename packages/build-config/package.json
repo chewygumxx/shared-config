@@ -21,7 +21,7 @@
         "@chewygumxx/vendir-config": "0.6.0",
         "@chewygumxx/worktrunk-config": "0.4.1",
         "commitizen": "6.1.1",
-        "cz-git": "1.14.1"
+        "cz-git": "1.14.2"
     },
     "publishConfig": {
         "access": "public",

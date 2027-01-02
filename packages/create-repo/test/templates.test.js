@@ -292,7 +292,7 @@ test("every template installs from its lock alone", () => {
     const { words: _words, ...steps } = STEPS;
     assert.deepEqual(steps, {
         setup: [{ file: "bun", args: ["install", "--frozen-lockfile"] }],
-        vendor: { file: "mise", args: ["run", "vendir"] },
+        vendor: { file: "mise", args: ["run", "vendor"] },
         format: { file: "mise", args: ["run", "format", "--all"] },
         check: { file: "mise", args: ["run", "check", "--all"] },
     });

@@ -241,7 +241,7 @@ const SHARED_MISE = [
     "packages/mise-tasks-config/std.task.toml",
     "packages/mise-tasks-config/validate.task.toml",
     "packages/hk-config/tools.toml",
-    "packages/vendir-config/tasks.toml",
+    "packages/vendor-source/tasks.toml",
     "packages/worktrunk-config/tools.toml",
 ].map((file) => readFileSync(join(ROOT, file), "utf8"));
 

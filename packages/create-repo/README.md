@@ -17,9 +17,9 @@ bun create @chewygumxx/repo my-thing
 It asks for anything not given as a flag, shows a summary, and on
 confirmation copies the chosen template and runs `mise install` in it, which
 installs the tools and the packages and runs setup: the packages' tools
-and the Git hooks. `mise run vendir` then locks the sources of the
+and the Git hooks. `mise run vendor` then locks the sources of the
 dependencies, in `.config/vendor.lock.toml`, and restores
-`vendor/`; `CGXX_VENDIR_SYNC=0` skips it. It then rewrites the
+`vendor/`; `CGXX_VENDOR_SYNC=0` skips it. It then rewrites the
 template's identity, records the new repository's own words for the spell
 check, runs `mise run format --all`, and commits once `mise run check --all`
 passes. Only then does it create the repository, set the metadata App's

@@ -63,7 +63,7 @@ on a branch of the existing repository:
 6. **Install and check:** `bun install`, committing `bun.lock`; `mise
    install`, whose setup installs the hooks (ask the person to
    `mise trust` first if mise refuses the configuration); `mise run
-   vendir`, which writes the vendor lock and restores `vendor/`, committing
+   vendor`, which writes the vendor lock and restores `vendor/`, committing
    the lock; then `mise run format --all`, which writes the generated
    files, and
    `mise run check --all` until both pass, and once more to see the cache
